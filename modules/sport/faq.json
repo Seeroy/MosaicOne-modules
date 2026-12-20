@@ -1,0 +1,194 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как записать тренировку словами?",
+        "en": "How do I log a workout in words?"
+      },
+      "a": {
+        "ru": "Напишите в поле на экране «Тренировки» или в чат «присел 5 по 5 на 80, потом 3 км бегом за 18 минут». Получится черновик, который можно поправить перед сохранением. Простые фразы разбираются без ИИ, остальное при подключённой модели",
+        "en": "Type into the field of the Workouts screen or tell the chat \"squat 5x5 80 kg, then ran 3 km in 18 min\". It becomes a draft you can correct before saving. Plain phrases are read without AI, the rest with a model if one is connected"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что работает без ИИ?",
+        "en": "What works without AI?"
+      },
+      "a": {
+        "ru": "Всё главное: журнал, форма, разбор простых фраз, программы, рекорды, графики, план недели, зал с абонементом и посещениями, напоминания, сводка, календарь и команды /sport_log, /sport_week, /sport_visit и /sport_pass",
+        "en": "All the essentials: the journal, the form, reading plain phrases, programmes, records, charts, the week plan, the gym with its membership and visits, reminders, the brief, the calendar and the /sport_log, /sport_week, /sport_visit and /sport_pass commands"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как считаются рекорды?",
+        "en": "How are records counted?"
+      },
+      "a": {
+        "ru": "По сделанным тренировкам: рабочий вес, расчётный максимум по формуле Эпли (не выше 12 повторов), объём за занятие, повторы, дистанция, темп и время. Первое занятие рекордом не считается",
+        "en": "From done workouts: top weight, estimated maximum by the Epley formula (up to 12 reps), session volume, reps, distance, pace and time. The first session sets no record"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что такое нагрузка?",
+        "en": "What is load?"
+      },
+      "a": {
+        "ru": "Минуты тренировки, умноженные на тяжесть от 1 до 10. Если минуты не указаны, они оцениваются по подходам и помечаются знаком ~, а без тяжести берётся средняя",
+        "en": "Minutes of a workout times effort from 1 to 10. Missing minutes are estimated from the sets and marked with ~, and a missing effort counts as an average one"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как составить план на неделю?",
+        "en": "How do I plan a week?"
+      },
+      "a": {
+        "ru": "Кнопка «Спланировать неделю» или просьба в чате. Занятия активной программы встают в свободное время календаря, по одному в день. Ничего не записывается, пока вы не сохраните",
+        "en": "Press Plan the week or ask in the chat. Sessions of the active programme go into free time of the calendar, one a day. Nothing is written until you save"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как пишутся упражнения в программе?",
+        "en": "How are exercises written in a programme?"
+      },
+      "a": {
+        "ru": "По одному в строке: «присед 5x5 80 кг», «бег 3 км за 18 мин», «планка 3 по 60 секунд». Под полем видно, как прочиталась каждая строка",
+        "en": "One a line: \"squat 5x5 80 kg\", \"run 3 km in 18 min\", \"plank 3x60 sec\". Under the field you see how each line was read"
+      }
+    },
+    {
+      "q": {
+        "ru": "Одно упражнение записалось под двумя названиями",
+        "en": "One exercise got two names"
+      },
+      "a": {
+        "ru": "Откройте его в «Прогрессе», нажмите «Изменить» и объедините с другим. Там же добавляются другие названия, чтобы оно узнавалось",
+        "en": "Open it in Progress, press Edit and merge the other one in. Other names are added there too, so it is recognised"
+      }
+    },
+    {
+      "q": {
+        "ru": "Где тренировки в календаре?",
+        "en": "Where are workouts in the calendar?"
+      },
+      "a": {
+        "ru": "В слое «Тренировки». Запланированные можно переносить, растягивать и отмечать сделанными прямо там",
+        "en": "In the Workouts layer. Planned ones can be moved, stretched and ticked off right there"
+      }
+    },
+    {
+      "q": {
+        "ru": "Откуда модуль знает о моём здоровье?",
+        "en": "Where does the module keep health details?"
+      },
+      "a": {
+        "ru": "Сам модуль хранит тренировки, абонементы и посещения. Сведения о здоровье агент записывает в файл памяти health.md только с вашего согласия, его можно прочитать, поправить и удалить",
+        "en": "The module keeps workouts, memberships and visits. Health details go into the memory file health.md only with your consent, and you can read, edit or delete it"
+      }
+    },
+    {
+      "q": {
+        "ru": "Видят ли другие модули мои тренировки?",
+        "en": "Do other modules see my workouts?"
+      },
+      "a": {
+        "ru": "Только те, что объявили зависимость от «Спорта» при установке: например, сон или питание. Они получают тренировки и нагрузку дня",
+        "en": "Only those that declared a dependency on Sport at install, such as sleep or food. They get workouts and the load of a day"
+      }
+    },
+    {
+      "q": {
+        "ru": "Где ведётся абонемент зала?",
+        "en": "Where is the gym membership?"
+      },
+      "a": {
+        "ru": "В разделе «Зал» модуля «Спорт». Пока абонемента и посещений нет, там только предложение добавить абонемент; кнопки отметки появляются после этого или после первой отметки из чата или бота",
+        "en": "In the Gym section of Sport. With no membership and no visit it only offers to add one; the buttons to mark a visit appear after that or after the first mark from the chat or the bot"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как отметить, что был в зале?",
+        "en": "How do I mark that I was at the gym?"
+      },
+      "a": {
+        "ru": "Кнопкой «Был в зале» в разделе «Зал» или в виджете, командой /sport_visit в боте или фразой в чате «был в зале». Занятие само спишется с абонемента, у отметки есть «Отменить»",
+        "en": "With the \"I was there\" button in the Gym section or in the widget, the /sport_visit bot command, or by telling the chat. The visit is charged by itself and can be undone"
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно отметить задним числом?",
+        "en": "Can I mark a past day?"
+      },
+      "a": {
+        "ru": "Да, за вчера и позавчера: «вчера был в зале», /sport_visit вчера или кнопка под нужным днём. Раньше отметить нельзя",
+        "en": "Yes, yesterday and the day before: say so in the chat, use /sport_visit yesterday or the button of that day. Earlier days cannot be marked"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как записать тренировку вместе с посещением?",
+        "en": "How do I log the workout with the visit?"
+      },
+      "a": {
+        "ru": "Скажите в чате «был в зале, присед 5 по 5 на 80»: получится черновик с посещением и тренировкой. В разделе «Зал» и в /sport_visit то же работает без ИИ. Тренировка попадает в журнал, с рекордами и графиками",
+        "en": "Tell the chat \"was at the gym, squat 5x5 80 kg\": a draft with the visit and the workout appears. The Gym section and /sport_visit do the same without AI. The workout goes into the journal, with its records and charts"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что бывает с абонементом?",
+        "en": "What kinds of membership are there?"
+      },
+      "a": {
+        "ru": "С числом посещений (срок по желанию) или безлимит на срок. Уже начатый можно завести с числом использованных посещений. Безлимит ничего не списывает, посещения только считаются",
+        "en": "A number of visits (the term is optional) or unlimited for a term. One already in use takes the number of used visits. Unlimited spends nothing, visits are only counted"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как работает заморозка?",
+        "en": "How does freezing work?"
+      },
+      "a": {
+        "ru": "Замороженные дни прибавляются к концу абонемента, посещения в это время не списываются. Можно задать даты или заморозить без срока и разморозить позже",
+        "en": "Frozen days are added to the end of the membership and visits are not charged during them. Give the dates or freeze with no end and unfreeze later"
+      }
+    },
+    {
+      "q": {
+        "ru": "Когда придут напоминания?",
+        "en": "When do reminders come?"
+      },
+      "a": {
+        "ru": "За 7 дней до окончания абонемента и когда посещений осталось 2 или меньше. Оба числа меняются в настройках модуля. Напоминания ведёт модуль «Напоминания», без него придёт уведомление",
+        "en": "7 days before the membership ends and when 2 or fewer visits are left. Both numbers are in the module settings. The Reminders module keeps them, without it a notification comes"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что будет, если удалить посещение?",
+        "en": "What happens when I delete a visit?"
+      },
+      "a": {
+        "ru": "Занятие вернётся в абонемент. Тренировка, записанная вместе с посещением, удалится из журнала, привязанная из него останется. Если удалить саму тренировку, посещение останется без неё",
+        "en": "The visit returns to the membership. A workout written with it leaves the journal, one linked from it stays. Deleting the workout itself leaves the visit without one"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как привязать заметку или файл к тренировке, программе, упражнению, посещению или абонементу?",
+        "en": "How do I link a note or a file to a workout, a program, an exercise, a visit or a membership?"
+      },
+      "a": {
+        "ru": "В карточке тренировки, программы, посещения или абонемента и на странице упражнения есть блок «Связанное»: нажмите «Связать с...». Можно попросить ассистента словами",
+        "en": "The card of a workout, a program, a visit or a membership and the page of an exercise have a Linked block: press Link with. You can also ask the assistant"
+      }
+    }
+  ]
+}

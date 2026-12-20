@@ -1,0 +1,20 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-17",
+    "notes": {
+      "ru": [
+        "Личный трекер подписок: цена в месяц и в год, пробные периоды, посуточные балансы.",
+        "Карточка подписки с историей оплат, продление на несколько периодов и новой ценой.",
+        "Значки, цвета и свои картинки, категории, способ оплаты, ссылка и заметка.",
+        "Напоминания по каждой подписке, расходы в «Финансах» и статистика по месяцам и категориям."
+      ],
+      "en": [
+        "A personal subscription tracker: price per month and per year, trials and daily balances.",
+        "A subscription card with payment history, renewal for several periods and a new price.",
+        "Icons, colours and own pictures, categories, payment method, link and note.",
+        "Reminders for each subscription, expenses in Finance and statistics by month and category."
+      ]
+    }
+  }
+]

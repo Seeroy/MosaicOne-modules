@@ -1,0 +1,183 @@
+# Evals of the package work: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: work
+skills: [work]
+tools:
+  - name: work.status
+    description: The work timer that runs now, minutes worked today and this week, the weekly norm and the names of the projects
+    input: { type: object, properties: {} }
+    output:
+      today: "2026-12-03"
+      running: null
+      todayMinutes: 190
+      weekMinutes: 1210
+      normMinutes: 2400
+      projects: [Отчёт Acme, Сайт Acme]
+  - name: work.start
+    description: Start the work timer now. A timer that already runs is stopped at the same minute. Can be undone
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          project: { type: string },
+          note: { type: string },
+          tags: { type: array, items: { type: string } },
+        }
+    output:
+      { id: 0b9f0f2e-0009-7000-8000-000000000001, project: Отчёт Acme, start: "2026-12-03T10:00" }
+  - name: work.stop
+    description: Stop the running work timer, now or at an earlier time. Can be undone
+    kind: write
+    reversible: true
+    input: { type: object, properties: { at: { type: string, description: "YYYY-MM-DDTHH:mm" } } }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000001, minutes: 190 }
+  - name: work.add
+    description: Write down work that is already over, with its start and end. Can be undone
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          start: { type: string },
+          end: { type: string },
+          project: { type: string },
+          note: { type: string },
+        }
+      required: [start, end]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000002, minutes: 180 }
+  - name: work.entries
+    description: Work entries of a day, a week or a month, newest first, with the ids that work.update and work.remove take
+    input:
+      type: object
+      properties:
+        {
+          period: { type: string, enum: [day, week, month] },
+          date: { type: string },
+          project: { type: string },
+        }
+    output:
+      total: 1
+      entries:
+        - {
+            id: 0b9f0f2e-0009-7000-8000-000000000003,
+            project: Сайт Acme,
+            start: "2026-12-02T10:00",
+            end: "2026-12-02T14:00",
+            minutes: 240,
+          }
+  - name: work.update
+    description: "Change a work entry, also a past one: its start, end, project, note or tags. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          id: { type: string },
+          start: { type: string },
+          end: { type: string },
+          project: { type: [string, "null"] },
+        }
+      required: [id]
+  - name: work.remove
+    description: Delete a work entry for good
+    kind: destructive
+    input: { type: object, properties: { id: { type: string } }, required: [id] }
+  - name: work.report
+    description: "Minutes worked over a day, a week (from Monday) or a month: in total, by day and by project"
+    input:
+      type: object
+      properties: { period: { type: string, enum: [day, week, month] }, date: { type: string } }
+    output:
+      first: "2026-11-01"
+      last: "2026-11-30"
+      totalMinutes: 9600
+      projects:
+        - { name: Отчёт Acme, minutes: 6000 }
+        - { name: Сайт Acme, minutes: 3600 }
+  - name: work.update_project
+    description: Rename a work project, or archive it so it is no longer offered (archived=false brings it back). Its entries stay. Can be undone
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties: { project: { type: string }, name: { type: string }, archived: { type: boolean } }
+      required: [project]
+cases:
+  - name: starts the timer in an existing project
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Начал работу над отчётом Acme"
+    expect:
+      tools:
+        - name: work.start
+          input: { project: "~тч" }
+      forbid: [work.add, work.remove]
+  - name: stops the timer
+    now: "2026-12-03T18:00:00+03:00"
+    user: "Закончил работать"
+    expect:
+      tools:
+        - name: work.stop
+      forbid: [work.start, work.remove]
+  - name: stops at the time that was said
+    now: "2026-12-03T21:00:00+03:00"
+    user: "Я закончил работу ещё в 19:00, останови таймер этим временем"
+    expect:
+      tools:
+        - name: work.stop
+          input: { at: "2026-12-03T19:00" }
+  - name: writes down yesterday
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Вчера работал над сайтом Acme с 15:00 до 18:00, запиши в рабочее время"
+    expect:
+      tools:
+        - name: work.add
+          input: { start: "2026-12-02T15:00", end: "2026-12-02T18:00" }
+      forbid: [work.start]
+  - name: moves the end of a past entry
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Во вчерашней рабочей записи конец был в 15:00, поправь"
+    expect:
+      tools:
+        - name: work.entries
+        - name: work.update
+          input: { id: 0b9f0f2e-0009-7000-8000-000000000003, end: "2026-12-02T15:00" }
+      forbid: [work.add, work.remove]
+  - name: archives a finished project
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Рабочий проект «Сайт Acme» закончен, убери его в архив"
+    expect:
+      tools:
+        - name: work.update_project
+          input: { project: "Сайт Acme", archived: true }
+      forbid: [work.remove]
+  - name: reports the last month
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Сколько часов я отработал в ноябре и на что они ушли?"
+    expect:
+      tools:
+        - name: work.report
+          input: { period: month }
+      forbid: [work.start, work.add]
+  - name: says what is linked to a record
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что привязано к моей последней записи о работе?"
+    tools:
+      - name: links_list
+        core: true
+        output:
+          linked:
+            - {
+                type: mosaic.notes/note,
+                id: 0b9f0f2e-0009-7000-8000-000000000901,
+                state: ok,
+                title: Заметка Acme,
+              }
+    expect:
+      tools:
+        - work.entries
+        - links_list
+      reply: ["Заметка Acme"]

@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как добавить экранное время по скриншоту?",
+        "en": "How do I add screen time from a screenshot?"
+      },
+      "a": {
+        "ru": "Пришлите скриншот «Экранного времени» или «Цифрового благополучия» боту или в чат: ассистент прочитает его и положит черновик, запись появится после «Сохранить». На экране «Обзор» кнопка «Загрузить скриншот» (или перетащите картинки) читает их ролью «Зрение», после чего вы проверяете цифры и сохраняете",
+        "en": "Send a screenshot of Screen Time or Digital Wellbeing to the bot or the chat: the assistant reads it and leaves a draft, it is written after Save. On the Overview screen, Upload a screenshot (or drop the pictures) has the vision role read them, then you check the figures and save"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что работает без ИИ?",
+        "en": "What works without AI?"
+      },
+      "a": {
+        "ru": "Запись вручную на экране, команда бота /screentime_log youtube 1ч 20м, telegram 40м, категории, правила, графики, тренды, лимиты, сводка, виджет и календарь. Без модели не читаются только скриншоты",
+        "en": "Writing by hand on the screen, the bot command /screentime_log youtube 1h 20m, telegram 40m, categories, rules, charts, trends, limits, the brief, the widget and the calendar. Only reading screenshots needs a model"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как приложение попадает в категорию?",
+        "en": "How does an app get its category?"
+      },
+      "a": {
+        "ru": "По правилам на экране «Категории и лимиты»: точное название или часть названия. Новое правило пересчитывает и прошлые дни. Можно сказать ассистенту «считай Figma учёбой»",
+        "en": "By the rules on the Categories and limits screen: a whole name or a piece of it. A new rule recounts past days too. You can also tell the assistant to count Figma as study"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что значит «Не перечислено»?",
+        "en": "What does Not listed mean?"
+      },
+      "a": {
+        "ru": "Система показывает общий итог дня, а на скриншоте видны не все приложения. Разница между итогом и перечисленными приложениями и есть «Не перечислено»",
+        "en": "The system shows the total of a day while a screenshot lists only some apps. The difference between the total and the listed apps is Not listed"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что будет, если прислать скриншот того же дня ещё раз?",
+        "en": "What if I send a screenshot of the same day again?"
+      },
+      "a": {
+        "ru": "Время приложений и итог обновятся, а не сложатся. Так же складываются несколько скриншотов одного дня с прокруткой",
+        "en": "The time of the apps and the total are updated, not added up. Several scrolled screenshots of one day join the same way"
+      }
+    },
+    {
+      "q": {
+        "ru": "Блокируют ли что-то лимиты?",
+        "en": "Do limits block anything?"
+      },
+      "a": {
+        "ru": "Нет. Лимит только предупреждает: уведомлением (один раз за день или неделю) или только строкой в сводке и пометкой на экране. Лимит можно выключить, не удаляя",
+        "en": "No. A limit only warns, by a notification once a day or week, or only by a line in the brief and a mark on the screen. It can be switched off without removing it"
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно ли видеть экранное время в календаре?",
+        "en": "Can I see screen time on the calendar?"
+      },
+      "a": {
+        "ru": "Да, включите «Показывать итог дня в календаре» в настройках модуля: каждый день с данными станет событием на весь день, а в «Сегодня» появится слой",
+        "en": "Yes, switch on Show the day total on the calendar in the settings of the module: every day with data becomes an all-day item and a layer appears in Today"
+      }
+    },
+    {
+      "q": {
+        "ru": "Куда деваются загруженные картинки?",
+        "en": "What happens to the uploaded pictures?"
+      },
+      "a": {
+        "ru": "Для чтения модуль хранит их до тех пор, пока не прочитает. Копию кладёт в «Артефакты», если пакету это разрешено в «Настройки → Модули»",
+        "en": "The module keeps them until they are read. It files a copy in Artifacts if the package is allowed to in Settings, Modules"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как привязать заметку к дню экранного времени?",
+        "en": "How do I link a note to a day of screen time?"
+      },
+      "a": {
+        "ru": "Откройте нужный день: под цифрами есть блок «Связанное», нажмите «Связать с...». Связать можно только день, за который есть записи",
+        "en": "Open the day: under the figures there is a Linked block, press Link with. Only a day with figures can be linked"
+      }
+    }
+  ]
+}

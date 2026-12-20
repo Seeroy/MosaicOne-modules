@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.work",
+  "slug": "work",
+  "name": { "ru": "Работа", "en": "Work" },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Учёт рабочих часов: таймер, записи задним числом, норма на неделю, отчёты и CSV",
+    "en": "Working hours: a timer, backdated entries, a weekly norm, reports and CSV"
+  },
+  "keywords": ["работ", "таймер", "смен", "отработ", "work", "timer"],
+  "author": { "name": "MosaicOne" },
+  "license": "MIT",
+  "tile": { "color": "work", "icon": "briefcase" },
+  "engines": { "mosaic": ">=1.0.0" },
+  "permissions": {
+    "notify": true,
+    "events": { "subscribe": ["mosaic.tasks/tasks.focus_completed"] }
+  },
+  "events": { "publishes": ["work.changed"] },
+  "backend": { "entry": "backend/index.js" },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        { "path": "/", "component": "WorkScreen", "nav": { "group": "modules", "order": 40 } },
+        { "path": "/projects", "component": "WorkScreen" },
+        { "path": "/projects/:id", "component": "WorkScreen" },
+        { "path": "/:id", "component": "WorkScreen" }
+      ],
+      "tour": {
+        "title": { "ru": "Работа", "en": "Work" },
+        "text": {
+          "ru": "Таймер рабочего времени, норма на неделю и отчёты по проектам. Всё это работает и без ИИ.",
+          "en": "A timer of working hours, the weekly norm and reports by project. All of it works without AI."
+        },
+        "target": "timer"
+      },
+      "entityLinks": [
+        { "entity": "entry", "path": "/:id" },
+        { "entity": "project", "path": "/projects/:id" }
+      ],
+      "slots": [{ "slot": "home.widgets", "view": "work.today", "order": 30 }]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "weeklyHours",
+      "label": { "ru": "Норма часов в неделю", "en": "Hours a week to work" },
+      "type": "number",
+      "default": 40
+    },
+    {
+      "key": "dayEnd",
+      "label": { "ru": "Конец рабочего дня", "en": "End of the working day" },
+      "type": "time",
+      "default": "19:00"
+    },
+    {
+      "key": "focusOffer",
+      "label": {
+        "ru": "Предлагать засчитать фокус-сессию рабочим временем",
+        "en": "Offer to count a focus session as work"
+      },
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "errors": {
+    "TIMER_RUNNING": { "status": 409 },
+    "NO_TIMER": { "status": 409 },
+    "ENTRY_NOT_FOUND": { "status": 404 },
+    "PROJECT_NOT_FOUND": { "status": 404 },
+    "PROJECT_NAME_TAKEN": { "status": 409 },
+    "BAD_TIME": { "status": 422 }
+  },
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

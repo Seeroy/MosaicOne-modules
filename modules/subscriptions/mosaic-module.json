@@ -1,0 +1,86 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.subscriptions",
+  "slug": "subscriptions",
+  "name": {
+    "ru": "Подписки",
+    "en": "Subscriptions"
+  },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Личный трекер подписок: цена в месяц, продления, пробные периоды, посуточные балансы, история оплат, напоминания и статистика",
+    "en": "A personal subscription tracker: cost per month, renewals, trials, daily balances, payment history, reminders and statistics"
+  },
+  "keywords": [
+    "подписк",
+    "списан",
+    "продл",
+    "пробный",
+    "абонемент",
+    "ежемесяч",
+    "тариф",
+    "subscri",
+    "renew",
+    "trial",
+    "membership"
+  ],
+  "author": {
+    "name": "MosaicOne"
+  },
+  "license": "MIT",
+  "tile": {
+    "color": "subscriptions",
+    "icon": "credit-card"
+  },
+  "engines": {
+    "mosaic": ">=1.0.0"
+  },
+  "optionalDependencies": {
+    "mosaic.finance": ">=1.0.0"
+  },
+  "permissions": {
+    "network": ["www.google.com"],
+    "scheduler": true,
+    "modules": {
+      "call": ["mosaic.finance/recordExpense", "mosaic.finance/removeExpense"]
+    }
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "SubscriptionsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 45,
+            "title": {
+              "ru": "Подписки",
+              "en": "Subscriptions"
+            },
+            "icon": "repeat"
+          }
+        },
+        {
+          "path": "/statistics",
+          "component": "StatisticsScreen",
+          "nav": {
+            "order": 46,
+            "title": {
+              "ru": "Статистика",
+              "en": "Statistics"
+            },
+            "icon": "chart-pie",
+            "group": "modules"
+          }
+        }
+      ]
+    }
+  },
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

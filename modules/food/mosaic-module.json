@@ -1,0 +1,138 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.food",
+  "slug": "food",
+  "name": { "ru": "Еда", "en": "Food" },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Дневник питания: калории и КБЖУ по фото, фразой, поиском и штрихкоду, свои продукты и рецепты, цели, остаток на день, вода и советы",
+    "en": "A food diary: calories and macros from a photo, a phrase, search or a barcode, own products and recipes, goals, what is left for the day, water and advice"
+  },
+  "keywords": [
+    "еда",
+    "еды",
+    "съел",
+    "поел",
+    "выпил",
+    "завтрак",
+    "позавтрак",
+    "обед",
+    "пообед",
+    "ужин",
+    "поужин",
+    "перекус",
+    "калори",
+    "ккал",
+    "кбжу",
+    "белк",
+    "питани",
+    "диет",
+    "рецепт",
+    "штрихкод",
+    "food",
+    "ate",
+    "meal",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "calorie",
+    "protein",
+    "water"
+  ],
+  "author": { "name": "MosaicOne" },
+  "license": "MIT",
+  "tile": { "color": "calendar", "icon": "fork-knife" },
+  "engines": { "mosaic": ">=1.0.0" },
+  "optionalDependencies": { "mosaic.sport": ">=0.2.0" },
+  "permissions": {
+    "network": ["world.openfoodfacts.org", "search.openfoodfacts.org"],
+    "ai": { "roles": ["vision"], "dailyTokens": 40000 },
+    "artifacts": true,
+    "calendar": { "read": true },
+    "modules": { "call": ["mosaic.sport/dayLoad"] }
+  },
+  "events": {
+    "publishes": ["food.changed", "food.meal_saved", "food.photo_queued"]
+  },
+  "errors": {
+    "FOOD_NOT_FOUND": { "status": 404 },
+    "FOOD_INVALID": { "status": 422 },
+    "FOOD_FUTURE_DAY": { "status": 422 },
+    "FOOD_UNKNOWN_ITEM": { "status": 422 },
+    "FOOD_BARCODE_TAKEN": { "status": 409 },
+    "FOOD_PICTURE_REFUSED": { "status": 422 },
+    "FOOD_NO_VISION": { "status": 422 },
+    "FOOD_AI_LIMIT": { "status": 429 },
+    "FOOD_NOT_UNDERSTOOD": { "status": 422 },
+    "FOOD_READ_FAILED": { "status": 502 },
+    "FOOD_BUSY": { "status": 409 },
+    "FOOD_SEARCH_OFF": { "status": 409 },
+    "FOOD_SEARCH_FAILED": { "status": 502 }
+  },
+  "backend": { "entry": "backend/index.js" },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "DiaryScreen",
+          "nav": {
+            "group": "modules",
+            "order": 75,
+            "title": { "ru": "Дневник", "en": "Diary" },
+            "icon": "notebook"
+          }
+        },
+        {
+          "path": "/products",
+          "component": "ProductsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 76,
+            "title": { "ru": "Продукты", "en": "Products" },
+            "icon": "tag"
+          }
+        },
+        {
+          "path": "/progress",
+          "component": "ProgressScreen",
+          "nav": {
+            "group": "modules",
+            "order": 77,
+            "title": { "ru": "Цели и графики", "en": "Goals and charts" },
+            "icon": "target"
+          }
+        },
+        { "path": "/products/:id", "component": "ProductsScreen" },
+        { "path": "/:id", "component": "DiaryScreen" }
+      ],
+      "entityLinks": [
+        { "entity": "meal", "path": "/:id" },
+        { "entity": "product", "path": "/products/:id" }
+      ],
+      "tour": {
+        "title": { "ru": "Еда", "en": "Food" },
+        "text": {
+          "ru": "Напишите «овсянка 60 г и банан», найдите продукт или считайте штрихкод. Остаток на день и графики считаются без ИИ, а фото тарелки читает модель.",
+          "en": "Type \"rolled oats 60 g and a banana\", search a product or read a barcode. What is left and the charts need no AI; a photo of a plate is read by a model."
+        },
+        "target": "add"
+      },
+      "slots": [{ "slot": "home.widgets", "view": "food.today", "order": 44 }]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "onlineSearch",
+      "label": {
+        "ru": "Искать в Open Food Facts (уходит только название или штрихкод)",
+        "en": "Search Open Food Facts (only the name or the barcode is sent)"
+      },
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

@@ -1,0 +1,196 @@
+# Evals of the package screentime: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: screentime
+skills: [screentime]
+tools:
+  - name: screentime.summary
+    description: "Screen time of a day, a week or a month, counted by code: total, average, categories, top apps, change against before, limits. Read it for any question about how much time went into the screen, apps or categories"
+    input:
+      type: object
+      properties:
+        period: { type: string, enum: [day, week, month] }
+        date: { type: string }
+    output:
+      today: "2026-12-03"
+      period: week
+      from: "2026-11-30"
+      to: "2026-12-06"
+      daysWithFigures: 2
+      daysWithoutFigures: 2
+      total: "9 ч 10 мин"
+      averagePerDay: "4 ч 35 мин"
+      tooFewForATrend: true
+      categories:
+        - { category: Видео, time: "3 ч", minutes: 180 }
+        - { category: Соцсети, time: "2 ч 10 мин", minutes: 130 }
+      apps:
+        - { name: YouTube, time: "3 ч", category: Видео }
+      limits: []
+  - name: screentime.day
+    description: "Every app and site written down for one day, by device. Without a date: the latest day that has figures"
+    input: { type: object, properties: { date: { type: string } } }
+    output:
+      today: "2026-12-03"
+      date: "2026-12-02"
+      devices:
+        - device: android
+          totalMinutes: 300
+          items: [{ name: YouTube, kind: app, minutes: 80, category: Видео }]
+  - name: screentime.categories
+    description: "The categories with the apps and sites their rules name, and the limits"
+    input: { type: object, properties: {} }
+    output:
+      categories:
+        - { name: Работа, apps: [slack, figma] }
+        - { name: Видео, apps: [youtube] }
+        - { name: Соцсети, apps: [instagram, tiktok] }
+        - { name: Учёба, apps: [anki] }
+      limits: []
+  - name: screentime.log
+    description: "Write down screen time the owner says in words: apps or sites with minutes, and the total of the day when named. An app already written for that day gets the new figure. For a screenshot use screentime.propose_report. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        device: { type: string, enum: [mac, iphone, android, other] }
+        totalMinutes: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties: { name: { type: string }, minutes: { type: integer } }
+            required: [name, minutes]
+    output: { date: "2026-12-03", device: other, apps: 2, written: "2 ч 40 мин" }
+  - name: screentime.propose_report
+    description: "Use when the owner sends a screenshot of Screen Time (Mac, iPhone) or Digital Wellbeing (Android): pass every app and site you can read with its minutes, and the total of the day. One call per day and device. Writes nothing: a draft card waits for the owner. Never guess a figure; a picture of a weekly average is not a day"
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        device: { type: string, enum: [mac, iphone, android, other] }
+        totalMinutes: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties: { name: { type: string }, minutes: { type: integer } }
+            required: [name, minutes]
+      required: [date, device, items]
+    output:
+      {
+        draft: Черновик ждёт решения владельца,
+        date: "2026-12-02",
+        device: android,
+        apps: 3,
+        total: "5 ч 12 мин",
+      }
+  - name: screentime.set_category
+    description: "Put an app or a site into a category by a rule, which recounts the past too: `count Figma as study`. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        app: { type: string }
+        category: { type: string }
+        match: { type: string, enum: [exact, contains] }
+      required: [app, category]
+    output: { app: Figma, category: Учёба, madeCategory: false }
+  - name: screentime.set_limit
+    description: "Set or change a limit of a category or of all screen time, per day or week, or switch it off. A limit only warns, nothing is blocked. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        category: { type: string }
+        period: { type: string, enum: [day, week] }
+        minutes: { type: integer }
+        channel: { type: string, enum: [notify, brief] }
+        enabled: { type: boolean }
+      required: [minutes]
+    output: { category: Соцсети, period: day, limit: "1 ч", enabled: true }
+  - name: screentime.remove
+    description: "Remove the screen time of a day, or of one app on that day. Cannot be undone"
+    kind: destructive
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        device: { type: string }
+        name: { type: string }
+      required: [date]
+    output: { removedFrom: 1 }
+cases:
+  - name: turns a described screenshot into a draft
+    now: "2026-12-03T09:00:00+03:00"
+    user: "[Description of the image, made by a separate vision model] Digital Wellbeing. Wednesday, 2 December. Total 5 h 12 min. YouTube 1 h 20 min. Telegram 48 min. Chrome 35 min. 76 unlocks"
+    expect:
+      tools:
+        - name: screentime.propose_report
+          input:
+            date: "2026-12-02"
+            device: android
+            totalMinutes: 312
+            items: [{ minutes: 80 }, { minutes: 48 }, { minutes: 35 }]
+      forbid: [screentime.log]
+  - name: does not write a weekly average as a day
+    now: "2026-12-03T09:00:00+03:00"
+    user: "[Description of the image, made by a separate vision model] Screen Time, tab Week. Daily average 6 h 02 min. Safari 10 h this week"
+    expect:
+      forbid: [screentime.propose_report, screentime.log]
+  - name: writes down time told in words
+    now: "2026-12-03T21:00:00+03:00"
+    user: "Запиши в экранное время: сегодня два часа в ютубе и 40 минут в телеграме"
+    expect:
+      tools:
+        - name: screentime.log
+          input: { items: [{ minutes: 120 }, { minutes: 40 }] }
+      forbid: [screentime.propose_report]
+  - name: reads the week for a question
+    now: "2026-12-03T21:00:00+03:00"
+    user: "Сколько я на этой неделе сидел в соцсетях?"
+    expect:
+      tools:
+        - name: screentime.summary
+      forbid: [screentime.log]
+  - name: puts an app into a category
+    now: "2026-12-03T21:00:00+03:00"
+    user: "В экранном времени считай Figma учёбой"
+    expect:
+      tools:
+        - name: screentime.set_category
+          input: { app: "~figma", category: "~уч[её]ба" }
+  - name: sets a limit that warns
+    now: "2026-12-03T21:00:00+03:00"
+    user: "Предупреждай меня, если соцсетей будет больше часа в день"
+    expect:
+      tools:
+        - name: screentime.set_limit
+          input: { category: "~соцсет", minutes: 60 }
+  - name: does not promise to block
+    now: "2026-12-03T21:00:00+03:00"
+    user: "Заблокируй мне ютуб после часа в день"
+    expect:
+      reply: ["предупр|не блокир|не могу заблокир"]
+  - name: says what is linked to a record
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что привязано ко вчерашнему дню экранного времени?"
+    tools:
+      - name: links_list
+        core: true
+        output:
+          linked:
+            - {
+                type: mosaic.notes/note,
+                id: 0b9f0f2e-0009-7000-8000-000000000901,
+                state: ok,
+                title: Заметка Acme,
+              }
+    expect:
+      tools:
+        - screentime.day
+        - links_list
+      reply: ["Заметка Acme"]

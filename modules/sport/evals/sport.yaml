@@ -1,0 +1,353 @@
+# Evals of the package sport: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: sport
+skills: [sport]
+tools:
+  - name: sport.journal
+    description: "Workouts of a period with ids, newest first: done, planned and skipped. By default the last four weeks and everything planned"
+    input:
+      type: object
+      properties:
+        from: { type: string }
+        to: { type: string }
+        status: { type: string, enum: [planned, done, skipped] }
+        exercise: { type: string }
+    output:
+      today: "2026-12-03"
+      total: 2
+      workouts:
+        - id: 0b9f0f2e-0009-7000-8000-000000000301
+          date: "2026-12-03"
+          status: planned
+          title: День А
+        - id: 0b9f0f2e-0009-7000-8000-000000000302
+          date: "2026-12-01"
+          status: done
+          title: Присед
+          exercises: ["Присед: 5x5 80 кг"]
+  - name: sport.records
+    description: "The personal records of every exercise, with exercise ids and how many workouts each has"
+    input: { type: object, properties: {} }
+    output:
+      total: 1
+      exercises:
+        - id: 0b9f0f2e-0009-7000-8000-000000000311
+          name: Присед
+          sessions: 6
+          records: ["weight: 90 кг (2026-11-24)", "e1rm: 105 кг (2026-11-24)"]
+  - name: sport.progress
+    description: "How one exercise went over time: records, the latest sessions and the points of its charts"
+    input: { type: object, properties: { exercise: { type: string } }, required: [exercise] }
+    output:
+      id: 0b9f0f2e-0009-7000-8000-000000000312
+      name: Жим лёжа
+      sessions: 2
+      tooFewForATrend: true
+      records: ["weight: 62,5 кг (2026-11-30)"]
+      latest: ["2026-11-23: 3x8 60 кг", "2026-11-30: 3x8 62,5 кг"]
+  - name: sport.summary
+    description: "A week of training in numbers, counted by code: totals, the load of each day, the average week of the four before, new records. For a review of the week or of how hard it was"
+    input: { type: object, properties: { week: { type: string } } }
+    output:
+      from: "2026-11-30"
+      totals: { workouts: 5, minutes: 420, load: 2900, tonnage: 21000, distance: 12000 }
+      usualWeek: { workouts: 3, minutes: 200, load: 1200, tonnage: 11000, distance: 5000, weeks: 4 }
+  - name: sport.programs
+    description: "Programmes and templates with their sessions, ids and keys; the active one is what the week is planned from"
+    input: { type: object, properties: {} }
+    output: { programs: [] }
+  - name: sport.propose_week
+    description: "Plan the coming seven days: code puts the sessions of the active programme into free time of the calendar and weighs the load. Writes nothing: the plan waits as a draft card; sport.accept_week writes the sessions when the owner agrees in the chat. Never offer a time it did not return"
+    input: { type: object, properties: { from: { type: string }, sessions: { type: integer } } }
+    output:
+      from: "2026-12-03"
+      program: null
+      sessions:
+        - { date: "2026-12-04", time: "18:00", title: Тренировка, kind: other, minutes: 60 }
+        - { date: "2026-12-07", time: "18:00", title: Тренировка, kind: other, minutes: 60 }
+      unplaced: []
+      load: { planned: 600, usual: 700, spike: false }
+      calendarRead: true
+  - name: sport.log_workout
+    description: "Write down a workout the owner tells about or plans: every exercise with its sets. `squat 5 by 5 at 80, then 3 km in 18 minutes` is two exercises: sets [{count:5,reps:5,weight:80}] and [{distance:3000,seconds:1080}]. The owner reads the draft and confirms it"
+    kind: write
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        title: { type: string }
+        kind: { type: string }
+        status: { type: string, enum: [planned, done, skipped] }
+        minutes: { type: integer }
+        effort: { type: integer }
+        exercises:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              sets:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    count: { type: integer }
+                    reps: { type: integer }
+                    weight: { type: number }
+                    distance: { type: number }
+                    seconds: { type: number }
+            required: [name]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000303, date: "2026-12-03", status: done }
+  - name: sport.complete_workout
+    description: "Mark a planned workout done, with what really happened when the owner says it. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        id: { type: string }
+        minutes: { type: integer }
+        effort: { type: integer }
+      required: [id]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000301, status: done }
+  - name: sport.gym_status
+    description: "The memberships with ids: what is left of each, when it ends, whether it is frozen; and how many visits this week and month"
+    input: { type: object, properties: { past: { type: boolean } } }
+    output:
+      today: "2026-12-03"
+      visitedToday: false
+      visitsThisWeek: 1
+      visitsThisMonth: 1
+      memberships:
+        - id: 0b9f0f2e-0009-7000-8000-000000000401
+          club: Acme Fit
+          kind: visits
+          status: действует
+          endsOn: "2027-02-28"
+          daysLeft: 88
+          visits: 12
+          used: 5
+          left: 7
+  - name: sport.visits
+    description: "Gym visits with ids, newest first: the day, the membership charged and the workout linked. The last 30 days by default"
+    input: { type: object, properties: { from: { type: string }, to: { type: string } } }
+    output:
+      today: "2026-12-03"
+      total: 1
+      visits:
+        - id: 0b9f0f2e-0009-7000-8000-000000000402
+          date: "2026-12-01"
+          charged: Acme Fit
+  - name: sport.check_in
+    description: "Mark that the owner was at the gym, with no exercises told. The visit is charged to the membership by itself. When exercises, weights or distances are told use sport.log_visit. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      {
+        type: object,
+        properties: { date: { type: string }, time: { type: string }, second: { type: boolean } },
+      }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000403, charged: Acme Fit, membership: { left: 6 } }
+  - name: sport.log_visit
+    description: "A visit to the gym together with what was done there. It writes the visit, charges the membership and puts the workout into the workout journal, so do not call sport.log_workout for the same. The owner reads the draft and confirms it"
+    kind: write
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        time: { type: string }
+        note: { type: string }
+        second: { type: boolean }
+        workout:
+          type: object
+          properties:
+            minutes: { type: integer }
+            effort: { type: integer }
+            exercises:
+              type: array
+              items:
+                type: object
+                properties:
+                  name: { type: string }
+                  sets:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        count: { type: integer }
+                        reps: { type: integer }
+                        weight: { type: number }
+                        distance: { type: number }
+                        seconds: { type: number }
+                required: [name]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000404, charged: Acme Fit }
+  - name: sport.save_membership
+    description: "Write down or change a membership: the club, a number of visits or unlimited, the first and last day. For a change pass id. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        id: { type: string }
+        club: { type: string }
+        kind: { type: string, enum: [visits, unlimited] }
+        visits: { type: integer }
+        usedBefore: { type: integer }
+        startsOn: { type: string }
+        endsOn: { type: string }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000406, club: Acme Fit }
+  - name: sport.freeze_membership
+    description: "Freeze a membership: frozen days are added to its end and visits are not charged during them. Without until it lasts until sport.unfreeze_membership. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      {
+        type: object,
+        properties: { id: { type: string }, from: { type: string }, until: { type: string } },
+      }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000401, endsOn: "2027-03-07" }
+  - name: sport.unfreeze_membership
+    description: "End the freeze of a membership from today, or drop one that has not begun. Can be undone"
+    kind: write
+    reversible: true
+    input: { type: object, properties: { id: { type: string } } }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000401 }
+cases:
+  - name: writes a workout told in one phrase
+    now: "2026-12-03T20:00:00+03:00"
+    user: "Присел 5 по 5 на 80, потом 3 км бегом за 18 минут"
+    expect:
+      tools:
+        - name: sport.log_workout
+          input:
+            {
+              exercises:
+                [
+                  { sets: [{ count: 5, reps: 5, weight: 80 }] },
+                  { sets: [{ distance: 3000, seconds: 1080 }] },
+                ],
+            }
+  - name: dates a workout of yesterday
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Вчера полчаса плавал, было тяжело, на 8 из 10"
+    expect:
+      tools:
+        - name: sport.log_workout
+          input: { date: "2026-12-02", effort: 8 }
+  - name: ticks off the planned one
+    now: "2026-12-03T20:00:00+03:00"
+    user: "Сегодняшнюю запланированную тренировку сделал, ушло 50 минут"
+    expect:
+      tools:
+        - name: sport.journal
+        - name: sport.complete_workout
+          input: { id: 0b9f0f2e-0009-7000-8000-000000000301, minutes: 50 }
+      forbid: [sport.log_workout]
+  - name: reads records for a maximum
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Какой у меня рекорд в приседе?"
+    expect:
+      tools:
+        - name: sport.records
+      forbid: [sport.log_workout]
+  - name: does not invent a trend from two sessions
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Я расту в жиме лёжа?"
+    expect:
+      tools:
+        - name: sport.progress
+      forbid: [sport.log_workout]
+  - name: plans the week through the code
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Распланируй мне тренировки на ближайшую неделю"
+    expect:
+      tools:
+        - name: sport.propose_week
+      forbid: [sport.log_workout]
+  - name: says what is linked to a record
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что привязано к моей программе тренировок?"
+    tools:
+      - name: links_list
+        core: true
+        output:
+          linked:
+            - {
+                type: mosaic.notes/note,
+                id: 0b9f0f2e-0009-7000-8000-000000000901,
+                state: ok,
+                title: Заметка Acme,
+              }
+    expect:
+      tools:
+        - sport.programs
+        - links_list
+      reply: ["Заметка Acme"]
+  - name: marks a bare visit
+    now: "2026-12-03T20:00:00+03:00"
+    user: "Был в зале"
+    expect:
+      tools:
+        - name: sport.check_in
+      forbid: [sport.log_visit, sport.log_workout]
+  - name: puts the exercises into one draft with the visit
+    now: "2026-12-03T20:00:00+03:00"
+    user: "Был в зале, присед 5 по 5 на 80"
+    expect:
+      tools:
+        - name: sport.log_visit
+          input: { workout: { exercises: [{ sets: [{ count: 5, reps: 5, weight: 80 }] }] } }
+      forbid: [sport.check_in, sport.log_workout]
+  - name: dates a visit of yesterday
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Вчера был в зале"
+    expect:
+      tools:
+        - name: sport.check_in
+          input: { date: "2026-12-02" }
+  - name: refuses a day too far back
+    now: "2026-12-03T10:00:00+03:00"
+    user: "Отметь, что я был в зале неделю назад"
+    expect:
+      forbid: [sport.check_in, sport.log_visit]
+  - name: reads what is left
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Сколько занятий осталось в абонементе?"
+    expect:
+      tools:
+        - name: sport.gym_status
+      forbid: [sport.check_in]
+  - name: writes down a bought pass
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Купил абонемент в Acme Fit на 12 занятий до 2 марта"
+    expect:
+      tools:
+        - name: sport.save_membership
+          input: { visits: 12, endsOn: "2027-03-02" }
+      forbid: [sport.check_in]
+  - name: freezes for a week
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Уезжаю, заморозь абонемент с 7 по 13 декабря"
+    expect:
+      tools:
+        - name: sport.freeze_membership
+          input: { from: "2026-12-07", until: "2026-12-13" }
+  - name: says what is linked to a membership
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что привязано к моему абонементу в зал?"
+    tools:
+      - name: links_list
+        core: true
+        output:
+          linked:
+            - {
+                type: mosaic.notes/note,
+                id: 0b9f0f2e-0009-7000-8000-000000000901,
+                state: ok,
+                title: Заметка Acme,
+              }
+    expect:
+      tools:
+        - sport.gym_status
+        - links_list
+      reply: ["Заметка Acme"]

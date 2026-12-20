@@ -1,0 +1,25 @@
+name: A module does not work
+description: Something in a module is broken or looks wrong
+labels: [bug]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module and its version
+      placeholder: Finance 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: hub
+    attributes:
+      label: Version of the hub
+      description: Settings → About the hub
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+      description: Steps, an error from the card of the module, a screenshot. No personal data, please
+    validations:
+      required: true

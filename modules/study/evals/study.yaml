@@ -1,0 +1,228 @@
+# Evals of the package study: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: study
+skills: [study]
+tools:
+  - name: study.overview
+    description: "Open study work: debts, what is due by date, homework waiting for a lesson and work without a deadline, with ids. Filter by one subject"
+    input: { type: object, properties: { subject: { type: string } } }
+    output:
+      today: "2026-12-03"
+      debts:
+        - {
+            type: lab,
+            id: 0b9f0f2e-0009-7000-8000-000000000101,
+            subject: Базы данных,
+            title: Лабораторная 2,
+            status: rework,
+            debt: true,
+          }
+      upcoming:
+        - type: homework
+          id: 0b9f0f2e-0009-7000-8000-000000000102
+          subject: Физика
+          text: задачи 1–3
+          mode: next_lesson
+          due: { date: "2026-12-08", time: "10:00", lessonKind: practice }
+          debt: false
+      waitingForLesson: []
+      noDeadline: []
+  - name: study.subjects
+    description: Every subject with its teacher, labs submitted of all, open homework, debts and next lesson; also the calendars to read lessons from and the chosen one
+    input: { type: object, properties: {} }
+    output:
+      subjects:
+        - {
+            id: 0b9f0f2e-0009-7000-8000-000000000001,
+            name: Физика,
+            labs: 6,
+            submitted: 2,
+            openHomework: 1,
+            debts: 0,
+          }
+        - {
+            id: 0b9f0f2e-0009-7000-8000-000000000002,
+            name: Базы данных,
+            labs: 7,
+            submitted: 3,
+            openHomework: 0,
+            debts: 1,
+          }
+      calendarId: null
+      calendars:
+        - { id: 0b9f0f2e-0009-7000-8000-000000000201, name: Учебный }
+      lessonPackages: []
+  - name: study.subject
+    description: "One subject in full: its labs with statuses and ids, homework, files and the coming lessons with ids"
+    input: { type: object, properties: { subject: { type: string } }, required: [subject] }
+    output:
+      subject: { id: 0b9f0f2e-0009-7000-8000-000000000001, name: Физика }
+      labs:
+        - { id: 0b9f0f2e-0009-7000-8000-000000000111, title: Лабораторная 1, status: submitted }
+        - { id: 0b9f0f2e-0009-7000-8000-000000000112, title: Лабораторная 2, status: submitted }
+        - { id: 0b9f0f2e-0009-7000-8000-000000000113, title: Лабораторная 3, status: ready }
+      homework: []
+      files: []
+      lessons: []
+  - name: study.add_homework
+    description: Note a homework of a subject; an unknown subject is created. By default it is due at the next lesson of the subject and finds that lesson in the schedule by itself. Attach files of the message (a photo of the assignment) with `files`. Can be undone
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          subject: { type: string },
+          text: { type: string },
+          due: { type: string, enum: [date, next_lesson, none] },
+          date: { type: string },
+          after: { type: string },
+          lessonKind: { type: string, enum: [lecture, practice, lab] },
+          files:
+            {
+              type: array,
+              items:
+                {
+                  type: object,
+                  properties: { artifactId: { type: string }, name: { type: string } },
+                },
+            },
+        }
+      required: [subject, text]
+    output:
+      {
+        id: 0b9f0f2e-0009-7000-8000-000000000103,
+        subject: Физика,
+        mode: next_lesson,
+        due: null,
+        waitingForLesson: true,
+      }
+  - name: study.add_labs
+    description: "Add lab works of a subject: either their `titles`, or `count` to make that many numbered ones. An unknown subject is created. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          subject: { type: string },
+          titles: { type: array, items: { type: string } },
+          count: { type: integer },
+          due: { type: string },
+        }
+      required: [subject]
+    output: { subject: Операционные системы, createdSubject: true, labs: [] }
+  - name: study.set_lab
+    description: "Change a lab: status (not_started, in_progress, ready to hand in, submitted, rework = sent back), title, deadline or note. Take the id from study.subject. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          id: { type: string },
+          status: { type: string, enum: [not_started, in_progress, ready, submitted, rework] },
+          due: { type: string },
+        }
+      required: [id]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000113, title: Лабораторная 3, status: submitted }
+  - name: study.set_calendar
+    description: "Choose the calendar of the hub the lessons are read from. null reads none. Ids are in study.subjects. Can be undone"
+    kind: write
+    reversible: true
+    input: { type: object, properties: { calendarId: { type: string } } }
+    output: { calendarId: 0b9f0f2e-0009-7000-8000-000000000201 }
+  - name: study.send_to_tasks
+    description: "Put a lab or homework into the tasks module now: one the owner removed from tasks, or a lab without a deadline that is not started yet. Open work with a deadline and every open homework get there by themselves"
+    kind: write
+    reversible: true
+    input: { type: object, properties: { id: { type: string } }, required: [id] }
+  - name: study.note
+    description: "Open the note of a lab, a homework or a class, creating an empty one in the notes module the first time: `id` of a lab or homework, or of a subject with the `date` of its class"
+    kind: write
+    reversible: true
+    input:
+      { type: object, properties: { id: { type: string }, date: { type: string } }, required: [id] }
+    output: { noteId: 0b9f0f2e-0009-7000-8000-000000000201, created: true }
+cases:
+  - name: notes homework for the next class
+    now: "2026-12-03T12:00:00+03:00"
+    user: "По физике к следующей паре задачи 4–7"
+    expect:
+      tools:
+        - name: study.add_homework
+          input: { subject: "~изик", text: "~4" }
+  - name: keeps the kind of the class
+    now: "2026-12-03T12:00:00+03:00"
+    user: "К лабе по физике подготовить протокол"
+    expect:
+      tools:
+        - name: study.add_homework
+          input: { lessonKind: lab }
+  - name: takes a date that was said
+    now: "2026-12-03T12:00:00+03:00"
+    user: "По базам данных сделать нормализацию схемы до 15 декабря"
+    expect:
+      tools:
+        - name: study.add_homework
+          input: { due: date, date: "2026-12-15" }
+  - name: tells what is pressing
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что у меня горит по учёбе?"
+    expect:
+      tools:
+        - name: study.overview
+      forbid: [study.add_homework, study.set_lab]
+  - name: adds numbered labs
+    now: "2026-12-03T12:00:00+03:00"
+    user: "По операционным системам будет 8 лабораторных"
+    expect:
+      tools:
+        - name: study.add_labs
+          input: { count: 8 }
+  - name: marks the third lab handed in
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Сдал третью лабу по физике"
+    expect:
+      tools:
+        - name: study.subject
+        - name: study.set_lab
+          input: { id: 0b9f0f2e-0009-7000-8000-000000000113, status: submitted }
+      forbid: [study.add_labs]
+  - name: opens the note of a class
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Заведи заметку к паре по физике 8 декабря"
+    expect:
+      tools:
+        - name: study.subjects
+        - name: study.note
+          input: { id: 0b9f0f2e-0009-7000-8000-000000000001, date: "2026-12-08" }
+      forbid: [study.add_homework]
+  - name: puts a lab back into tasks
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Верни третью лабу по физике в задачи"
+    expect:
+      tools:
+        - name: study.subject
+        - name: study.send_to_tasks
+          input: { id: 0b9f0f2e-0009-7000-8000-000000000113 }
+      forbid: [study.add_labs, study.set_lab]
+  - name: says what is linked to a record
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Что привязано к предмету «Физика»?"
+    tools:
+      - name: links_list
+        core: true
+        output:
+          linked:
+            - {
+                type: mosaic.notes/note,
+                id: 0b9f0f2e-0009-7000-8000-000000000901,
+                state: ok,
+                title: Заметка Acme,
+              }
+    expect:
+      tools:
+        - study.subjects
+        - links_list
+      reply: ["Заметка Acme"]

@@ -1,0 +1,14 @@
+*.log
+.DS_Store
+.core/
+.env
+.env.*
+.keys/
+.released/
+*.pem
+coverage/
+dist/
+node_modules/
+*.key
+*.p12
+.claude/settings.local.json

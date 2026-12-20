@@ -1,0 +1,388 @@
+{
+  "module": "Food",
+  "loading": "Loading the food diary",
+  "back": "To the diary",
+  "loadError": {
+    "title": "The food screen did not load",
+    "explanation": "The hub did not answer the module, your records are still there",
+    "retry": "Try again"
+  },
+  "diary": {
+    "title": "Diary",
+    "subtitle": "What you ate and what is left for the day",
+    "write": "Write down",
+    "photo": "From a photo"
+  },
+  "day": {
+    "nav": "Day of the diary",
+    "today": "Today",
+    "previous": "Previous day",
+    "next": "Next day",
+    "backToToday": "Back to today",
+    "eaten": "kcal eaten",
+    "left": "kcal left",
+    "over": "kcal over the goal",
+    "ofGoal": "{eaten} of {goal} kcal",
+    "bonus": "The goal is {n} kcal higher for the workout",
+    "aboveGoal": "above the goal",
+    "partial": "Some foods have no macros, so protein, fat and carbs add up to less than was eaten",
+    "setGoal": "Set a daily goal",
+    "emptyMeal": "Nothing written yet",
+    "addTo": "Add to {meal}",
+    "repeat": "Same as yesterday",
+    "repeatLabel": "{meal}: write the same as yesterday"
+  },
+  "meal": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snack"
+  },
+  "mealFor": {
+    "breakfast": "breakfast",
+    "lunch": "lunch",
+    "dinner": "dinner",
+    "snack": "a snack"
+  },
+  "macro": {
+    "protein": "Protein",
+    "fat": "Fat",
+    "carbs": "Carbs"
+  },
+  "unit": {
+    "g": "g",
+    "kcal": "kcal",
+    "gramsOf": "{n} g",
+    "kcalOf": "{n} kcal",
+    "mlOf": "{n} ml",
+    "of": "{done} of {goal}",
+    "per100": "{n} kcal per 100 g",
+    "macros": "P {protein} F {fat} C {carbs}"
+  },
+  "water": {
+    "title": "Water",
+    "of": "{done} of {goal} ml",
+    "add": "{n} ml",
+    "takeBack": "Take back the last water entry"
+  },
+  "advice": {
+    "title": "For today",
+    "nothing": "Nothing to add, the day is on track",
+    "caveat": "This is arithmetic on your records and goals, not medical advice",
+    "noGoal": "Set an energy goal to see what is left for the day",
+    "nothingYet": "Nothing is written down today yet",
+    "workoutAdds": "A workout is planned today, the goal of the day counts it once it is done",
+    "over": "You are {kcal} kcal over the goal",
+    "afterWorkout": "The workout raised the goal of the day by {kcal} kcal",
+    "left": "{kcal} kcal are left",
+    "leftFor": "{kcal} kcal are left for {meals}",
+    "leftSplit": "{kcal} kcal are left for {meals}, about {each} each",
+    "and": " and ",
+    "protein": "Protein is {grams} g short of the goal",
+    "proteinWith": "Protein is {grams} g short of the goal, from your products: {picks}",
+    "pick": "{name} {grams} g ({kcal} kcal, {protein} g protein)",
+    "beforeWorkout": "The workout starts at {start}, a meal fits best before {eatBy}",
+    "busyMeal": "Little time for {meal}: the calendar is busy from {from} to {to}",
+    "lowSoFar": "Only {percent}% of the daily goal is eaten by this hour",
+    "water": "{ml} ml of water are left to the goal"
+  },
+  "outside": {
+    "sport": "Workouts are not counted: the Sport package is missing or did not answer",
+    "calendar": "The schedule is not counted: the hub calendar did not answer"
+  },
+  "quick": {
+    "label": "What you ate, in one line",
+    "placeholder": "rolled oats 60 g and a banana",
+    "read": "Read"
+  },
+  "editor": {
+    "new": "New meal",
+    "edit": "Meal",
+    "saved": "Saved",
+    "remove": "Remove the meal",
+    "removed": "The meal is removed",
+    "removeTitle": "Remove this meal?",
+    "removeText": "All of its foods leave the diary. They cannot be brought back.",
+    "add": "Add a food",
+    "byHand": "Type by hand",
+    "total": "Total",
+    "unknown": "Could not count: {names}. Find these foods below or type their energy"
+  },
+  "field": {
+    "kind": "Meal",
+    "date": "Day",
+    "time": "Time",
+    "note": "Note"
+  },
+  "item": {
+    "name": "Name",
+    "grams": "Weight, g",
+    "estimate": "estimate",
+    "remove": "Remove {name}"
+  },
+  "problem": {
+    "items": "Add at least one food",
+    "name": "Every food needs a name",
+    "kcal": "Type the energy of every food",
+    "number": "Check the numbers: one is unreadable or out of range",
+    "future": "This day has not come yet",
+    "date": "Choose a day",
+    "goals": "Check the numbers: energy from 800 to 8000, other goals whole and positive",
+    "product": "A name and energy per 100 g are needed, a recipe needs at least one ingredient with a weight"
+  },
+  "picker": {
+    "way": "How to find a food",
+    "bySearch": "Search",
+    "byBarcode": "Barcode",
+    "search": "Name of a food",
+    "own": "My products",
+    "basic": "Plain foods",
+    "nothing": "Nothing of yours matches",
+    "online": "Search Open Food Facts",
+    "onlinePrivacy": "Only the words in the search field are sent to Open Food Facts",
+    "onlineNothing": "Open Food Facts found nothing",
+    "fromOnline": "Open Food Facts"
+  },
+  "barcode": {
+    "title": "Barcode",
+    "photo": "Take or choose a photo of the code",
+    "reading": "Reading the code",
+    "digits": "Digits under the bars",
+    "find": "Find",
+    "none": "The code was not read: take it closer and straighter or type the digits",
+    "notPicture": "This file did not open as a picture",
+    "wrong": "The digits do not match their check digit",
+    "privacy": "The photo is read in the browser and goes nowhere, only the digits are sent to look it up",
+    "unknown": "Neither your catalogue nor Open Food Facts knows this code",
+    "addOwn": "Add your own product with this code"
+  },
+  "photo": {
+    "title": "Photos of food",
+    "choose": "Take or choose up to {n} photos",
+    "hint": "Hint",
+    "hintExample": "a 26 cm plate, cooked in oil",
+    "privacy": "The model gets only these photos and the hint, no goals and no diary. The figures are an estimate you can correct",
+    "send": "Send to be read",
+    "sent": "The photo is sent, a draft will appear in the diary",
+    "picture": "Photo {n}",
+    "remove": "Remove photo {n}",
+    "drop": "Drop to read the photos"
+  },
+  "pending": {
+    "title": "Photos being read",
+    "reading": "Reading the photo",
+    "ready": "A draft waits to be checked",
+    "check": "Check",
+    "retry": "Again",
+    "settings": "Set up AI",
+    "remove": "Remove the photo",
+    "discarded": "The photo is removed"
+  },
+  "review": {
+    "title": "Check the draft",
+    "hint": "Weights and figures from a photo are rough: correct what you know better and save"
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Your products, recipes and favourites",
+    "filter": "Which to show",
+    "all": "All",
+    "favorites": "Favourites",
+    "recipes": "Recipes",
+    "search": "Search yours",
+    "nothing": "Nothing found",
+    "empty": "No products of your own yet",
+    "emptyText": "Add what you eat often, later a name and grams are enough",
+    "favorite": "Favourite",
+    "favoriteOf": "Favourite: {name}"
+  },
+  "product": {
+    "new": "New product",
+    "edit": "Product",
+    "kind": "Kind of record",
+    "food": "Product",
+    "recipe": "Recipe",
+    "name": "Name",
+    "brand": "Brand",
+    "barcode": "Barcode",
+    "portion": "Usual portion, g",
+    "ingredients": "Ingredients",
+    "addIngredient": "Add an ingredient",
+    "gramsOf": "Weight in grams: {name}",
+    "cooked": "Weight of the ready dish, g",
+    "cookedHint": "sum of the ingredients",
+    "fromOnline": "Figures from Open Food Facts are filled in by volunteers, compare them with the pack",
+    "saved": "The product is saved",
+    "remove": "Remove the product",
+    "removed": "The product is removed",
+    "removeTitle": "Remove this product?",
+    "removeText": "It leaves the catalogue for good. Meals already written keep their figures."
+  },
+  "progress": {
+    "title": "Goals and charts",
+    "subtitle": "How the days add up over a week and a month",
+    "period": "Period",
+    "empty": "Nothing written in this period",
+    "emptyText": "Charts appear after the first records",
+    "line": "goal {value}",
+    "goalOfDay": "goal of the day {n}",
+    "averageEnergy": "Average energy",
+    "overDays": "over logged days: {n}",
+    "within": "Days within the goal",
+    "noGoal": "no goal set",
+    "misses": "under: {under}, over: {over}",
+    "averageProtein": "Average protein",
+    "averageWater": "Average water"
+  },
+  "period": {
+    "week": "Week",
+    "month": "Month"
+  },
+  "verdict": {
+    "under": "under the goal",
+    "within": "within the goal",
+    "over": "over the goal"
+  },
+  "chart": {
+    "energy": "Energy by day",
+    "zero": "0",
+    "nothing": "nothing written",
+    "table": "As a table"
+  },
+  "table": {
+    "day": "Day",
+    "goal": "Goal"
+  },
+  "goals": {
+    "title": "Daily goals",
+    "none": "No goals yet, without them the diary only counts what was eaten",
+    "set": "Set",
+    "change": "Change",
+    "saved": "Goals are saved",
+    "hint": "Type your own numbers, an empty field means no goal",
+    "bonusHint": "The extra is added to the energy goal on a workout day known to the Sport package: half for a light one, half as much again for a hard one",
+    "kcal": "Energy, kcal",
+    "protein": "Protein, g",
+    "fat": "Fat, g",
+    "carbs": "Carbs, g",
+    "water": "Water, ml",
+    "trainingBonus": "For a workout, kcal"
+  },
+  "view": {
+    "today": "Left for today",
+    "week": "Food of the week",
+    "meals": "Meals of today",
+    "open": "Open the diary",
+    "eaten": "Eaten",
+    "left": "Left",
+    "over": "Over the goal",
+    "bonus": "The goal is {n} kcal higher for the workout",
+    "average": "{kcal} kcal on average, logged days: {days}",
+    "empty": "Nothing written yet",
+    "emptyText": "Tell what you ate"
+  },
+  "draft": {
+    "waiting": "The draft waits for a confirmation on its card",
+    "alreadyWritten": "This meal of the day is already written, the draft adds another"
+  },
+  "preview": {
+    "meal": "Meal",
+    "items": "Foods",
+    "energy": "Energy",
+    "product": "Product",
+    "per100": "Per 100 g"
+  },
+  "brief": {
+    "goal": "Goal for today {kcal} kcal",
+    "yesterday": "Yesterday {kcal} kcal were written",
+    "eaten": "Eaten {kcal} kcal",
+    "eatenOf": "Eaten {kcal} of {goal} kcal, {left} left",
+    "eatenOver": "Eaten {kcal} of {goal} kcal, {left} over the goal",
+    "protein": "Protein {eaten} of {goal} g",
+    "water": "Water {ml} ml",
+    "waterOf": "Water {ml} of {goal} ml"
+  },
+  "command": {
+    "logHint": "Write it like this: /food_log rolled oats 60 g and a banana. Give an unknown food its energy: soup 250 kcal",
+    "waterHint": "Give the volume in millilitres: /food_water 300",
+    "codeHint": "Give all the digits of the barcode: /food_code 4600000000008",
+    "codeUnknown": "Neither your catalogue nor Open Food Facts knows this code",
+    "codeLog": "To write it down: /food_log {name} 100 g"
+  },
+  "errors": {
+    "FOOD_NOT_FOUND": {
+      "title": "Nothing found",
+      "explanation": "There is no record at this address: it was removed or is not yours",
+      "action": "Open the diary or the list of products"
+    },
+    "FOOD_INVALID": {
+      "title": "The data does not add up",
+      "explanation": "One of the values does not fit",
+      "action": "Check the fields and try again"
+    },
+    "FOOD_FUTURE_DAY": {
+      "title": "This day has not come yet",
+      "explanation": "Food and water are written only for today and earlier days",
+      "action": "Choose today or an earlier day"
+    },
+    "FOOD_UNKNOWN_ITEM": {
+      "title": "A food is not counted",
+      "explanation": "It is neither among your products nor the plain foods and no energy was given",
+      "action": "Find it by search or give its energy"
+    },
+    "FOOD_BARCODE_TAKEN": {
+      "title": "This barcode is taken",
+      "explanation": "Another product of yours already has this code",
+      "action": "Open that product or drop the code"
+    },
+    "FOOD_PICTURE_REFUSED": {
+      "title": "The photo was refused",
+      "explanation": "PNG, JPEG and WebP up to 4 MB fit, no more than three at once",
+      "action": "Choose another photo"
+    },
+    "FOOD_NO_VISION": {
+      "title": "Nothing can read the photo",
+      "explanation": "AI is off or no model is chosen for the vision role",
+      "action": "Set up a model or write the food by hand"
+    },
+    "FOOD_AI_LIMIT": {
+      "title": "The AI limit is spent",
+      "explanation": "The daily limit of the module or the budget of the hub for models is used up",
+      "action": "Try tomorrow or write the food by hand"
+    },
+    "FOOD_NOT_UNDERSTOOD": {
+      "title": "No food was made out",
+      "explanation": "The model saw no food or answered out of shape",
+      "action": "Take a closer photo in better light, add a hint or write it by hand"
+    },
+    "FOOD_READ_FAILED": {
+      "title": "The photo was not read",
+      "explanation": "The model did not answer",
+      "action": "Try the reading again a little later"
+    },
+    "FOOD_BUSY": {
+      "title": "Not yet",
+      "explanation": "This photo is still being read or the queue is full",
+      "action": "Wait for the reading or remove some photos"
+    },
+    "FOOD_SEARCH_OFF": {
+      "title": "Open Food Facts search is off",
+      "explanation": "It is switched off in the settings of the module",
+      "action": "Switch it on in the settings or add the product by hand"
+    },
+    "FOOD_SEARCH_FAILED": {
+      "title": "Open Food Facts did not answer",
+      "explanation": "The service is unreachable or answered with an error",
+      "action": "Try later or add the product by hand"
+    }
+  },
+  "entities": {
+    "meal": {
+      "date": "Day",
+      "time": "Time",
+      "kind": "Meal",
+      "note": "Note",
+      "items": "Foods"
+    }
+  }
+}

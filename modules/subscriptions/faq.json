@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Где хранятся мои подписки?",
+        "en": "Where are my subscriptions stored?"
+      },
+      "a": {
+        "ru": "На вашем хабе. Аккаунт SubsVault или другие сервисы не нужны.",
+        "en": "On your hub. No SubsVault account or other service is needed."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как работают напоминания?",
+        "en": "How do reminders work?"
+      },
+      "a": {
+        "ru": "У каждой подписки свои напоминания: в день списания или за несколько дней. Они приходят в 9:00 по вашему времени и сдвигаются сами, когда вы записываете оплату.",
+        "en": "Each subscription has its own reminders: on the day or some days before. They come at 9:00 your time and move by themselves when you record a payment."
+      }
+    },
+    {
+      "q": {
+        "ru": "Попадают ли оплаты в «Финансы»?",
+        "en": "Do payments go to Finance?"
+      },
+      "a": {
+        "ru": "Да, если модуль «Финансы» установлен: оплата становится расходом. Для отдельной подписки это можно выключить в её настройках. Удалённая оплата убирает и расход.",
+        "en": "Yes, if the Finance module is installed: a payment becomes an expense. You can switch it off for a single subscription. A deleted payment takes its expense back."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как посчитана цена в месяц?",
+        "en": "How is the price per month counted?"
+      },
+      "a": {
+        "ru": "Цена делится на число месяцев периода: годовая подписка за 1200 даёт 100 в месяц. Посуточная считается как 30,4375 дней. Разовые платежи в сумму не входят. Валюты не пересчитываются и считаются отдельно.",
+        "en": "The price is divided by the months of its period: a yearly 1200 is 100 a month. A daily one counts 30.4375 days. One-time payments are not included. Currencies are not converted and are counted apart."
+      }
+    }
+  ]
+}

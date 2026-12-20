@@ -1,0 +1,111 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.screentime",
+  "slug": "screentime",
+  "name": { "ru": "Экранное время", "en": "Screen time" },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Экранное время с Mac и телефона по скриншотам или вручную: категории приложений, графики за день, неделю и месяц, предупреждения о лимитах",
+    "en": "Screen time of a Mac and a phone from screenshots or by hand: categories of apps and sites, day, week and month charts, limit warnings"
+  },
+  "keywords": [
+    "экранн",
+    "скринтайм",
+    "залипа",
+    "соцсет",
+    "ютуб",
+    "youtube",
+    "приложени",
+    "screentime",
+    "screen",
+    "wellbeing",
+    "цифров"
+  ],
+  "author": { "name": "MosaicOne" },
+  "license": "MIT",
+  "tile": { "color": "tg-inbox", "icon": "device-mobile" },
+  "engines": { "mosaic": ">=1.0.0" },
+  "permissions": {
+    "ai": { "roles": ["vision"], "dailyTokens": 80000 },
+    "notify": true,
+    "artifacts": true
+  },
+  "events": {
+    "publishes": ["screentime.changed", "screentime.report_saved", "screentime.screenshot_queued"]
+  },
+  "errors": {
+    "SCREENTIME_NOT_FOUND": { "status": 404 },
+    "SCREENTIME_INVALID": { "status": 422 },
+    "SCREENTIME_FUTURE_DAY": { "status": 422 },
+    "SCREENTIME_NAME_TAKEN": { "status": 409 },
+    "SCREENTIME_TOO_MANY": { "status": 422 },
+    "SCREENTIME_PICTURE_REFUSED": { "status": 422 },
+    "SCREENTIME_NO_VISION": { "status": 422 },
+    "SCREENTIME_AI_LIMIT": { "status": 429 },
+    "SCREENTIME_NOT_UNDERSTOOD": { "status": 422 },
+    "SCREENTIME_READ_FAILED": { "status": 502 },
+    "SCREENTIME_BUSY": { "status": 409 }
+  },
+  "backend": { "entry": "backend/index.js" },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "OverviewScreen",
+          "nav": {
+            "group": "modules",
+            "order": 60,
+            "title": { "ru": "Обзор", "en": "Overview" },
+            "icon": "chart-bar"
+          }
+        },
+        {
+          "path": "/trends",
+          "component": "TrendsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 61,
+            "title": { "ru": "Тренды", "en": "Trends" },
+            "icon": "chart-line"
+          }
+        },
+        {
+          "path": "/rules",
+          "component": "RulesScreen",
+          "nav": {
+            "group": "modules",
+            "order": 62,
+            "title": { "ru": "Категории и лимиты", "en": "Categories and limits" },
+            "icon": "gauge"
+          }
+        },
+        { "path": "/:id", "component": "OverviewScreen" }
+      ],
+      "entityLinks": [{ "entity": "day", "path": "/:id" }],
+      "tour": {
+        "title": { "ru": "Экранное время", "en": "Screen time" },
+        "text": {
+          "ru": "Загрузите скриншот «Экранного времени» или «Цифрового благополучия» или запишите минуты вручную. Категории, графики и лимиты считаются без ИИ.",
+          "en": "Upload a screenshot of Screen Time or Digital Wellbeing, or write the minutes down by hand. Categories, charts and limits need no AI."
+        },
+        "target": "add"
+      },
+      "slots": [{ "slot": "home.widgets", "view": "screentime.today", "order": 46 }]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "showInCalendar",
+      "label": {
+        "ru": "Показывать итог дня в календаре",
+        "en": "Show the day total on the calendar"
+      },
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

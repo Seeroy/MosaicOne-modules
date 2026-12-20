@@ -1,0 +1,38 @@
+suite: subscriptions
+skills: [subscriptions]
+tools:
+  - name: subscriptions.list
+    description: List personal subscriptions with price, currency, period, next due date, category and the monthly cost
+    input: { type: object, properties: {} }
+    output:
+      perMonthMinor: { RUB: 39900 }
+      items:
+        [{ name: Acme, amountMinor: 39900, currency: RUB, intervalMonths: 1, dueOn: "2026-12-20" }]
+  - name: subscriptions.add
+    description: Add a personal subscription
+    input:
+      type: object
+      properties: { name: { type: string }, price: { type: number }, period: { type: string } }
+    output: { added: true }
+  - name: subscriptions.pay
+    description: Record a payment of a personal subscription
+    input:
+      type: object
+      properties: { subscription: { type: string }, periods: { type: number } }
+    output: { paid: true, dueOn: "2027-01-20" }
+cases:
+  - name: lists personal subscriptions
+    now: "2026-12-17T10:00:00+03:00"
+    user: "Какие у меня подписки?"
+    expect:
+      tools: [subscriptions.list]
+  - name: adds a subscription
+    now: "2026-12-17T10:00:00+03:00"
+    user: "Добавь подписку Acme за 399 рублей в месяц"
+    expect:
+      tools: [subscriptions.add]
+  - name: records a payment for a year
+    now: "2026-12-17T10:00:00+03:00"
+    user: "Продлил Acme сразу на 12 месяцев"
+    expect:
+      tools: [subscriptions.pay]

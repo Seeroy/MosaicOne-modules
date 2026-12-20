@@ -1,0 +1,873 @@
+{
+  "back": "Back to the car",
+  "loading": "Loading...",
+  "more": "Show more",
+  "delete": "Delete",
+  "screen": {
+    "title": "Car"
+  },
+  "common": {
+    "yes": "yes",
+    "no": "no"
+  },
+  "loadError": {
+    "title": "Could not read the car journal",
+    "explanation": "The hub did not answer the request of the module, nothing recorded is lost",
+    "retry": "Try again"
+  },
+  "saveError": {
+    "title": "Could not save",
+    "explanation": "The hub did not take the request of the module, nothing changed in the journal",
+    "action": "Check the fields and try again"
+  },
+  "types": {
+    "fuel": "Fill-up",
+    "repair": "Repair",
+    "mileage": "Odometer",
+    "tires": "Tyre work",
+    "expense": "Expense"
+  },
+  "new": {
+    "fuel": "New fill-up",
+    "repair": "New repair",
+    "mileage": "New odometer reading",
+    "tires": "New tyre work",
+    "expense": "New expense"
+  },
+  "categories": {
+    "wash": "Wash",
+    "parking": "Parking",
+    "fine": "Fine",
+    "insurance": "Insurance",
+    "tax": "Tax",
+    "toll": "Toll",
+    "accessories": "Accessories",
+    "other": "Other"
+  },
+  "itemKinds": {
+    "work": "Work",
+    "part": "Part"
+  },
+  "tireActions": {
+    "seasonal_swap": "Seasonal swap",
+    "mounting": "Mounting",
+    "balancing": "Balancing",
+    "repair": "Tyre repair",
+    "purchase": "Purchase",
+    "storage": "Storage",
+    "other": "Other"
+  },
+  "seasons": {
+    "summer": "Summer",
+    "winter": "Winter",
+    "all_season": "All season"
+  },
+  "seasonSet": {
+    "summer": "Summer tyres",
+    "winter": "Winter tyres",
+    "all_season": "All-season tyres"
+  },
+  "bodyTypes": {
+    "sedan": "Sedan",
+    "hatchback": "Hatchback",
+    "liftback": "Liftback",
+    "wagon": "Wagon",
+    "crossover": "Crossover",
+    "suv": "SUV",
+    "coupe": "Coupe",
+    "convertible": "Convertible",
+    "minivan": "Minivan",
+    "pickup": "Pickup",
+    "van": "Van",
+    "other": "Other"
+  },
+  "fuelTypes": {
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "lpg": "LPG",
+    "electric": "Electric",
+    "hybrid": "Hybrid"
+  },
+  "consumptionModes": {
+    "all": "all time",
+    "last_fill": "last tank",
+    "last_month": "last 30 days"
+  },
+  "tireStatuses": {
+    "mounted": "On the car",
+    "stored": "Stored",
+    "retired": "Retired"
+  },
+  "dueStates": {
+    "soon": "Soon",
+    "overdue": "Due",
+    "ok": "Fine"
+  },
+  "fields": {
+    "car": "Car",
+    "date": "When",
+    "odometer": "Odometer, km",
+    "cost": "Total",
+    "title": "Title",
+    "place": "Place",
+    "note": "Note",
+    "liters": "Litres",
+    "pricePerLiter": "Price per litre",
+    "grade": "Fuel grade",
+    "fullTank": "Full tank",
+    "category": "Category",
+    "action": "Work",
+    "season": "Season",
+    "name": "Name",
+    "make": "Make",
+    "model": "Model",
+    "year": "Year",
+    "plate": "Plate",
+    "color": "Colour",
+    "bodyType": "Body",
+    "fuelType": "Fuel",
+    "engineVolume": "Engine, l",
+    "powerHp": "Power, hp",
+    "tankLiters": "Tank, l",
+    "currency": "Currency",
+    "soldOn": "Day of the sale",
+    "soldOdometer": "Odometer at the sale, km",
+    "soldPrice": "Sale price",
+    "brand": "Maker",
+    "size": "Size",
+    "studded": "Studded",
+    "dotWeek": "Week made (DOT)",
+    "dotYear": "Year made (DOT)",
+    "initialMileage": "Distance before the journal, km",
+    "storage": "Kept at",
+    "source": "Source",
+    "insurer": "Insurer",
+    "policyNumber": "Policy number",
+    "startsOn": "Starts on",
+    "endsOn": "Ends on",
+    "premium": "Premium",
+    "sumInsured": "Sum insured",
+    "franchise": "Franchise",
+    "territory": "Territory",
+    "kt": "Territory coefficient",
+    "drivers": "Drivers",
+    "unlimitedDrivers": "Any driver",
+    "usageMonths": "Months of use",
+    "number": "Policy number",
+    "birthDate": "Birth date",
+    "licenseSince": "Licensed since",
+    "isOwner": "This is me",
+    "driver": "Driver",
+    "amount": "Amount paid",
+    "atFault": "Driver at fault",
+    "intervalKm": "Every, km",
+    "intervalMonths": "Or every, months",
+    "matchWords": "Other words of a work order",
+    "lastDoneOn": "Done last on",
+    "lastDoneOdometer": "Odometer then, km",
+    "active": "Remind",
+    "kbm": "Bonus-malus coefficient now",
+    "mountedOn": "Put on"
+  },
+  "units": {
+    "km": "{n} km",
+    "liters": "{n} l",
+    "months": "{n} months",
+    "days": "{n} days",
+    "per100": "{n} l/100 km",
+    "years": "{n} years",
+    "short": {
+      "km": "km",
+      "months": "mo",
+      "litre": "l",
+      "hp": "hp"
+    },
+    "hp": "{n} hp"
+  },
+  "warnings": {
+    "duplicate": "A similar record is already there",
+    "duplicateOn": "A similar record of {day} is already there",
+    "tankOverflow": "More litres than the tank holds ({n} l)",
+    "odometerBelow": "The odometer is below the previous one ({km})",
+    "odometerJump": "The odometer grew by more than 20,000 km",
+    "odometerAbove": "The odometer is above the next record ({km})",
+    "samePlate": "A car with this plate is already there: {name}",
+    "scheduleReplaced": "The present schedule ({n} lines) will be replaced",
+    "samePolicy": "This policy is already there",
+    "completes": "Will mark as done: {list}"
+  },
+  "tireWarnings": {
+    "too_old": "The tyres are {n} years old, time to replace them",
+    "aging": "The tyres are {n} years old, worth a check",
+    "worn": "{km} km driven, check the tread",
+    "studs_in_summer": "Studs are not allowed in summer",
+    "summer_in_winter": "Summer tyres are not allowed in winter"
+  },
+  "swap": {
+    "title": "Tyre swap: {set}"
+  },
+  "schedule": {
+    "title": "Maintenance schedule",
+    "subtitle": "The jobs and intervals of your car",
+    "count": "lines: {n}",
+    "empty": "No schedule yet",
+    "emptyText": "Fill it in or ask the assistant to find it",
+    "fill": "Fill in",
+    "change": "Change",
+    "addLine": "Add a line",
+    "removeLine": "Remove the line",
+    "remind": "Reminders from the schedule",
+    "reminded": "Reminders added",
+    "byRun": "about {n} days by your pace",
+    "done": "Done: {when}",
+    "has": "has a reminder",
+    "fix": "Fix with AI",
+    "fixAsk": "Fix the maintenance schedule of {car}: ",
+    "hint": "Reminders are made for the jobs that have none yet, counted from the present odometer",
+    "hasShort": "set"
+  },
+  "entry": {
+    "newSet": "A new set"
+  },
+  "car": {
+    "unnamed": "My car",
+    "one": "Car",
+    "new": "New car",
+    "change": "Change the car",
+    "current": "Current",
+    "archived": "Archived",
+    "sold": "Sold",
+    "soldOn": "Sold on {day}",
+    "select": "Make current",
+    "restore": "Restore",
+    "sell": "Sold, to the archive",
+    "sellAbout": "The journal stays, no new records can be added. Without a day of sale the car is only put away",
+    "photo": "Photo of the car",
+    "characteristics": "Specifications",
+    "toGarage": "Add to the garage",
+    "newHint": "The rest can wait, or send the assistant a photo of the registration",
+    "sellNote": "The journal stays, no new records can be added",
+    "remove": "Delete the car",
+    "report": "PDF report of the car",
+    "reportNote": "The history for a buyer",
+    "startOdometer": "Odometer when added"
+  },
+  "garage": {
+    "title": "Garage",
+    "subtitle": "Your cars, the sold ones too",
+    "add": "Add a car",
+    "empty": "The garage is empty",
+    "emptyText": "Add a car to keep its journal",
+    "mine": "My cars"
+  },
+  "journal": {
+    "subtitle": "Fill-ups, repairs, expenses and the odometer",
+    "type": "Type of records",
+    "all": "All",
+    "total": "Records: {n}, {sum}",
+    "empty": "No records",
+    "emptyText": "Add the first one with a button above or tell the assistant",
+    "title": "Journal",
+    "types": {
+      "fuel": "Fuel",
+      "repair": "Repairs",
+      "mileage": "Odometer",
+      "tires": "Tyres",
+      "expense": "Spending"
+    }
+  },
+  "summary": {
+    "odometer": "Odometer",
+    "perDay": "{n} km a day",
+    "month": "Spent this month",
+    "consumption": "Consumption, l/100 km",
+    "fuel": "Range left",
+    "fuelUnknown": "needs the tank size and full fills"
+  },
+  "items": {
+    "price": "Unit price",
+    "remove": "Remove the line"
+  },
+  "files": {
+    "title": "Receipts and files",
+    "add": "Attach a file",
+    "remove": "Remove the file {name}",
+    "limit": "A photo or a PDF up to 8 MB",
+    "policyTitle": "Policy file"
+  },
+  "reminders": {
+    "off": "off",
+    "until": "until {when}"
+  },
+  "tires": {
+    "title": "Tyres",
+    "subtitle": "Sets, the distance on them and the seasonal swap",
+    "one": "Tyre set",
+    "new": "New set",
+    "swap": "Tyre swap",
+    "putOn": "Put on",
+    "edit": "Change",
+    "retire": "Retire the set",
+    "restore": "Bring back",
+    "empty": "No tyre sets",
+    "emptyText": "Add a set or record a swap",
+    "condition": "Estimated condition",
+    "stored": "In storage",
+    "history": "Tyre work",
+    "archive": "Archive ({n})",
+    "wheels": "Wheels, date of manufacture",
+    "noDot": "no DOT",
+    "swapDo": "Swap",
+    "newSet": "A new set",
+    "newSetNote": "Describe it below",
+    "swapHint": "The set taken off goes to storage, its distance is counted for you",
+    "chosen": "chosen",
+    "work": "Tyre work",
+    "reshoe": "Swap tyres",
+    "total": "{km} in all",
+    "season": "{km} this season",
+    "mountedSince": "on since {date}"
+  },
+  "report": {
+    "pdf": "PDF report",
+    "csv": "CSV table"
+  },
+  "confirm": {
+    "record": "Delete the record \"{what}\" of {car}",
+    "car": "Delete the car {name} with its whole journal ({n} records). There is no way back",
+    "tireSet": "Delete the tyre set \"{name}\"",
+    "reminder": "Delete the reminder \"{name}\"",
+    "policy": "Delete the policy «{what}» of {car} with its spending",
+    "driver": "Delete the driver {name} with the payouts",
+    "payout": "Delete the payout of {date}",
+    "question": "Is it all right?",
+    "save": "Save",
+    "edit": "Change",
+    "drop": "Do not save",
+    "draft": "A draft, check it before saving"
+  },
+  "errors": {
+    "CAR_NOT_FOUND": {
+      "title": "No such thing",
+      "explanation": "It was deleted or the link leads elsewhere",
+      "action": "Open the car module and find it there"
+    },
+    "CAR_NO_CAR": {
+      "title": "No current car",
+      "explanation": "The garage has no car to take the record",
+      "action": "Add a car in the garage"
+    },
+    "CAR_UNKNOWN_CAR": {
+      "title": "Unknown car",
+      "explanation": "No car of that name is in the garage",
+      "action": "Pick a car from the list"
+    },
+    "CAR_ARCHIVED": {
+      "title": "The car is archived",
+      "explanation": "A car that left the garage takes no new records",
+      "action": "Restore it and try again"
+    },
+    "CAR_NAME_TAKEN": {
+      "title": "The name is taken",
+      "explanation": "Another car or driver is called so",
+      "action": "Pick another name"
+    },
+    "CAR_LIMIT_REACHED": {
+      "title": "The limit is reached",
+      "explanation": "The module keeps no more of these",
+      "action": "Delete something and try again"
+    },
+    "CAR_MISSING_VALUE": {
+      "title": "Something is missing",
+      "explanation": "The record makes no sense without it",
+      "action": "Fill in the fields and try again"
+    },
+    "CAR_BAD_DATE": {
+      "title": "The date is wrong",
+      "explanation": "There is no such day or time",
+      "action": "Give the date again"
+    },
+    "CAR_TIRE_SET_UNKNOWN": {
+      "title": "Unknown tyre set",
+      "explanation": "The set was deleted or belongs to another car",
+      "action": "Pick a set on the tyres screen"
+    },
+    "CAR_TIRE_SET_RETIRED": {
+      "title": "The set is retired",
+      "explanation": "Retired tyres are not put on",
+      "action": "Bring the set back first"
+    },
+    "CAR_FILE_MISSING": {
+      "title": "The file will not do",
+      "explanation": "It is empty, gone or neither a photo nor a PDF",
+      "action": "Pick a photo or a PDF"
+    },
+    "CAR_FILE_TOO_LARGE": {
+      "title": "The file is too large",
+      "explanation": "Files are up to 8 MB",
+      "action": "Make the file smaller and try again"
+    },
+    "CAR_FILES_NOT_ALLOWED": {
+      "title": "The module may not keep files",
+      "explanation": "The permission for artifacts or attachments is not granted",
+      "action": "Grant it in Settings, Modules"
+    },
+    "CAR_DRIVER_UNKNOWN": {
+      "title": "No such driver",
+      "explanation": "None of the drivers is called so",
+      "action": "Add the driver or pick one from the list"
+    },
+    "CAR_EMPTY_JOURNAL": {
+      "title": "Nothing to export",
+      "explanation": "The journal of the car has no records for this choice",
+      "action": "Add a record or pick another period"
+    }
+  },
+  "entities": {
+    "car": {
+      "car": "Car",
+      "name": "Name",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "color": "Colour",
+      "plate": "Plate",
+      "bodyType": "Body",
+      "engineVolume": "Engine, l",
+      "powerHp": "Power, hp",
+      "fuelType": "Fuel",
+      "tankLiters": "Tank, l",
+      "odometer": "Odometer, km",
+      "currency": "Currency"
+    },
+    "fuel": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "cost": "Total",
+      "place": "Place",
+      "note": "Note",
+      "receiptId": "Receipt",
+      "receipt2Id": "Receipt",
+      "receipt3Id": "Receipt",
+      "liters": "Litres",
+      "pricePerLiter": "Price per litre",
+      "grade": "Fuel grade",
+      "fullTank": "Full tank",
+      "missedPrevious": "The fill before was missed",
+      "onboardConsumption": "On-board consumption, l/100 km"
+    },
+    "repair": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "cost": "Total",
+      "place": "Place",
+      "note": "Note",
+      "receiptId": "Receipt",
+      "receipt2Id": "Receipt",
+      "receipt3Id": "Receipt",
+      "title": "Title",
+      "items": "Works and parts"
+    },
+    "expense": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "cost": "Total",
+      "place": "Place",
+      "note": "Note",
+      "receiptId": "Receipt",
+      "receipt2Id": "Receipt",
+      "receipt3Id": "Receipt",
+      "category": "Category",
+      "title": "Title"
+    },
+    "mileage": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "note": "Note"
+    },
+    "tireWork": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "cost": "Total",
+      "place": "Place",
+      "note": "Note",
+      "receiptId": "Receipt",
+      "receipt2Id": "Receipt",
+      "receipt3Id": "Receipt",
+      "action": "Work",
+      "season": "Season",
+      "title": "Title"
+    },
+    "tireSwap": {
+      "car": "Car",
+      "date": "When",
+      "odometer": "Odometer, km",
+      "cost": "Total",
+      "place": "Place",
+      "setId": "Set",
+      "brand": "Maker",
+      "model": "Model",
+      "size": "Size",
+      "season": "Season",
+      "studded": "Studded",
+      "dotWeek": "Week made (DOT)",
+      "dotYear": "Year made (DOT)",
+      "initialMileage": "Distance before the journal, km"
+    },
+    "schedule": {
+      "car": "Car",
+      "items": "Works and parts",
+      "source": "Source"
+    },
+    "policy": {
+      "id": "Which to change",
+      "car": "Car",
+      "kind": "Kind of policy",
+      "insurer": "Insurer",
+      "number": "Policy number",
+      "startsOn": "Starts on",
+      "endsOn": "Ends on",
+      "premium": "Premium",
+      "unlimitedDrivers": "Any driver",
+      "drivers": "Drivers",
+      "usageMonths": "Months of use",
+      "territory": "Territory",
+      "kt": "Territory coefficient",
+      "sumInsured": "Sum insured",
+      "franchise": "Franchise",
+      "note": "Note"
+    }
+  },
+  "policyKinds": {
+    "osago": "OSAGO",
+    "kasko": "KASKO"
+  },
+  "spend": {
+    "fuel": "Fuel",
+    "repair": "Repair and service",
+    "tires": "Tyres",
+    "insurance": "Insurance",
+    "other": "Other"
+  },
+  "insurance": {
+    "unlimited": "any driver",
+    "title": "Insurance",
+    "subtitle": "OSAGO, KASKO, drivers and payouts",
+    "empty": "No policy. Add one and I will remind you 30, 7 and 1 day before it ends",
+    "add": "Add",
+    "renew": "New one",
+    "change": "Change",
+    "passed": "Part of the cover passed",
+    "osagoEnded": "OSAGO is over",
+    "osagoLeft": "OSAGO: {n} days left",
+    "drivers": "Drivers and bonus-malus",
+    "driver": "Driver",
+    "kbmSource": "Classes by the table of Bank of Russia directive 7204-U",
+    "experience": "years licensed: {n}",
+    "claims": "claims at fault: {n}",
+    "assumed": "third class assumed",
+    "addDriver": "Add a driver",
+    "addPayout": "Add a payout",
+    "atFault": "driver at fault",
+    "notAtFault": "not at fault",
+    "removePayout": "Delete the payout of {date}",
+    "estimate": "OSAGO renewal estimate",
+    "from": "from {date}",
+    "cheaper": "{sum} cheaper",
+    "dearer": "{sum} dearer",
+    "missing": "For a better figure add:",
+    "daysLeft": "days left",
+    "noPolicy": "No {kind} yet",
+    "photo": "Photo of the policy",
+    "photoAsk": "Add the {kind} policy of {car}, I will send a photo",
+    "now": "class now",
+    "since": "from {date}",
+    "stateNote": {
+      "soon": "time to renew",
+      "expired": "the policy is over",
+      "future": "not started yet"
+    }
+  },
+  "osagoMissing": {
+    "birth_date": "birth date of {name}",
+    "license": "first licence of {name}",
+    "drivers": "the list of drivers",
+    "power": "engine power",
+    "territory": "the territory of registration"
+  },
+  "hubReminder": {
+    "service": "{car}: due - {title}",
+    "policy": "{kind} of {car} ends, days left: {n}"
+  },
+  "pdf": {
+    "title": "Service history: {car}",
+    "fileTitle": "Report on {car}, {date}",
+    "csvTitle": "Journal of {car}, {date}",
+    "madeOn": "report from the journal as of {date}",
+    "car": "The car",
+    "since": "Journal kept since",
+    "totals": "All time",
+    "records": "Records",
+    "distance": "Distance",
+    "spent": "Spent",
+    "perKm": "Per km",
+    "consumption": "Consumption",
+    "source": "Compiled from the owner's own records",
+    "spending": "Where the money went",
+    "months": "By month",
+    "month": "Month",
+    "fuel": "Fuel",
+    "fuelLine": "Fill-ups: {n}, {liters} l in all, {price} a litre on average, consumption {consumption}",
+    "station": "Station chain",
+    "fills": "Fills",
+    "otherStations": "Others",
+    "reminders": "Regular maintenance",
+    "work": "Work",
+    "lastDone": "Done last",
+    "state": "State",
+    "works": "Repairs and tyre work",
+    "tires": "Tyres",
+    "set": "Set",
+    "age": "Age",
+    "history": "The whole journal",
+    "record": "Record",
+    "end": "Insurance policies, names and the owner's notes are left out"
+  },
+  "view": {
+    "empty": "No car yet",
+    "emptyText": "Add a car in the garage",
+    "open": "Open the car",
+    "ended": "ended",
+    "range": "About {km} of range",
+    "fuel": "Fill-up"
+  },
+  "due": {
+    "left": "in {amount}",
+    "past": "{amount} past due"
+  },
+  "or": "or",
+  "period": "Period",
+  "periods": {
+    "month": "Month",
+    "quarter": "3 months",
+    "half": "6 months",
+    "year": "Year",
+    "all": "All",
+    "dates": "Dates"
+  },
+  "paceWindows": {
+    "month": "30 days",
+    "quarter": "90 days",
+    "year": "Year",
+    "all": "All",
+    "dates": "Dates"
+  },
+  "sources": {
+    "manual": "typed",
+    "chat": "from chat",
+    "photo": "from a photo",
+    "voice": "by voice",
+    "insurance": "from a policy"
+  },
+  "scheduleSources": {
+    "web": "Found on the web by the assistant, check it against the service book",
+    "ai": "From what the model knows, check it against the service book",
+    "manual": "Entered by you"
+  },
+  "wheelPositions": {
+    "front_left": "Front left",
+    "front_right": "Front right",
+    "rear_left": "Rear left",
+    "rear_right": "Rear right",
+    "spare": "Spare"
+  },
+  "add": {
+    "title": "New record",
+    "ask": "I want to record spending on {car}, I will send a receipt or describe it",
+    "askPhoto": "I am recording into the journal of {car}: I will send a photo of a receipt or a work order in a moment, read it and offer a record",
+    "askVoice": "I am recording into the journal of {car}: I will dictate by voice in a moment, wait for the voice message and offer a record from it",
+    "askText": "I am recording into the journal of {car}: I will describe in text what I filled, repaired or spent in a moment, offer a record",
+    "button": "Add",
+    "tires": "Tyres",
+    "chatHint": "The chat opens: the assistant already knows the car and waits for a receipt, a voice message or text, and sends the record as a draft to check",
+    "categories": {
+      "wash": "Wash",
+      "parking": "Parking",
+      "fine": "Fine",
+      "insurance": "Insurance",
+      "tax": "Tax",
+      "toll": "Toll",
+      "accessories": "Extras",
+      "other": "Other"
+    },
+    "photo": "Receipt photo",
+    "voice": "By voice",
+    "text": "By text"
+  },
+  "overview": {
+    "perDay": "Per day",
+    "km": "km",
+    "tank": "Fuel left",
+    "consumption": "Consumption",
+    "per100": "l/100 km",
+    "costPerDay": "Cost a day",
+    "allSpending": "all spending",
+    "due": "Maintenance ahead",
+    "recent": "Latest records",
+    "works": "Services this month: {n}",
+    "pace": "Driving pace",
+    "more": "More",
+    "all": "All: {n}",
+    "ask": "Write to the assistant or send a receipt"
+  },
+  "stats": {
+    "title": "Statistics",
+    "subtitle": "Spending, fuel and filling stations",
+    "count": "Records: {n}",
+    "structure": "Where the money goes",
+    "nothing": "Nothing spent in this period",
+    "months": "By month",
+    "average": "The dashed line is the average: {sum}",
+    "consumption": "Fuel consumption",
+    "mode": "Which consumption",
+    "noConsumption": "At least two full-tank fill-ups are needed",
+    "onboard": "By the trip computer: {value}",
+    "stations": "Filling stations, price of a litre",
+    "noStation": "Other stations",
+    "fills": "fill-ups: {n}",
+    "cheapest": "cheapest litre",
+    "verdict": "Cheapest per km: {name}, {sum} a km",
+    "spent": "Spent",
+    "driven": "km driven",
+    "per100": "l/100 km",
+    "perKmShort": "per km",
+    "consumptionHint": "Measured between full tanks. Partial fills are summed up to the next full one",
+    "modes": {
+      "all": "All time",
+      "last_fill": "Last",
+      "last_month": "Month"
+    }
+  },
+  "pace": {
+    "title": "Driving pace",
+    "about": "How far you drive and what a day costs",
+    "fuelPart": "fuel in it {sum}",
+    "lasts": "The last fill-up lasts",
+    "months": "Kilometres a day by month",
+    "hint": "The pace serves reminders: it tells in how many days a job comes due by distance"
+  },
+  "service": {
+    "title": "Maintenance",
+    "subtitle": "What is due and when",
+    "one": "Reminder",
+    "due": "Need attention: {n}",
+    "fine": "all fine",
+    "add": "Add a reminder",
+    "change": "Change",
+    "empty": "No reminders",
+    "emptyText": "Add a job with an interval in kilometres or months",
+    "formHint": "An interval in kilometres or in months is needed",
+    "passed": "Part of the interval passed",
+    "dueOdometer": "Due at",
+    "dueOn": "Due by date",
+    "expectedOn": "Expected at your pace",
+    "doneToday": "Done today",
+    "every": "Every {interval}",
+    "create": "Create",
+    "startsAt": "Counting starts at the present odometer of {km} km",
+    "reminders": "Reminders",
+    "dueNote": "Jobs coming due: {n}. Mark them done or move the term",
+    "snooze": "Snooze",
+    "snoozeTitle": "Snooze the reminder",
+    "snooze7": "For a week",
+    "snooze14": "For 2 weeks",
+    "snooze30": "For a month",
+    "snoozed7": "I will remind you in a week",
+    "snoozed14": "I will remind you in 2 weeks",
+    "snoozed30": "I will remind you in a month",
+    "snoozedUntil": "Snoozed until",
+    "snoozedBadge": "Snoozed"
+  },
+  "form": {
+    "date": "Date",
+    "liters": "Litres",
+    "litre": "l",
+    "price": "Price of a litre",
+    "cost": "Total",
+    "counted": "counted for you",
+    "odometer": "Odometer",
+    "odometerHint": "Odometer reading",
+    "km": "km",
+    "station": "Station",
+    "stationHint": "Name and street",
+    "fullTank": "Full tank",
+    "fullTankNote": "Consumption is measured between full tanks",
+    "missed": "Missed the previous fill",
+    "missedNote": "The chain of consumption starts anew",
+    "reading": "Odometer reading",
+    "work": "What was done",
+    "workHint": "Brake pads replaced",
+    "service": "Workshop",
+    "serviceHint": "Name of the workshop",
+    "optional": "Optional",
+    "lines": "Lines",
+    "paid": "Paid",
+    "photoHint": "It is easier to send the assistant a photo of the work order: the lines are read for you",
+    "description": "Description",
+    "where": "Where",
+    "more": "More",
+    "per100": "l/100 km",
+    "times": "x{n}",
+    "check": "Check and save",
+    "partHint": "Oil filter",
+    "extra": {
+      "onboard": "Shown by the car",
+      "title": "Name",
+      "odometer": "Odometer",
+      "note": "Note"
+    }
+  },
+  "grades": {
+    "ai92": "92",
+    "ai95": "95",
+    "ai98": "98",
+    "ai100": "100",
+    "diesel": "Diesel",
+    "gas": "LPG"
+  },
+  "advice": {
+    "noOdometer": "Enter the odometer: consumption is measured between full tanks",
+    "fuel": "+{km} km since the last reading, about {value} l/100 km",
+    "lastForFuel": "The last reading is {km} km. Enter the odometer to see the consumption of this fill",
+    "first": "This is the first reading: distance and pace are counted from it",
+    "last": "The last reading is {km} km",
+    "passed": "+{km} km since the last reading",
+    "passedDays": "+{km} km, about {days} days at your pace"
+  },
+  "complaints": {
+    "liters": "Enter the volume",
+    "odometer": "Enter the odometer",
+    "whole": "The odometer is a whole number of km",
+    "below": "Below the last reading of {km} km",
+    "title": "Describe the work",
+    "cost": "Enter the sum",
+    "number": "A number is needed here",
+    "lines": "A line holds a value that is not a number",
+    "refused": "Cannot save: check the numbers and dates"
+  },
+  "record": {
+    "change": "Change the record",
+    "edit": "Change",
+    "save": "Save",
+    "remove": "Delete the record"
+  },
+  "itemGroups": {
+    "work": "Works",
+    "part": "Parts"
+  }
+}

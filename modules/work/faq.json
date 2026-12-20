@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как засечь рабочее время?",
+        "en": "How do I track working time?"
+      },
+      "a": {
+        "ru": "Кнопкой «Начать» на экране «Работа» или в виджете «Сегодня отработано», командами бота /work_start [проект] и /work_stop или фразой ассистенту: «начал работу над отчётом», «закончил». Идёт только один таймер: новый закрывает прежний.",
+        "en": "With the Start button of the Work screen or of the widget \"Worked today\", with the bot commands /work_start [project] and /work_stop, or by telling the assistant. One timer runs at a time: a new one closes the previous."
+      }
+    },
+    {
+      "q": {
+        "ru": "Что, если я забыл остановить таймер?",
+        "en": "What if I forget to stop the timer?"
+      },
+      "a": {
+        "ru": "Вечером придёт вопрос с кнопками «Остановить в 19:00» и «Остановить сейчас». Конец рабочего дня меняется в настройках модуля, время вопроса — в «Настройки → Автоматизации».",
+        "en": "In the evening a question comes with buttons to stop it at the end of your working day or now. The end of the day is a setting of the module, the time of the question is in Settings → Automations."
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно записать или поправить время задним числом?",
+        "en": "Can I add or fix time after the fact?"
+      },
+      "a": {
+        "ru": "Да: «Добавить запись» на экране, нажатие на любую запись или просьба ассистенту. Будущее время записать нельзя, одна запись не длиннее 24 часов.",
+        "en": "Yes: Add entry on the screen, a tap on any entry, or ask the assistant. Future time cannot be written down and one entry is at most 24 hours."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как устроены проекты и метки?",
+        "en": "How do projects and tags work?"
+      },
+      "a": {
+        "ru": "Проект появляется, когда вы впервые называете его в таймере или записи. Внизу экрана проекты можно переименовать или убрать в архив. Метки пишутся в записи через запятую и попадают в CSV.",
+        "en": "A project appears the first time you name it at the timer or in an entry. At the bottom of the screen projects are renamed or archived. Tags are written in an entry, comma separated, and go to the CSV."
+      }
+    },
+    {
+      "q": {
+        "ru": "Где норма часов и отчёты?",
+        "en": "Where are the weekly norm and the reports?"
+      },
+      "a": {
+        "ru": "Норма задаётся в настройках модуля (по умолчанию 40 часов, 0 убирает её). На экране есть отчёты за день, неделю и месяц с графиком по дням и долями проектов.",
+        "en": "The norm is a setting of the module (40 hours by default, 0 turns it off). The screen has reports of a day, a week and a month with a chart by day and the share of each project."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как выгрузить CSV?",
+        "en": "How do I export a CSV?"
+      },
+      "a": {
+        "ru": "Кнопка «CSV» на экране сохраняет показанный период. Запись через полночь идёт двумя строками, поэтому сумма минут совпадает с отчётом.",
+        "en": "The CSV button saves the period on the screen. An entry over midnight makes two rows, so the minutes add up to the report."
+      }
+    },
+    {
+      "q": {
+        "ru": "Засчитываются ли фокус-сессии задач?",
+        "en": "Are focus sessions of tasks counted?"
+      },
+      "a": {
+        "ru": "Только по кнопке: после завершённой фокус-сессии приходит предложение «Засчитать». Предложения нет, если это время уже записано, и его можно выключить в настройках модуля.",
+        "en": "Only by a button: after a completed focus session an offer to count it comes. None comes when that time is already written down, and it can be turned off in the settings."
+      }
+    },
+    {
+      "q": {
+        "ru": "Видно ли рабочее время в календаре и сводке?",
+        "en": "Does working time show in the calendar and the brief?"
+      },
+      "a": {
+        "ru": "Да: слой «Работа» показывает записи штрихованными блоками, а утренняя и вечерняя сводки называют отработанное и прогресс недели.",
+        "en": "Yes: the Work layer shows entries as hatched blocks, and the morning and evening briefs name the time worked and the progress of the week."
+      }
+    },
+    {
+      "q": {
+        "ru": "Работает ли пакет без ИИ?",
+        "en": "Does it work without AI?"
+      },
+      "a": {
+        "ru": "Да, целиком: таймер, формы, команды, виджет, отчёты и напоминание о забытом таймере модель не используют.",
+        "en": "Yes, all of it: the timer, the forms, the commands, the widget, the reports and the question about a forgotten timer use no model."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как привязать заметку, задачу или файл к записи или проекту?",
+        "en": "How do I link a note, a task or a file to an entry or a project?"
+      },
+      "a": {
+        "ru": "Откройте запись или нажмите на проект в списке проектов: в окне есть блок «Связанное», нажмите «Связать с...». Можно попросить ассистента словами",
+        "en": "Open an entry, or press a project in the list of projects: the window has a Linked block, press Link with. You can also ask the assistant"
+      }
+    }
+  ]
+}

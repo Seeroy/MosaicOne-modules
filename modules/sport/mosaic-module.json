@@ -1,0 +1,279 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.sport",
+  "slug": "sport",
+  "name": {
+    "ru": "Спорт",
+    "en": "Sport"
+  },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Тренировки любого вида: журнал, программы, план недели, рекорды и прогресс. Зал: абонемент, посещения, заморозка и напоминания",
+    "en": "Workouts of any kind: a journal, programmes, a planned week, records and progress. The gym: membership, visits, freezes and reminders"
+  },
+  "keywords": [
+    "спорт",
+    "трениров",
+    "присед",
+    "жим",
+    "пробеж",
+    "бегал",
+    "рекорд",
+    "workout",
+    "training",
+    "run",
+    "зал",
+    "абонемент",
+    "посещен",
+    "качалк",
+    "фитнес",
+    "gym",
+    "membership"
+  ],
+  "author": {
+    "name": "MosaicOne"
+  },
+  "license": "MIT",
+  "tile": {
+    "color": "reminders",
+    "icon": "barbell"
+  },
+  "engines": {
+    "mosaic": ">=1.0.0"
+  },
+  "optionalDependencies": {
+    "mosaic.reminders": ">=0.4.0"
+  },
+  "permissions": {
+    "notify": true,
+    "calendar": {
+      "read": true
+    },
+    "ai": {
+      "roles": ["fast"],
+      "dailyTokens": 30000
+    },
+    "modules": {
+      "call": ["mosaic.reminders/createFor", "mosaic.reminders/removeAbout"]
+    }
+  },
+  "exports": ["workouts", "dayLoad", "workout", "addWorkout", "removeWorkout", "readWorkout"],
+  "events": {
+    "publishes": ["sport.changed"]
+  },
+  "errors": {
+    "SPORT_NOT_FOUND": { "status": 404 },
+    "SPORT_INVALID": { "status": 422 },
+    "SPORT_FUTURE_DONE": { "status": 422 },
+    "SPORT_NAME_TAKEN": { "status": 409 },
+    "SPORT_NOT_UNDERSTOOD": { "status": 422 },
+    "SPORT_VISIT_DATE": { "status": 422 },
+    "SPORT_ALREADY_VISITED": { "status": 409 },
+    "SPORT_BAD_TERM": { "status": 422 },
+    "SPORT_WHICH_MEMBERSHIP": { "status": 422 },
+    "SPORT_FREEZE_OVERLAP": { "status": 409 },
+    "SPORT_NOT_FROZEN": { "status": 409 },
+    "SPORT_WORKOUT_TAKEN": { "status": 409 }
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "JournalScreen",
+          "nav": {
+            "group": "modules",
+            "order": 50,
+            "title": {
+              "ru": "Тренировки",
+              "en": "Workouts"
+            },
+            "icon": "notebook"
+          }
+        },
+        {
+          "path": "/gym",
+          "component": "GymScreen",
+          "nav": {
+            "group": "modules",
+            "order": 51,
+            "title": {
+              "ru": "Зал",
+              "en": "Gym"
+            },
+            "icon": "ticket"
+          }
+        },
+        {
+          "path": "/programs",
+          "component": "ProgramsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 52,
+            "title": {
+              "ru": "Программы",
+              "en": "Programmes"
+            },
+            "icon": "repeat"
+          }
+        },
+        {
+          "path": "/progress",
+          "component": "ProgressScreen",
+          "nav": {
+            "group": "modules",
+            "order": 53,
+            "title": {
+              "ru": "Прогресс",
+              "en": "Progress"
+            },
+            "icon": "chart-line"
+          }
+        },
+        {
+          "path": "/gym/visits",
+          "component": "GymScreen"
+        },
+        {
+          "path": "/gym/visits/:id",
+          "component": "GymScreen"
+        },
+        {
+          "path": "/gym/memberships",
+          "component": "GymScreen"
+        },
+        {
+          "path": "/gym/memberships/:id",
+          "component": "GymScreen"
+        },
+        {
+          "path": "/programs/:id",
+          "component": "ProgramsScreen"
+        },
+        {
+          "path": "/progress/:id",
+          "component": "ProgressScreen"
+        },
+        {
+          "path": "/:id",
+          "component": "JournalScreen"
+        }
+      ],
+      "entityLinks": [
+        {
+          "entity": "workout",
+          "path": "/:id"
+        },
+        {
+          "entity": "program",
+          "path": "/programs/:id"
+        },
+        {
+          "entity": "exercise",
+          "path": "/progress/:id"
+        },
+        {
+          "entity": "membership",
+          "path": "/gym/memberships/:id"
+        },
+        {
+          "entity": "visit",
+          "path": "/gym/visits/:id"
+        }
+      ],
+      "tour": {
+        "title": {
+          "ru": "Спорт",
+          "en": "Sport"
+        },
+        "text": {
+          "ru": "Напишите «присед 5 по 5 на 80, потом 3 км за 18 минут», и получится запись тренировки. В разделе «Зал» абонемент и посещения. Всё считается без ИИ.",
+          "en": "Type \"squat 5x5 80 kg, then 3 km in 18 min\" and it becomes a workout. The Gym section keeps your membership and visits. None of it needs AI."
+        },
+        "target": "describe"
+      },
+      "slots": [
+        {
+          "slot": "home.widgets",
+          "view": "sport.week",
+          "order": 38
+        },
+        {
+          "slot": "home.widgets",
+          "view": "sport.gym",
+          "order": 39
+        }
+      ]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "weeklySessions",
+      "label": {
+        "ru": "Тренировок в неделю без программы",
+        "en": "Workouts a week without a programme"
+      },
+      "type": "number",
+      "default": 3
+    },
+    {
+      "key": "sessionMinutes",
+      "label": {
+        "ru": "Обычная длительность, минут",
+        "en": "Usual length, minutes"
+      },
+      "type": "number",
+      "default": 60
+    },
+    {
+      "key": "preferredTime",
+      "label": {
+        "ru": "Удобное время тренировки",
+        "en": "The time you like to train"
+      },
+      "type": "time"
+    },
+    {
+      "key": "dayStart",
+      "label": {
+        "ru": "Не раньше",
+        "en": "Not earlier than"
+      },
+      "type": "time",
+      "default": "07:00"
+    },
+    {
+      "key": "dayEnd",
+      "label": {
+        "ru": "Закончить до",
+        "en": "Finish by"
+      },
+      "type": "time",
+      "default": "22:00"
+    },
+    {
+      "key": "noticeDays",
+      "label": {
+        "ru": "За сколько дней напомнить об окончании абонемента",
+        "en": "Days before the end of a membership to remind"
+      },
+      "type": "number",
+      "default": 7
+    },
+    {
+      "key": "lowVisits",
+      "label": {
+        "ru": "Напомнить, когда посещений осталось",
+        "en": "Remind when this many visits are left"
+      },
+      "type": "number",
+      "default": 2
+    }
+  ],
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

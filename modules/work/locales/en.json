@@ -1,0 +1,128 @@
+{
+  "title": "Work",
+  "subtitle": "How much time went into work, and into which projects",
+  "loading": "Counting the hours...",
+  "noProject": "No project",
+  "error": {
+    "title": "Working time could not be read",
+    "explanation": "The hub did not answer or the Work package is off. Your entries are kept.",
+    "retry": "Retry"
+  },
+  "timer": {
+    "title": "Timer",
+    "idle": "The timer is off. Name a project or start without one",
+    "start": "Start",
+    "stop": "Stop",
+    "since": "since {time}"
+  },
+  "norm": {
+    "today": "Worked today",
+    "week": "This week",
+    "progress": "Weekly norm",
+    "left": "{time} to the norm",
+    "done": "The weekly norm is met",
+    "over": "The norm is met, {time} over it"
+  },
+  "period": {
+    "label": "Period of the report",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "current": "Today",
+    "previous": "Previous period",
+    "next": "Next period"
+  },
+  "report": {
+    "title": "Total of the period",
+    "byDay": "Hours by day",
+    "byProject": "Time by project",
+    "empty": "Nothing is written down for this period",
+    "emptyHint": "Start the timer or add an entry after the fact"
+  },
+  "entries": {
+    "title": "Entries",
+    "running": "running"
+  },
+  "entry": {
+    "title": "Work entry",
+    "new": "New entry",
+    "add": "Add entry",
+    "delete": "Delete entry",
+    "notFound": "There is no such entry: it was deleted or the link is wrong"
+  },
+  "fields": {
+    "project": "Project",
+    "note": "What you are doing",
+    "start": "Start",
+    "end": "End",
+    "tags": "Tags, comma separated"
+  },
+  "problems": {
+    "noStart": "Give the start",
+    "noEnd": "Give the end",
+    "order": "The end has to be after the start",
+    "future": "Only time that has passed can be written down",
+    "tooLong": "One entry is at most 24 hours long"
+  },
+  "projects": {
+    "title": "Projects: {n}",
+    "name": "Project name",
+    "rename": "Rename",
+    "archive": "Archive",
+    "restore": "Bring back",
+    "archived": "archived"
+  },
+  "view": {
+    "title": "Work",
+    "today": "Worked today",
+    "week": "This week",
+    "weekHours": "Hours this week",
+    "since": "since {time}",
+    "noProject": "No project",
+    "start": "Start work",
+    "stop": "Stop",
+    "open": "Open",
+    "report": "Work report",
+    "total": "Total",
+    "ofNorm": "of {norm}",
+    "empty": "Nothing is written down for this period",
+    "byDay": "Hours by day"
+  },
+  "project": {
+    "title": "Project",
+    "gone": "There is no such project",
+    "hint": "Rename or archive it in the list of projects"
+  },
+  "errors": {
+    "TIMER_RUNNING": {
+      "title": "This timer is already running",
+      "explanation": "Time on this project with the same note is being counted",
+      "action": "Stop the timer or name another project"
+    },
+    "NO_TIMER": {
+      "title": "No timer is running",
+      "explanation": "It has been stopped already, or another one has started since",
+      "action": "Open Work to see what runs now"
+    },
+    "ENTRY_NOT_FOUND": {
+      "title": "There is no such entry",
+      "explanation": "It has been deleted, or the link is wrong",
+      "action": "Refresh the list of entries"
+    },
+    "PROJECT_NOT_FOUND": {
+      "title": "There is no such project",
+      "explanation": "No project has this name, it may have been renamed",
+      "action": "Choose a project from the list"
+    },
+    "PROJECT_NAME_TAKEN": {
+      "title": "This project already exists",
+      "explanation": "Two projects with one name could not be told apart",
+      "action": "Think of another name"
+    },
+    "BAD_TIME": {
+      "title": "The time does not fit",
+      "explanation": "The end has to be after the start and not later than now, and one entry is at most 24 hours long",
+      "action": "Correct the start or the end"
+    }
+  }
+}

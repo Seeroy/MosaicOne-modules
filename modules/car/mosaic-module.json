@@ -1,0 +1,349 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.car",
+  "slug": "car",
+  "name": {
+    "ru": "Машина",
+    "en": "Car"
+  },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Машина: журнал заправок с расходом топлива, ремонты и расходы, статистика, шины, обслуживание с напоминаниями, ОСАГО и КАСКО, отчёт PDF и CSV",
+    "en": "Car: fill-ups with consumption, repairs and expenses, statistics, tyres, maintenance with reminders, OSAGO and KASKO, a PDF report and CSV"
+  },
+  "keywords": [
+    "машин",
+    "авто",
+    "заправ",
+    "залил",
+    "бензин",
+    "топлив",
+    "азс",
+    "пробег",
+    "ремонт",
+    "сервис",
+    "масл",
+    "шин",
+    "резин",
+    "переобу",
+    "мойк",
+    "помыл",
+    "парковк",
+    "штраф",
+    "гараж",
+    "car",
+    "fuel",
+    "petrol",
+    "odometer",
+    "mileage",
+    "tyre",
+    "repair",
+    "garage",
+    "осаго",
+    "каско",
+    "страхов",
+    "регламент",
+    "insurance",
+    "policy",
+    "maintenance"
+  ],
+  "author": {
+    "name": "MosaicOne"
+  },
+  "license": "MIT",
+  "tile": {
+    "color": "car",
+    "icon": "car"
+  },
+  "engines": {
+    "mosaic": ">=1.0.0"
+  },
+  "permissions": {
+    "attachments": true,
+    "artifacts": true,
+    "modules": {
+      "call": [
+        "mosaic.reminders/createFor",
+        "mosaic.reminders/listAbout",
+        "mosaic.reminders/removeAbout"
+      ]
+    }
+  },
+  "events": {
+    "publishes": ["car.changed"]
+  },
+  "errors": {
+    "CAR_NOT_FOUND": { "status": 404 },
+    "CAR_NO_CAR": { "status": 409 },
+    "CAR_UNKNOWN_CAR": { "status": 422 },
+    "CAR_ARCHIVED": { "status": 409 },
+    "CAR_NAME_TAKEN": { "status": 409 },
+    "CAR_LIMIT_REACHED": { "status": 409 },
+    "CAR_MISSING_VALUE": { "status": 422 },
+    "CAR_BAD_DATE": { "status": 422 },
+    "CAR_TIRE_SET_UNKNOWN": { "status": 422 },
+    "CAR_TIRE_SET_RETIRED": { "status": 409 },
+    "CAR_DRIVER_UNKNOWN": { "status": 422 },
+    "CAR_EMPTY_JOURNAL": { "status": 409 },
+    "CAR_FILE_MISSING": { "status": 422 },
+    "CAR_FILE_TOO_LARGE": { "status": 422 },
+    "CAR_FILES_NOT_ALLOWED": { "status": 403 }
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "OverviewScreen",
+          "nav": {
+            "group": "modules",
+            "order": 70,
+            "title": {
+              "ru": "Обзор",
+              "en": "Overview"
+            },
+            "icon": "car"
+          }
+        },
+        {
+          "path": "/journal",
+          "component": "JournalScreen",
+          "nav": {
+            "group": "modules",
+            "order": 71,
+            "title": {
+              "ru": "Журнал",
+              "en": "Journal"
+            },
+            "icon": "list-checks"
+          }
+        },
+        {
+          "path": "/stats",
+          "component": "StatsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 72,
+            "title": {
+              "ru": "Статистика",
+              "en": "Statistics"
+            },
+            "icon": "chart-bar"
+          }
+        },
+        {
+          "path": "/service",
+          "component": "ServiceScreen",
+          "nav": {
+            "group": "modules",
+            "order": 73,
+            "title": {
+              "ru": "Обслуживание",
+              "en": "Maintenance"
+            },
+            "icon": "wrench"
+          }
+        },
+        {
+          "path": "/tires",
+          "component": "TiresScreen",
+          "nav": {
+            "group": "modules",
+            "order": 74,
+            "title": {
+              "ru": "Шины",
+              "en": "Tyres"
+            },
+            "icon": "tire"
+          }
+        },
+        {
+          "path": "/insurance",
+          "component": "InsuranceScreen",
+          "nav": {
+            "group": "modules",
+            "order": 75,
+            "title": {
+              "ru": "Страховки",
+              "en": "Insurance"
+            },
+            "icon": "file"
+          }
+        },
+        {
+          "path": "/cars",
+          "component": "GarageScreen",
+          "nav": {
+            "group": "modules",
+            "order": 76,
+            "title": {
+              "ru": "Гараж",
+              "en": "Garage"
+            },
+            "icon": "garage"
+          }
+        },
+        {
+          "path": "/records/:id",
+          "component": "JournalScreen"
+        },
+        {
+          "path": "/cars/:id",
+          "component": "CarScreen"
+        },
+        {
+          "path": "/add/:type",
+          "component": "JournalScreen"
+        },
+        {
+          "path": "/pace",
+          "component": "PaceScreen"
+        },
+        {
+          "path": "/schedule",
+          "component": "ScheduleScreen"
+        },
+        {
+          "path": "/service/:id",
+          "component": "ReminderScreen"
+        },
+        {
+          "path": "/policies/:id",
+          "component": "InsuranceScreen"
+        },
+        {
+          "path": "/records",
+          "component": "JournalScreen"
+        },
+        {
+          "path": "/policies",
+          "component": "InsuranceScreen"
+        }
+      ],
+      "entityLinks": [
+        {
+          "entity": "record",
+          "path": "/records/:id"
+        },
+        {
+          "entity": "car",
+          "path": "/cars/:id"
+        },
+        {
+          "entity": "service",
+          "path": "/service/:id"
+        },
+        {
+          "entity": "policy",
+          "path": "/policies/:id"
+        }
+      ],
+      "tour": {
+        "title": {
+          "ru": "Машина",
+          "en": "Car"
+        },
+        "text": {
+          "ru": "Добавьте машину и записывайте заправки: расход топлива считается сам, без ИИ.",
+          "en": "Add a car and record fill-ups: consumption is counted by itself, without AI."
+        },
+        "path": "/cars",
+        "target": "car-add"
+      },
+      "slots": [
+        {
+          "slot": "home.widgets",
+          "view": "car.status",
+          "order": 43
+        },
+        {
+          "slot": "chat.composer",
+          "component": "FuelButton",
+          "order": 40
+        }
+      ]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "consumptionMode",
+      "label": {
+        "ru": "Средний расход топлива",
+        "en": "Average fuel consumption"
+      },
+      "type": "select",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": {
+            "ru": "За всё время",
+            "en": "All time"
+          }
+        },
+        {
+          "value": "last_fill",
+          "label": {
+            "ru": "По последнему баку",
+            "en": "Last tank"
+          }
+        },
+        {
+          "value": "last_month",
+          "label": {
+            "ru": "За 30 дней",
+            "en": "Last 30 days"
+          }
+        }
+      ]
+    },
+    {
+      "key": "paceWindow",
+      "label": {
+        "ru": "Темп пробега считать за",
+        "en": "Driving pace over"
+      },
+      "type": "select",
+      "default": "quarter",
+      "options": [
+        {
+          "value": "month",
+          "label": {
+            "ru": "Месяц",
+            "en": "Month"
+          }
+        },
+        {
+          "value": "quarter",
+          "label": {
+            "ru": "Квартал",
+            "en": "Quarter"
+          }
+        },
+        {
+          "value": "year",
+          "label": {
+            "ru": "Год",
+            "en": "Year"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "ru": "Всё время",
+            "en": "All time"
+          }
+        }
+      ]
+    }
+  ],
+  "skill": "SKILL.md",
+  "faq": "faq.json",
+  "dependencies": {
+    "mosaic.reminders": ">=0.4.0"
+  }
+}

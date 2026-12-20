@@ -1,0 +1,37 @@
+{
+  "name": "mosaicone-modules",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    ".core/packages/config",
+    ".core/packages/module-pack",
+    ".core/packages/renderer",
+    ".core/packages/sdk",
+    ".core/packages/ui",
+    "modules/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "core": "bun scripts/core.ts",
+    "new": "bun scripts/new.ts",
+    "bump": "bun scripts/bump.ts",
+    "validate": "bun scripts/validate.ts",
+    "build": "bun scripts/build.ts",
+    "serve": "bun scripts/serve.ts",
+    "typecheck": "tsc --noEmit && bun run --filter './modules/*' typecheck",
+    "test": "bun run --sequential --filter './modules/*' test",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "@mosaic/module-pack": "workspace:*",
+    "@mosaic/sdk": "workspace:*",
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  },
+  "packageManager": "bun@1.4.5"
+}

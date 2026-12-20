@@ -1,0 +1,231 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.sleep",
+  "slug": "sleep",
+  "name": {
+    "ru": "Сон",
+    "en": "Sleep"
+  },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Ночи по скриншотам часов или вручную: оценка сна с расшифровкой, графики, когда лечь сегодня и совпадения с тренировками и календарём",
+    "en": "Nights from screenshots of a watch or by hand: a sleep score with its parts, charts, when to go to bed tonight and what goes along with workouts and the calendar"
+  },
+  "keywords": [
+    "сон",
+    "сна",
+    "спал",
+    "спать",
+    "выспал",
+    "отбой",
+    "проснул",
+    "бессонни",
+    "лечь",
+    "лёг",
+    "sleep",
+    "slept",
+    "bedtime",
+    "nap"
+  ],
+  "author": {
+    "name": "MosaicOne"
+  },
+  "license": "MIT",
+  "tile": {
+    "color": "notes",
+    "icon": "moon"
+  },
+  "engines": {
+    "mosaic": ">=1.0.0"
+  },
+  "optionalDependencies": {
+    "mosaic.sport": ">=0.2.0",
+    "mosaic.tasks": ">=0.24.0"
+  },
+  "permissions": {
+    "ai": {
+      "roles": ["vision"],
+      "dailyTokens": 40000
+    },
+    "notify": true,
+    "artifacts": true,
+    "calendar": {
+      "read": true
+    },
+    "modules": {
+      "call": ["mosaic.sport/dayLoad", "mosaic.sport/workouts", "mosaic.tasks/getToday"]
+    }
+  },
+  "events": {
+    "publishes": ["sleep.changed", "sleep.night_saved", "sleep.screenshot_queued"]
+  },
+  "errors": {
+    "SLEEP_NOT_FOUND": { "status": 404 },
+    "SLEEP_INVALID": { "status": 422 },
+    "SLEEP_FUTURE_NIGHT": { "status": 422 },
+    "SLEEP_DATE_TAKEN": { "status": 409 },
+    "SLEEP_PICTURE_REFUSED": { "status": 422 },
+    "SLEEP_NO_VISION": { "status": 422 },
+    "SLEEP_AI_LIMIT": { "status": 429 },
+    "SLEEP_NOT_UNDERSTOOD": { "status": 422 },
+    "SLEEP_READ_FAILED": { "status": 502 },
+    "SLEEP_BUSY": { "status": 409 }
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "NightsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 70,
+            "title": {
+              "ru": "Ночи",
+              "en": "Nights"
+            },
+            "icon": "bed"
+          }
+        },
+        {
+          "path": "/trends",
+          "component": "TrendsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 71,
+            "title": {
+              "ru": "Тренды",
+              "en": "Trends"
+            },
+            "icon": "chart-line"
+          }
+        },
+        {
+          "path": "/patterns",
+          "component": "PatternsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 72,
+            "title": {
+              "ru": "Закономерности",
+              "en": "Patterns"
+            },
+            "icon": "lightbulb"
+          }
+        },
+        {
+          "path": "/:id",
+          "component": "NightsScreen"
+        }
+      ],
+      "entityLinks": [
+        {
+          "entity": "night",
+          "path": "/:id"
+        }
+      ],
+      "tour": {
+        "title": {
+          "ru": "Сон",
+          "en": "Sleep"
+        },
+        "text": {
+          "ru": "Загрузите скриншот сна из приложения часов или запишите ночь вручную. Оценка, графики и совет, когда лечь, считаются без ИИ.",
+          "en": "Upload a screenshot of sleep from your watch app or write a night down by hand. The score, the charts and the bedtime advice need no AI."
+        },
+        "target": "add"
+      },
+      "slots": [
+        {
+          "slot": "home.widgets",
+          "view": "sleep.last",
+          "order": 42
+        }
+      ]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "targetHours",
+      "label": {
+        "ru": "Сколько часов сна нужно",
+        "en": "Hours of sleep to aim for"
+      },
+      "type": "number",
+      "default": 8
+    },
+    {
+      "key": "wakeTime",
+      "label": {
+        "ru": "Обычный подъём (пусто - по записям)",
+        "en": "Usual time to get up (empty: from the records)"
+      },
+      "type": "time"
+    },
+    {
+      "key": "prepMinutes",
+      "label": {
+        "ru": "Минут от подъёма до первого дела",
+        "en": "Minutes from getting up to the first thing"
+      },
+      "type": "number",
+      "default": 60
+    },
+    {
+      "key": "fallAsleepMinutes",
+      "label": {
+        "ru": "Минут, чтобы уснуть",
+        "en": "Minutes it takes to fall asleep"
+      },
+      "type": "number",
+      "default": 15
+    },
+    {
+      "key": "eveningAdvice",
+      "label": {
+        "ru": "Вечерний совет",
+        "en": "Evening advice"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "early",
+          "label": {
+            "ru": "Перед ранним утром",
+            "en": "Before an early morning"
+          }
+        },
+        {
+          "value": "always",
+          "label": {
+            "ru": "Каждый вечер",
+            "en": "Every evening"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ru": "Не присылать",
+            "en": "Off"
+          }
+        }
+      ],
+      "default": "early"
+    },
+    {
+      "key": "showInCalendar",
+      "label": {
+        "ru": "Показывать ночи в календаре",
+        "en": "Show nights on the calendar"
+      },
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

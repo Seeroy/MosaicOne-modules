@@ -1,0 +1,144 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как записать заправку?",
+        "en": "How do I record a fill-up?"
+      },
+      "a": {
+        "ru": "Напишите ассистенту «заправил 40 литров на 2400, пробег 51200» и сохраните черновик, нажмите «Заправка» под полем ввода в чате или «Добавить» на экране «Машина». Достаточно пробега и двух чисел из литров, цены и суммы",
+        "en": "Tell the assistant \"filled 40 litres for 2400, odometer 51200\" and save the draft, or press Fill-up under the chat input or Add on the Car screen. The odometer and two of litres, price and total are enough"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как считается расход топлива?",
+        "en": "How is fuel consumption counted?"
+      },
+      "a": {
+        "ru": "Между двумя заправками до полного бака: всё залитое после первой делится на пройденный путь. Пропущенную заправку отметьте, чтобы отрезок не исказил расход",
+        "en": "Between two full fills: the fuel added after the first one divided by the way driven. Mark a missed fill so that the stretch does not spoil the figure"
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно прикрепить фото чека?",
+        "en": "Can I attach a photo of a receipt?"
+      },
+      "a": {
+        "ru": "Да: пришлите фото в чат вместе с рассказом о записи, оно прикрепится к ней. На экране файл добавляется в окне записи. Нужно разрешение модулю на вложения и артефакты",
+        "en": "Yes: send the photo in the chat with the words about the record and it is attached. On the screen add the file in the window of the record. The module needs the permissions for attachments and artifacts"
+      }
+    },
+    {
+      "q": {
+        "ru": "Я продал машину, что делать?",
+        "en": "I sold the car, what now?"
+      },
+      "a": {
+        "ru": "В гараже откройте машину и нажмите «Продана, в архив» или скажите ассистенту. Журнал и статистика остаются, новые записи не добавляются, вернуть из архива можно",
+        "en": "Open the car in the garage and press Sold, to the archive, or tell the assistant. The journal and statistics stay, no new records are added, and the car can be restored"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как вести шины?",
+        "en": "How do I keep track of tyres?"
+      },
+      "a": {
+        "ru": "На экране «Шины» добавьте комплекты и отмечайте смену: модуль считает пробег каждого комплекта, оценивает состояние по пробегу и возрасту и предупреждает о сезоне",
+        "en": "On the Tyres screen add sets and record swaps: the module counts the distance of every set, estimates its condition by distance and age and warns about the season"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как напоминать об обслуживании?",
+        "en": "How do I get maintenance reminders?"
+      },
+      "a": {
+        "ru": "На экране «Обслуживание» добавьте работу с интервалом по километрам, месяцам или обоим, либо заполните регламент и нажмите «Напоминания по регламенту». Когда подойдёт срок, придёт уведомление из напоминаний хаба. Запись ремонта с такой работой сама отмечает её сделанной",
+        "en": "On the Maintenance screen add a job with an interval in kilometres, months or both, or fill the schedule and press Reminders from the schedule. When it is due the reminders of the hub notify you. A repair record with that job marks it done by itself"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как вести ОСАГО и КАСКО?",
+        "en": "How do I keep OSAGO and KASKO?"
+      },
+      "a": {
+        "ru": "На экране «Страховки» добавьте полис, водителей и выплаты или пришлите ассистенту фото полиса. Премия попадёт в расходы, о конце срока напомнят за 30, 7 и 1 день, а для ОСАГО в рублях виден прогноз цены продления",
+        "en": "On the Insurance screen add the policy, drivers and payouts, or send the assistant a photo of the policy. The premium goes to the spending, you are reminded 30, 7 and 1 day before the end, and for OSAGO in roubles the renewal price is estimated"
+      }
+    },
+    {
+      "q": {
+        "ru": "Насколько точен прогноз ОСАГО?",
+        "en": "How exact is the OSAGO estimate?"
+      },
+      "a": {
+        "ru": "Это оценка по тарифам Банка России и вашей прошлой премии. Цену назначает страховая в своих пределах. Если чего-то не хватает, прогноз перечислит, что указать",
+        "en": "It is an estimate by the tariffs of the Bank of Russia and your last premium. The insurer sets the price within its limits. The estimate lists what is missing"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как получить отчёт для покупателя?",
+        "en": "How do I get a report for a buyer?"
+      },
+      "a": {
+        "ru": "Кнопка «Отчёт PDF» внизу статистики или строка «PDF-отчёт по машине» на экране машины, либо просьба ассистенту. Полисы, имена и заметки в отчёт не входят. Таблица CSV доступна в журнале и статистике. Для отчёта из чата модулю нужно право на артефакты",
+        "en": "Press PDF report on the statistics or the car screen, or ask the assistant. Policies, names and notes are left out. The CSV table is in the journal and the statistics. A report in the chat needs the permission for artifacts"
+      }
+    },
+    {
+      "q": {
+        "ru": "Где посмотреть, сколько стоит километр и какая АЗС выгоднее?",
+        "en": "Where do I see the cost of a kilometre and the best filling station?"
+      },
+      "a": {
+        "ru": "На экране «Статистика»: сумма за период, структура трат, расход по заправкам и сравнение сетей АЗС по цене литра и стоимости километра. Темп езды открывается там же",
+        "en": "On the Statistics screen: the total of the period, where the money goes, consumption by fills and the chains compared by price of a litre and cost of a kilometre. The driving pace opens from there"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как отложить напоминание об обслуживании?",
+        "en": "How do I snooze a maintenance reminder?"
+      },
+      "a": {
+        "ru": "Откройте напоминание на экране «Обслуживание» и нажмите «Отложить»: на неделю, 2 недели или месяц. Срок и отсчёт не двигаются, напоминание заговорит снова в то утро. «Выполнено сегодня» начинает отсчёт заново, отсрочка нет",
+        "en": "Open the reminder on the Maintenance screen and press Snooze: for a week, 2 weeks or a month. The due date and the count do not move and the reminder speaks again that morning. Done today starts the count anew, a snooze does not"
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно прикрепить файл полиса?",
+        "en": "Can I attach the file of a policy?"
+      },
+      "a": {
+        "ru": "Да: на экране «Страховки» у полиса есть «Файл полиса», туда кладут фото или PDF до 8 МБ, до пяти файлов. Или пришлите фото полиса в чат и попросите прикрепить. Файл открывается по ссылке, убрать его можно, полис останется. Нужно разрешение модулю на артефакты и вложения",
+        "en": "Yes: on the Insurance screen a policy has a Policy file, put a photo or a PDF up to 8 MB there, up to five files. Or send a photo of the policy in the chat and ask to attach it. The file opens by its link and can be removed, the policy stays. The module needs the permissions for artifacts and attachments"
+      }
+    },
+    {
+      "q": {
+        "ru": "С какой даты стоят шины?",
+        "en": "Since when are the tyres on?"
+      },
+      "a": {
+        "ru": "На карточке комплекта, который стоит на машине, видно «стоят с» и день, когда его поставили. Поправить день можно в окне комплекта поле «Поставлены»; день берётся из отметки о смене шин",
+        "en": "The card of the set on the car says on since and the day it was put on. Change the day in the Put on field of the set window; the day comes from the mark of the tyre swap"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как быстро рассказать ассистенту о записи?",
+        "en": "What is the quickest way to tell the assistant about a record?"
+      },
+      "a": {
+        "ru": "В окне «Новая запись» три плитки: «Фото чека», «Голосом», «Текстом». Нажатие открывает чат и сообщает ассистенту, о какой машине речь; дальше пришлите фото, голосовое или текст, и запись придёт черновиком на проверку",
+        "en": "The New record window has three tiles: Receipt photo, By voice and By text. Pressing one opens the chat and tells the assistant which car it is; then send the photo, the voice message or the text and the record comes as a draft to check"
+      }
+    }
+  ]
+}

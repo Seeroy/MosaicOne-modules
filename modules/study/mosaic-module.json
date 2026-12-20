@@ -1,0 +1,125 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.study",
+  "slug": "study",
+  "name": { "ru": "Учёба", "en": "Study" },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Лабораторные и домашние задания по предметам: статусы, сроки, файлы и напоминание накануне",
+    "en": "Lab works and homework by subject: statuses, deadlines, files and a reminder the evening before"
+  },
+  "keywords": [
+    "учёб",
+    "учеб",
+    "лабораторн",
+    "лаба",
+    "лабы",
+    "домашк",
+    "предмет",
+    "сдать",
+    "study",
+    "homework",
+    "lab"
+  ],
+  "author": { "name": "MosaicOne" },
+  "license": "MIT",
+  "tile": { "color": "notes", "icon": "graduation-cap" },
+  "engines": { "mosaic": ">=1.0.0" },
+  "optionalDependencies": { "mosaic.tasks": ">=0.25.0", "mosaic.notes": ">=0.26.0" },
+  "permissions": {
+    "calendar": { "read": true },
+    "artifacts": true,
+    "notify": true,
+    "modules": {
+      "call": [
+        "mosaic.tasks/createFor",
+        "mosaic.tasks/listFor",
+        "mosaic.tasks/updateFor",
+        "mosaic.tasks/removeFor",
+        "mosaic.notes/createFor",
+        "mosaic.notes/listFor",
+        "mosaic.notes/removeFor"
+      ]
+    },
+    "events": { "subscribe": ["mosaic.tasks/tasks.sourced_changed"] }
+  },
+  "settingsSchema": [
+    {
+      "key": "tasks",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Показывать лабораторные и домашние в задачах",
+        "en": "Show labs and homework in Tasks"
+      }
+    }
+  ],
+  "exports": ["syncSchedule", "removeSchedule"],
+  "events": { "publishes": ["study.changed"] },
+  "errors": {
+    "STUDY_FILE_TOO_LARGE": { "status": 422 },
+    "STUDY_FILE_BLOCKED": { "status": 422 },
+    "STUDY_UPLOAD_INCOMPLETE": { "status": 409 },
+    "STUDY_NOT_FOUND": { "status": 404 },
+    "STUDY_INVALID": { "status": 422 },
+    "STUDY_TASKS_OFF": { "status": 409 },
+    "STUDY_TASKS_UNAVAILABLE": { "status": 409 },
+    "STUDY_NOTES_UNAVAILABLE": { "status": 409 }
+  },
+  "backend": { "entry": "backend/index.js" },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "AgendaScreen",
+          "nav": {
+            "group": "modules",
+            "order": 45,
+            "title": { "ru": "Задания", "en": "Deadlines" },
+            "icon": "list-checks"
+          }
+        },
+        {
+          "path": "/subjects",
+          "component": "SubjectsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 46,
+            "title": { "ru": "Предметы", "en": "Subjects" },
+            "icon": "books"
+          }
+        },
+        {
+          "path": "/schedule",
+          "component": "ScheduleScreen",
+          "nav": {
+            "group": "modules",
+            "order": 47,
+            "title": { "ru": "Пары", "en": "Classes" },
+            "icon": "calendar"
+          }
+        },
+        { "path": "/subjects/:id", "component": "SubjectsScreen" },
+        { "path": "/:id", "component": "AgendaScreen" }
+      ],
+      "entityLinks": [
+        { "entity": "subject", "path": "/subjects/:id" },
+        { "entity": "lab", "path": "/:id" },
+        { "entity": "homework", "path": "/:id" }
+      ],
+      "tour": {
+        "title": { "ru": "Учёба", "en": "Study" },
+        "text": {
+          "ru": "Лабораторные и домашние по предметам. Задание «к следующей паре» само находит пару в календаре. Всё работает и без ИИ.",
+          "en": "Lab works and homework by subject. A task due at the next lesson finds the lesson in your calendar. All of it works without AI."
+        },
+        "target": "add"
+      },
+      "slots": [{ "slot": "home.widgets", "view": "study.due", "order": 35 }]
+    }
+  },
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

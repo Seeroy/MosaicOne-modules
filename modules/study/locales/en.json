@@ -1,0 +1,236 @@
+{
+  "back": "Back to the tasks",
+  "loading": "Loading...",
+  "loadError": {
+    "title": "Could not read your study data",
+    "explanation": "The hub did not answer the module, nothing you wrote down is lost",
+    "retry": "Retry"
+  },
+  "agenda": {
+    "title": "Deadlines",
+    "subtitle": "Debts, dates and homework for the next classes",
+    "clear": "All clear",
+    "clearText": "Note a task here or tell the bot \"physics, tasks 4-7 for the next class\"",
+    "debts": "Overdue",
+    "upcoming": "Coming",
+    "waiting": "Waiting for a lesson",
+    "undated": "No deadline",
+    "done": "Done: {n}"
+  },
+  "homework": {
+    "add": "New homework",
+    "title": "Homework",
+    "delete": "Delete homework",
+    "complete": "Mark done: {text}",
+    "reopen": "Open again: {text}",
+    "many": "Homework",
+    "empty": "Nothing set for this subject"
+  },
+  "lab": {
+    "title": "Lab",
+    "many": "Labs",
+    "delete": "Delete the lab",
+    "status": "Status",
+    "due": "Hand in by",
+    "statusOf": "Status of \"{name}\": {status}",
+    "submittedOn": "handed in {date}",
+    "new": "A title or how many labs",
+    "add": "Add"
+  },
+  "status": {
+    "not_started": "not started",
+    "in_progress": "in progress",
+    "ready": "ready",
+    "submitted": "submitted",
+    "rework": "to be redone"
+  },
+  "due": {
+    "label": "Deadline",
+    "date": "Date",
+    "kind": "Which class",
+    "after": "Given on",
+    "hint": "The date comes from the schedule: the first such class after that day, and it moves when classes move",
+    "resolved": "By the schedule: {date}",
+    "waiting": "waiting for a lesson",
+    "none": "no deadline",
+    "late": "{n} days overdue",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "in": "in {n} days",
+    "until": "by {date}",
+    "mode": {
+      "next_lesson": "Next class",
+      "date": "Date",
+      "none": "None"
+    },
+    "of": {
+      "any": "Any class",
+      "lecture": "Lecture",
+      "practice": "Practical",
+      "lab": "Lab class"
+    },
+    "waitingFor": {
+      "any": "waiting for a class",
+      "lecture": "waiting for a lecture",
+      "practice": "waiting for a practical",
+      "lab": "waiting for a lab class"
+    }
+  },
+  "kind": {
+    "any": "Class",
+    "lecture": "Lecture",
+    "practice": "Practical",
+    "lab": "Lab class"
+  },
+  "fields": {
+    "subject": "Subject",
+    "task": "What is set",
+    "title": "Title",
+    "note": "Note",
+    "teacher": "Teacher",
+    "aliases": "Other names, separated by commas"
+  },
+  "files": {
+    "title": "Files",
+    "materials": "Materials",
+    "assignment": "Assignment",
+    "report": "Report",
+    "add": "Attach",
+    "sending": "Sending the file",
+    "detach": "Detach {name}",
+    "afterSave": "Files can be attached once it is saved"
+  },
+  "subjects": {
+    "title": "Subjects",
+    "subtitle": "Teachers, labs and materials",
+    "empty": "No subjects yet",
+    "emptyText": "Add one, or note a homework and its subject appears by itself",
+    "archived": "Finished: {n}"
+  },
+  "subject": {
+    "add": "New subject",
+    "title": "Subject",
+    "edit": "Edit",
+    "delete": "Delete the subject",
+    "noTeacher": "no teacher noted",
+    "submitted": "{done} of {total} submitted",
+    "debts": "overdue: {n}",
+    "homework": "homework: {n}",
+    "aliasesHint": "Classes in the calendar are found by these too",
+    "archived": "Finished, hide it from the lists",
+    "mergeInto": "Merge into a subject",
+    "merge": "Merge"
+  },
+  "lesson": {
+    "coming": "Coming classes",
+    "none": "No classes found: choose a calendar or add them on the Classes screen",
+    "remove": "Remove the class: {when}"
+  },
+  "schedule": {
+    "title": "Classes",
+    "subtitle": "Where study learns when your classes are",
+    "empty": "No classes yet",
+    "emptyText": "Choose a calendar with the timetable or add classes by hand, homework for the next class waits until then"
+  },
+  "calendar": {
+    "title": "Calendar of classes",
+    "text": "Events with a subject in their title become its classes",
+    "none": "Read no calendar",
+    "open": "Open the calendar",
+    "missing": "The chosen calendar is gone, choose another"
+  },
+  "unmatched": {
+    "title": "Not recognised in the calendar",
+    "text": "If it is a subject, add it, or give an existing one this other name",
+    "add": "Add the subject \"{title}\""
+  },
+  "sources": {
+    "title": "Classes from packages",
+    "remove": "Remove the classes of {label}",
+    "meta": "classes: {n} · {when}"
+  },
+  "manual": {
+    "title": "Add by hand",
+    "date": "Date",
+    "time": "Starts",
+    "kind": "Kind of class",
+    "repeat": "Repeat",
+    "once": "Once",
+    "weeks": "Weekly, weeks: {n}",
+    "add": "Add the class"
+  },
+  "view": {
+    "title": "Study deadlines",
+    "debts": "overdue: {n}",
+    "done": "Done",
+    "empty": "Nothing overdue or coming",
+    "open": "All tasks",
+    "progress": "Labs",
+    "noLabs": "No labs yet",
+    "submitted": "{done} of {total} submitted"
+  },
+  "errors": {
+    "STUDY_NOT_FOUND": {
+      "title": "Not found",
+      "explanation": "Study has no such record: it was deleted or the address is wrong",
+      "action": "Go back to the list of tasks"
+    },
+    "STUDY_INVALID": {
+      "title": "This cannot be written down",
+      "explanation": "The data is incomplete or clashes with what is written",
+      "action": "Check the fields and try again"
+    },
+    "STUDY_FILE_TOO_LARGE": {
+      "title": "The file is too large",
+      "explanation": "Study takes files up to 20 MB",
+      "action": "Compress the file or split it"
+    },
+    "STUDY_FILE_BLOCKED": {
+      "title": "This file is not taken",
+      "explanation": "Programs and installers are not stored, the same as in the chat",
+      "action": "Put it into an archive if you really need it"
+    },
+    "STUDY_UPLOAD_INCOMPLETE": {
+      "title": "The file did not arrive whole",
+      "explanation": "Some pieces were lost on the way",
+      "action": "Send the file again"
+    },
+    "STUDY_TASKS_OFF": {
+      "title": "Showing in tasks is off",
+      "explanation": "\"Show labs and homework in Tasks\" is turned off in the settings of Study",
+      "action": "Turn the setting on and try again"
+    },
+    "STUDY_TASKS_UNAVAILABLE": {
+      "title": "Tasks are not available",
+      "explanation": "The Tasks module is disabled or not installed",
+      "action": "Enable Tasks in Settings → Modules"
+    },
+    "STUDY_NOTES_UNAVAILABLE": {
+      "title": "Notes are not available",
+      "explanation": "The Notes module is disabled or not installed",
+      "action": "Enable Notes in Settings → Modules"
+    }
+  },
+  "taskLink": {
+    "title": "In tasks",
+    "linked": "Shown in tasks: the due day and the tick match in both places",
+    "open": "Open the task",
+    "focus": "In focus: {time}",
+    "noFocus": "No focus session on it yet",
+    "none": "A task appears once the work has a deadline or you start on it",
+    "noneDone": "Finished work is not put into tasks",
+    "removed": "You deleted the task, it will not come back by itself",
+    "send": "Put into tasks"
+  },
+  "notes": {
+    "title": "Notes",
+    "empty": "No notes yet",
+    "add": "Note",
+    "addFor": "Note for the class of {when}",
+    "archived": "archived"
+  },
+  "time": {
+    "minutes": "{n} min",
+    "hours": "{h} h {n} min"
+  }
+}

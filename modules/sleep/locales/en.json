@@ -1,0 +1,333 @@
+{
+  "loading": "Loading the sleep records",
+  "back": "To the nights",
+  "loadError": {
+    "title": "The sleep screen did not load",
+    "explanation": "The hub did not answer the request of the module, the records are untouched",
+    "retry": "Try again"
+  },
+  "nights": {
+    "title": "Nights",
+    "subtitle": "How the night went and when to go to bed tonight"
+  },
+  "night": {
+    "write": "Write a night down",
+    "new": "A new night",
+    "edit": "Edit the night",
+    "saved": "Night saved",
+    "remove": "Remove the night",
+    "removed": "Night removed",
+    "removeTitle": "Remove this night?",
+    "removeText": "The figures and the note of this night will be gone. They cannot be brought back.",
+    "mergeHint": "If this night is already written down, new figures add to it and empty fields erase nothing"
+  },
+  "last": {
+    "title": "Latest night",
+    "tonight": "Last night",
+    "heart": "pulse {n}"
+  },
+  "score": {
+    "title": "Score",
+    "of": "of 100",
+    "how": "What the score is made of",
+    "formula": "This is the module's own formula for comparing your nights: length 45, regularity 25, deep sleep 15, continuity 15. It is not a medical measure.",
+    "missing": "Left out for lack of figures: {parts}",
+    "level": {
+      "good": "good",
+      "fair": "fair",
+      "poor": "poor"
+    },
+    "part": {
+      "duration": "Length",
+      "regularity": "Regularity",
+      "deep": "Deep sleep",
+      "continuity": "Continuity"
+    },
+    "why": {
+      "duration": "{asleep} of the {target} aimed for",
+      "regularity": "To bed {bed} off the usual, up {wake} off (over {n} nights)",
+      "deep": "{share}% of the sleep, full points from 15%",
+      "awake": "{time} awake",
+      "awakenings": "awakenings: {n}"
+    }
+  },
+  "phase": {
+    "deep": "Deep",
+    "rem": "REM",
+    "light": "Light",
+    "awake": "Awake"
+  },
+  "feeling": {
+    "none": "Not said",
+    "1": "Wrecked",
+    "2": "Tired",
+    "3": "Fine",
+    "4": "Good",
+    "5": "Great"
+  },
+  "tonight": {
+    "title": "Tonight, in bed by",
+    "until": "Up at {wake}, {time} to sleep",
+    "from": {
+      "event": "Getting up earlier than usual for something in the morning",
+      "setting": "The time to get up from the module settings",
+      "usual": "Getting up as usual over the last two weeks",
+      "default": "07:30 assumed: too few records with times"
+    },
+    "shortStreak": "Several short nights in a row. If it goes on for long or the days are hard, it is worth talking to a doctor",
+    "without": "Not counted, as there was no answer from: {sources}",
+    "failed": "The advice for tonight was not counted",
+    "failedText": "The module could not gather what the advice needs, the sleep records are fine"
+  },
+  "outside": {
+    "calendar": "calendar",
+    "sport": "sport",
+    "tasks": "tasks"
+  },
+  "week": {
+    "title": "Week",
+    "nights": "nights: {n}",
+    "average": "On average",
+    "against": "{change} on the week before",
+    "noBefore": "no week before to compare",
+    "empty": "No nights in the last seven days"
+  },
+  "strip": {
+    "title": "The nights of the week on a clock from bed to getting up",
+    "noNight": "no night written down",
+    "noHours": "no times given"
+  },
+  "list": {
+    "title": "Recent nights",
+    "empty": "Nothing written down in the last four weeks"
+  },
+  "empty": {
+    "title": "No nights yet",
+    "text": "Upload or drop a screenshot of sleep from your watch app, send it to the bot, or write down when you went to bed and got up"
+  },
+  "chart": {
+    "table": "As a table",
+    "zero": "0",
+    "nothing": "no figures"
+  },
+  "table": {
+    "morning": "Morning",
+    "hours": "Bed and up",
+    "asleep": "Asleep",
+    "period": "Period from",
+    "nights": "Nights"
+  },
+  "upload": {
+    "button": "Upload a screenshot",
+    "sent": "Screenshot received, reading it",
+    "drop": "Drop to read the screenshot",
+    "tooMany": "No more than {n} pictures at once"
+  },
+  "pending": {
+    "title": "Screenshots",
+    "ready": "Read, check it before it is written",
+    "reading": "Reading the screenshot",
+    "readingText": "It takes up to a minute, the screen may be closed",
+    "check": "Check",
+    "retry": "Try again",
+    "settings": "AI settings",
+    "remove": "Remove the screenshot"
+  },
+  "review": {
+    "title": "Check the screenshot",
+    "hint": "Compare the figures with the screen of your watch app. They are written only after Save.",
+    "saved": "Night written down",
+    "discard": "Discard the screenshot",
+    "discarded": "Screenshot removed"
+  },
+  "field": {
+    "date": "Morning (day of waking)",
+    "bedTime": "To bed",
+    "wakeTime": "Up",
+    "asleepMinutes": "Time asleep",
+    "awakeMinutes": "Awake in the night",
+    "awakenings": "Awakenings",
+    "deepMinutes": "Deep sleep",
+    "remMinutes": "REM",
+    "lightMinutes": "Light sleep",
+    "heartRateAvg": "Average pulse",
+    "heartRateMin": "Lowest pulse",
+    "feeling": "How it felt",
+    "note": "Note",
+    "notePlaceholder": "What got in the way or helped",
+    "length": "7h 20m",
+    "more": "Phases, awakenings and pulse"
+  },
+  "problem": {
+    "future": "That night has not happened yet: choose today or earlier",
+    "number": "A length is written like 1h 20m or 80, awakenings and pulse as a whole number",
+    "needed": "Give the times of bed and getting up, or how long you slept",
+    "figures": "The figures do not add up: sleep and its phases have to fit between bed and getting up"
+  },
+  "period": {
+    "week": "Week",
+    "month": "Month",
+    "quarter": "3 months"
+  },
+  "trends": {
+    "title": "Trends",
+    "subtitle": "Averages of a period beside the same length of time before it",
+    "period": "Period",
+    "empty": "No nights in this period",
+    "emptyText": "Write a few nights down and the charts and averages appear here",
+    "averageSleep": "Average sleep",
+    "averageScore": "Average score",
+    "usualBed": "Usual bedtime",
+    "usualWake": "Usual getting up",
+    "against": "{change} on the period before",
+    "noBefore": "nothing to compare with",
+    "spread": "spread {time}",
+    "duration": "Length of sleep",
+    "score": "Score",
+    "phases": "Sleep phases",
+    "noPhases": "no phases written",
+    "target": "target {time}",
+    "weekFrom": "Week from {date}"
+  },
+  "patterns": {
+    "title": "Patterns",
+    "subtitle": "What goes along with the nights of the last 90 days",
+    "caveat": "Counted over nights: {n}. These are coincidences in your records, not proven causes.",
+    "empty": "Nothing to compare yet",
+    "emptyText": "Once nights are written down, the module compares them with workouts, calendar events and weekends",
+    "nights": "nights: {n}",
+    "bed": "to bed {time}",
+    "otherNights": "The other nights",
+    "examples": "Nights:",
+    "waiting": "Too little data yet",
+    "waitingText": "A comparison needs at least {n} nights on each side",
+    "counts": "with {with}, without {without}",
+    "without": "Not compared, as there was no answer from: {sources}",
+    "score": "score {n}"
+  },
+  "factor": {
+    "workout": {
+      "title": "Workouts",
+      "with": "After a day with a workout"
+    },
+    "hardWorkout": {
+      "title": "Hard workouts",
+      "with": "After a hard workout"
+    },
+    "lateWorkout": {
+      "title": "Late workouts",
+      "with": "After a workout from 19:30"
+    },
+    "lateEvent": {
+      "title": "Late evenings",
+      "with": "After things ending at 21:00 or later"
+    },
+    "busyDay": {
+      "title": "Busy days",
+      "with": "After 6 hours of events or more"
+    },
+    "earlyStart": {
+      "title": "Early mornings",
+      "with": "Before an event ahead of 09:00"
+    },
+    "weekend": {
+      "title": "Weekends",
+      "with": "Before Saturday and Sunday mornings"
+    },
+    "lateBed": {
+      "title": "Late bedtimes",
+      "with": "To bed after 00:30"
+    }
+  },
+  "verdict": {
+    "shorter": "Sleep shorter by {diff}",
+    "longer": "Sleep longer by {diff}",
+    "worse": "Score lower by {diff}",
+    "better": "Score higher by {diff}",
+    "laterBed": "Bed later by {diff}",
+    "earlierBed": "Bed earlier by {diff}",
+    "same": "No noticeable difference"
+  },
+  "view": {
+    "night": "A night of sleep",
+    "future": "The day has not come yet",
+    "last": "Sleep",
+    "week": "Sleep of the week",
+    "average": "{time} on average, score {score}",
+    "hours": "Hours of sleep by day",
+    "hourUnit": "h",
+    "tonight": "Tonight",
+    "empty": "No nights yet",
+    "emptyText": "Send a screenshot of your sleep or write down bed and getting up",
+    "open": "Open sleep"
+  },
+  "errors": {
+    "SLEEP_NOT_FOUND": {
+      "title": "Night not found",
+      "explanation": "There is no record at this address: it was removed or is not yours",
+      "action": "Open the list of nights"
+    },
+    "SLEEP_INVALID": {
+      "title": "The figures of the night do not add up",
+      "explanation": "Sleep or its phases do not fit between bed and getting up, or both the times and the length are missing",
+      "action": "Check the fields and save again"
+    },
+    "SLEEP_FUTURE_NIGHT": {
+      "title": "That day has not come yet",
+      "explanation": "A night is written by the day of waking, and that day is ahead",
+      "action": "Choose today or an earlier day"
+    },
+    "SLEEP_DATE_TAKEN": {
+      "title": "That day already has a night",
+      "explanation": "One morning can have only one night",
+      "action": "Choose another day or edit that record"
+    },
+    "SLEEP_PICTURE_REFUSED": {
+      "title": "The picture was not accepted",
+      "explanation": "PNG, JPEG and WebP up to 4 MB fit, no more than four at once",
+      "action": "Take an ordinary screenshot and upload it again"
+    },
+    "SLEEP_NO_VISION": {
+      "title": "Nothing can read the screenshot",
+      "explanation": "AI is off or no model is chosen for the Vision role",
+      "action": "Set a model up or write the night down by hand"
+    },
+    "SLEEP_AI_LIMIT": {
+      "title": "The AI limit is used up",
+      "explanation": "The daily tokens of the hub or of the module have run out",
+      "action": "Try again tomorrow or write the night down by hand"
+    },
+    "SLEEP_NOT_UNDERSTOOD": {
+      "title": "No night was found in the picture",
+      "explanation": "The model saw no figures of one night, as with a weekly summary or another screen",
+      "action": "Upload the screen of one night or write it down by hand"
+    },
+    "SLEEP_READ_FAILED": {
+      "title": "The screenshot was not read",
+      "explanation": "The AI provider did not answer or the reading was cut off",
+      "action": "Press Try again"
+    },
+    "SLEEP_BUSY": {
+      "title": "The screenshot is still being worked on",
+      "explanation": "It is being read, already saved, or too many wait to be checked",
+      "action": "Wait for the reading and clear the queue"
+    }
+  },
+  "entities": {
+    "night": {
+      "date": "Morning (day of waking)",
+      "bedTime": "To bed",
+      "wakeTime": "Up",
+      "asleepMinutes": "Time asleep, min",
+      "awakeMinutes": "Awake in the night, min",
+      "awakenings": "Awakenings",
+      "deepMinutes": "Deep sleep, min",
+      "remMinutes": "REM, min",
+      "lightMinutes": "Light sleep, min",
+      "heartRateAvg": "Average pulse",
+      "heartRateMin": "Lowest pulse",
+      "feeling": "How it felt (1-5)",
+      "note": "Note"
+    }
+  }
+}

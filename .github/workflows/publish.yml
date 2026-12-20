@@ -1,0 +1,62 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun scripts/core.ts
+      - run: bun install --frozen-lockfile
+      - run: bun run validate
+      - run: bun run typecheck
+      - name: the key is set
+        env:
+          PACKAGE_SIGNING_KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
+        run: |
+          [ -n "$PACKAGE_SIGNING_KEY" ] || {
+            echo "::error::the secret PACKAGE_SIGNING_KEY is not set, a version released unsigned could not be signed later"
+            exit 1
+          }
+      - run: bun scripts/release.ts fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bun run build
+        env:
+          PACKAGE_SIGNING_KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
+      - run: bun scripts/release.ts publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,134 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как быстро записать расход?",
+        "en": "How do I record an expense quickly?"
+      },
+      "a": {
+        "ru": "Фразой в строке на экране «Финансы», командой /finance_add кофе 250 в боте или сообщением в чате. Простые фразы разбираются без модели, у записи есть «Отменить»",
+        "en": "Type a phrase on the Finance screen, send /finance_add coffee 250 to the bot, or just tell the chat. Simple phrases are read without a model, and the record can be undone"
+      }
+    },
+    {
+      "q": {
+        "ru": "Какие фразы понимаются без ИИ?",
+        "en": "Which phrases work without AI?"
+      },
+      "a": {
+        "ru": "Одна сумма и несколько слов: «кофе 250», «вчера такси 480», «обед 350 наличными», «пришла зарплата 90000», «перевёл 5000 с карты в копилку». Суммы вида 45к, 2 тыс и $12 тоже. Если правила не уверены, поможет модель, а без неё заполните форму",
+        "en": "One sum and a few words: \"coffee 250\", \"yesterday taxi 480\", \"lunch 350 cash\", \"salary 90000\", \"transfer 5000 from card to savings\". Sums like 45k and $12 work too. When the rules are unsure a model helps; without one use the form"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как записать расход по чеку?",
+        "en": "How do I record a receipt?"
+      },
+      "a": {
+        "ru": "Кнопка «Чек» на экране «Финансы»: снимите бумажный чек или вставьте текст его QR-кода. Из кода берутся сумма и дата. В чате пришлите фото — ассистент предложит черновик, который вы сохраняете сами",
+        "en": "The Receipt button on the Finance screen: photograph the paper receipt or paste the text of its QR code, which gives the sum and the day. In the chat send a photo and the assistant offers a draft for you to save"
+      }
+    },
+    {
+      "q": {
+        "ru": "Куда уходит фото чека?",
+        "en": "Where does the photo of a receipt go?"
+      },
+      "a": {
+        "ru": "QR-код читается прямо в браузере. Фото отправляется только модели зрения, назначенной в вашем хабе, и только если кода нет или вы попросили дочитать. Во внешние сервисы проверки чеков ничего не передаётся, поэтому список покупок из ФНС не подгружается",
+        "en": "The QR code is read in the browser. The photo is sent only to the vision model set up in your hub, and only when there is no code or you ask for more. Nothing goes to receipt checking services, so the list of goods is not fetched from the tax service"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как загрузить выписку из банка?",
+        "en": "How do I load a bank statement?"
+      },
+      "a": {
+        "ru": "«Операции» → «Выписка»: выберите счёт и файл CSV или XLSX до 2 МБ. Сначала показывается просмотр: новые строки отмечены, уже загруженные и похожие на записанные — нет. Если колонки не распознаны, укажите их сами. Любой импорт можно отменить",
+        "en": "Operations → Statement: choose the account and a CSV or XLSX file up to 2 MB. First comes a preview: new lines are ticked, ones loaded before or looking recorded are not. When the columns are not recognised, point at them. Every import can be reverted"
+      }
+    },
+    {
+      "q": {
+        "ru": "Не задвоятся ли операции при повторной загрузке?",
+        "en": "Will loading a file again double the operations?"
+      },
+      "a": {
+        "ru": "Нет: строки, уже загруженные из файла, помечаются «уже загружена», а совпадающие по дню и сумме с записанными вручную — «похожа на записанную». Те и другие не добавляются, пока вы сами их не отметите",
+        "en": "No: lines loaded before are marked as such, and lines matching a hand-typed operation by day and sum are marked as looking recorded. Neither is added unless you tick it"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как работают бюджеты?",
+        "en": "How do budgets work?"
+      },
+      "a": {
+        "ru": "Это лимит на календарный месяц для категории или для всех расходов. Когда потрачено 80% и когда лимит исчерпан, придёт уведомление, по одному разу. Остаток виден на экране «Бюджеты», в сводке и виджете",
+        "en": "A limit of a calendar month for a category or for all spending. At 80% and when it is used up you get a notification, once each. What is left shows on the Budgets screen, in the brief and the widget"
+      }
+    },
+    {
+      "q": {
+        "ru": "Можно вести счета в разных валютах?",
+        "en": "Can accounts be in different currencies?"
+      },
+      "a": {
+        "ru": "Да, у каждого счёта своя валюта. Общие суммы переводятся в основную (настройки модуля) по текущему курсу Банка России, который хаб берёт с cbr.ru. Если курса нет, такие суммы показаны отдельно. Перевод между валютами спрашивает, сколько поступило",
+        "en": "Yes, each account has its currency. Totals are converted into the main one (module settings) at the current Bank of Russia rate taken from cbr.ru. Without a rate such sums are shown apart. A transfer between currencies asks how much arrived"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как научить категории?",
+        "en": "How do I teach it categories?"
+      },
+      "a": {
+        "ru": "Измените категорию у операции и включите «Всегда относить сюда», или добавьте правило: «Операции» → «Категории» → «Правила». Правило сильнее встроенных догадок",
+        "en": "Change the category of an operation and switch on \"Always file here\", or add a rule: Operations → Categories → Rules. A rule beats the built-in guesses"
+      }
+    },
+    {
+      "q": {
+        "ru": "Какие есть команды бота?",
+        "en": "What are the bot commands?"
+      },
+      "a": {
+        "ru": "/finance_add — записать расход, доход, перевод или чек по тексту QR; /finance_month — расходы и бюджеты месяца; /finance_balance — остатки на счетах",
+        "en": "/finance_add records an expense, income, transfer or a receipt by its QR text; /finance_month shows spending and budgets; /finance_balance shows the balances"
+      }
+    },
+    {
+      "q": {
+        "ru": "Есть ли подписки и регулярные платежи?",
+        "en": "Are there subscriptions and regular payments?"
+      },
+      "a": {
+        "ru": "Отдельного учёта подписок в этом модуле нет: такие траты записываются обычными операциями",
+        "en": "This package has no separate tracking of subscriptions: record such spending as ordinary operations"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как забрать свои данные?",
+        "en": "How do I take my data out?"
+      },
+      "a": {
+        "ru": "Через экспорт всех данных хаба: у модуля это JSON и таблица operations.csv",
+        "en": "Through the export of all data of the hub: the module adds JSON and an operations.csv table"
+      }
+    },
+    {
+      "q": {
+        "ru": "Попадают ли сюда платежи по подпискам?",
+        "en": "Do subscription payments come here?"
+      },
+      "a": {
+        "ru": "Да, если стоит пакет учёта подписок и в его настройках включена запись в финансы: каждый ваш платёж становится расходом один раз, а отмена платежа убирает и расход. Если нет счёта в валюте платежа, расход не создаётся",
+        "en": "Yes, when a subscriptions package is installed and writing to finance is on in its settings: each of your payments becomes an expense once, and undoing the payment removes the expense. Without an account in the currency of the payment nothing is written"
+      }
+    }
+  ]
+}

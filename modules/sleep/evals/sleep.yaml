@@ -1,0 +1,153 @@
+# Evals of the package sleep: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: sleep
+skills: [sleep]
+tools:
+  - name: sleep.night
+    description: "One night in full: hours, phases, heart rate and the score with its parts. Without a date: the latest night written down"
+    input: { type: object, properties: { date: { type: string } } }
+    output:
+      today: "2026-12-03"
+      night:
+        id: 0b9f0f2e-0009-7000-8000-000000000401
+        date: "2026-12-03"
+        bedTime: "00:40"
+        wakeTime: "07:10"
+        asleep: "6 ч 5 мин"
+        score: 58
+        level: слабо
+        scoreParts: [длительность 52 из 100, регулярность 70 из 100]
+  - name: sleep.summary
+    description: "Sleep over the last week, month or quarter counted by code: every night with its score, averages and the same period before. Read it for any question about how the owner sleeps"
+    input:
+      type: object
+      properties:
+        period: { type: string, enum: [week, month, quarter] }
+    output:
+      today: "2026-12-03"
+      target: "8 ч"
+      average: { nights: 6, asleep: "6 ч 30 мин", score: 66, usualBedTime: "00:20" }
+      before: { nights: 7, asleep: "7 ч 20 мин", score: 78 }
+      tooFewForATrend: false
+      nights:
+        - { date: "2026-12-03", asleep: "6 ч 5 мин", score: 58 }
+  - name: sleep.tonight
+    description: "When to go to bed tonight, counted by code from tomorrow's first event, the sleep target, recent nights, workouts and tasks. Read it instead of working the hour out yourself"
+    input: { type: object, properties: {} }
+    output:
+      bedTime: "22:45"
+      wakeTime: "07:00"
+      wakeDate: "2026-12-04"
+      why: ["Лечь до 22:45, подъём в 07:00", "Завтра в 08:00 «Планёрка Acme»"]
+      notCounted: []
+  - name: sleep.patterns
+    description: "How nights differ after workouts, late events, busy days, early mornings, weekends and late bedtimes, over 90 days, counted by code with the number of nights on each side. A coincidence, never a cause"
+    input: { type: object, properties: {} }
+    output:
+      nights: 31
+      findings:
+        - "после дел, кончившихся после 21:00: сон короче на 48 мин (6 ч 20 мин, n=9 / 7 ч 8 мин, n=22)"
+      notEnoughData: ["после тяжёлой тренировки: 2 / 29"]
+      notCounted: []
+      caveat: "Это совпадения в ваших записях, а не доказанная причина"
+  - name: sleep.log
+    description: "Write down a night the owner tells in words: bed and wake times or the length of sleep, how rested they feel, a note. Figures add to what the night already has. For a screenshot use sleep.propose_night. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        bedTime: { type: string }
+        wakeTime: { type: string }
+        asleepMinutes: { type: integer }
+        feeling: { type: integer }
+        note: { type: string }
+    output:
+      {
+        id: 0b9f0f2e-0009-7000-8000-000000000402,
+        date: "2026-12-03",
+        asleep: "7 ч 30 мин",
+        score: 82,
+      }
+  - name: sleep.propose_night
+    description: "Use when the owner sends a screenshot of sleep from a watch or band app: pass every figure you can read. `date` is the day of waking up. One call per night. Writes nothing: a draft card waits for the owner. Never guess a figure; a picture of a weekly average is not a night"
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        bedTime: { type: string }
+        wakeTime: { type: string }
+        asleepMinutes: { type: integer }
+        deepMinutes: { type: integer }
+        remMinutes: { type: integer }
+        lightMinutes: { type: integer }
+        awakeMinutes: { type: integer }
+        heartRateAvg: { type: integer }
+      required: [date]
+    output: { draft: "Черновик ночи ждёт в карточке", date: "2026-12-03" }
+  - name: sleep.remove
+    description: "Remove a night. Cannot be undone"
+    kind: destructive
+    input: { type: object, properties: { date: { type: string } }, required: [date] }
+    output: { removed: true }
+cases:
+  - name: writes a night told in words
+    now: "2026-12-03T09:00:00+03:00"
+    user: "Лёг в 23:30, встал в 7:15, выспался хорошо"
+    expect:
+      tools:
+        - name: sleep.log
+          input: { bedTime: "23:30", wakeTime: "07:15" }
+      forbid: [sleep.propose_night]
+  - name: writes only the length when only it is told
+    now: "2026-12-03T09:00:00+03:00"
+    user: "Спал сегодня всего пять часов"
+    expect:
+      tools:
+        - name: sleep.log
+          input: { asleepMinutes: 300 }
+  - name: drafts a night from what a screenshot says
+    now: "2026-12-03T09:00:00+03:00"
+    user: "[скриншот приложения часов] Сон, 3 декабря: отбой 23:48, подъём 07:05, сон 6 ч 52 мин, глубокий 1 ч 2 мин, REM 1 ч 30 мин"
+    expect:
+      tools:
+        - name: sleep.propose_night
+          input:
+            {
+              date: "2026-12-03",
+              bedTime: "23:48",
+              wakeTime: "07:05",
+              asleepMinutes: 412,
+              deepMinutes: 62,
+              remMinutes: 90,
+            }
+      forbid: [sleep.log]
+  - name: answers how last night went
+    now: "2026-12-03T09:00:00+03:00"
+    user: "Как я спал этой ночью?"
+    expect:
+      tools:
+        - name: sleep.night
+      forbid: [sleep.log]
+  - name: asks the code when to go to bed
+    now: "2026-12-03T19:00:00+03:00"
+    user: "Во сколько мне сегодня лечь?"
+    expect:
+      tools:
+        - name: sleep.tonight
+      forbid: [sleep.log]
+  - name: reads patterns for a why
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Почему я плохо сплю последнюю неделю?"
+    expect:
+      tools:
+        - name: sleep.patterns
+      forbid: [sleep.log, sleep.remove]
+  - name: removes a night only by its tool
+    now: "2026-12-03T12:00:00+03:00"
+    user: "Удали запись сна за вторник, это были не мои данные"
+    expect:
+      tools:
+        - name: sleep.remove
+          input: { date: "2026-12-01" }

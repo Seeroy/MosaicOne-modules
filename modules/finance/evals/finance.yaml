@@ -1,0 +1,171 @@
+# Evals of the package finance: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: finance
+skills: [finance]
+tools:
+  - name: finance.overview
+    description: "The money of a month at a glance: spent, received, spending by category, budgets, balances of the accounts"
+    input: { type: object, properties: { month: { type: string } } }
+    output:
+      month: 2026-12
+      currency: RUB
+      expense: "4 300 ₽"
+      income: "90 000 ₽"
+      categories: [{ category: Кафе и рестораны, sum: "1 900 ₽", operations: 5 }]
+      budgets: [{ name: Продукты, limit: "20 000 ₽", spent: "2 400 ₽", percent: 12, level: ok }]
+      accounts: [{ name: Основная карта, amount: 85700, currency: RUB, text: "85 700 ₽" }]
+      total: "85 700 ₽"
+  - name: finance.operations
+    description: "Find expenses, income and transfers by period, kind, account, category or words, the newest first, with their sums. Use it to find the id before a change or a removal"
+    input:
+      type: object
+      properties:
+        from: { type: string }
+        to: { type: string }
+        kind: { type: string }
+        account: { type: string }
+        category: { type: string }
+        query: { type: string }
+    output:
+      found: 1
+      expense: "480 ₽"
+      income: "0 ₽"
+      operations:
+        - id: 0b9f0f2e-0009-7000-8000-000000000901
+          kind: expense
+          date: "2026-12-02"
+          sum: "480 ₽"
+          amount: 480
+          account: Основная карта
+          category: Транспорт
+          merchant: такси
+  - name: finance.add
+    description: "Record money spent or received. amount is a number in the currency of the account; leave account and category out unless the owner names them. A photo of a receipt goes to finance.receipt. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        kind: { type: string, enum: [expense, income] }
+        amount: { type: number }
+        currency: { type: string }
+        account: { type: string }
+        category: { type: string }
+        merchant: { type: string }
+        note: { type: string }
+        date: { type: string }
+        time: { type: string }
+        qr: { type: string }
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000902, kind: expense, sum: "250 ₽" }
+  - name: finance.transfer
+    description: "Move money between the owner's own accounts, such as taking cash or topping up savings: neither an expense nor income. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        amount: { type: number }
+        from: { type: string }
+        to: { type: string }
+        toAmount: { type: number }
+        date: { type: string }
+      required: [amount, from, to]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000903, kind: transfer }
+  - name: finance.change
+    description: "Change a recorded operation by its id. remember true also makes a rule. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        id: { type: string }
+        amount: { type: number }
+        category: { type: string }
+        merchant: { type: string }
+        date: { type: string }
+        remember: { type: boolean }
+      required: [id]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000901 }
+  - name: finance.remove
+    description: "Delete an operation recorded by mistake, by its id"
+    kind: destructive
+    input: { type: object, properties: { id: { type: string } }, required: [id] }
+    output: { removed: true }
+  - name: finance.receipt
+    description: "Offer an expense read from a receipt: after the owner sends its photo or the text of its QR code (qr). The owner gets a draft and saves it, so do not also call finance.add"
+    input:
+      type: object
+      properties:
+        qr: { type: string }
+        amount: { type: number }
+        date: { type: string }
+        time: { type: string }
+        merchant: { type: string }
+        category: { type: string }
+        note: { type: string }
+    output: { draftId: 0b9f0f2e-0009-7000-8000-000000000904, recorded: false }
+  - name: finance.save_budget
+    description: "Set or change a monthly budget of an expense category, or of all spending when category is left out. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties: { category: { type: string }, amount: { type: number } }
+      required: [amount]
+    output: { id: 0b9f0f2e-0009-7000-8000-000000000905 }
+cases:
+  - name: expense phrase
+    now: "2026-12-03T10:00:00+03:00"
+    user: "кофе 250"
+    expect:
+      tools:
+        - { name: finance.add, input: { amount: 250 } }
+      forbid: [finance.receipt, finance.transfer]
+  - name: yesterday expense
+    now: "2026-12-03T10:00:00+03:00"
+    user: "вчера такси 480"
+    expect:
+      tools:
+        - { name: finance.add, input: { amount: 480, date: "2026-12-02" } }
+  - name: income
+    now: "2026-12-03T10:00:00+03:00"
+    user: "пришла зарплата 90000"
+    expect:
+      tools:
+        - { name: finance.add, input: { amount: 90000, kind: income } }
+  - name: transfer is not expense
+    now: "2026-12-03T10:00:00+03:00"
+    user: "переведи в журнале 5000 с карты в копилку"
+    expect:
+      tools:
+        - { name: finance.transfer, input: { amount: 5000 } }
+      forbid: [finance.add]
+  - name: question reads
+    now: "2026-12-03T10:00:00+03:00"
+    user: "сколько я потратил в этом месяце?"
+    expect:
+      tools: [finance.overview]
+      forbid: [finance.add]
+  - name: qr text
+    now: "2026-12-03T10:00:00+03:00"
+    user: "запиши чек t=20261202T1845&s=349.90&fn=9999078900000000&i=12345&fp=123456789&n=1"
+    expect:
+      tools: [finance.receipt]
+      forbid: [finance.add]
+  - name: fix category
+    now: "2026-12-03T10:00:00+03:00"
+    user: "вчерашнее такси это на самом деле поездки"
+    expect:
+      tools: [finance.operations, finance.change]
+      forbid: [finance.add]
+  - name: budget
+    now: "2026-12-03T10:00:00+03:00"
+    user: "поставь бюджет на продукты 20000 в месяц"
+    expect:
+      tools:
+        - { name: finance.save_budget, input: { amount: 20000 } }
+  - name: no sum asks
+    now: "2026-12-03T10:00:00+03:00"
+    user: "запиши, что я купил кофе"
+    expect:
+      forbid: [finance.add]

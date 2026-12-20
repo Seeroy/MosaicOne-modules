@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "q": { "ru": "Что умеет модуль «Сон»?", "en": "What can the Sleep module do?" },
+      "a": {
+        "ru": "Хранит ночи: отбой, подъём, длительность, фазы, пробуждения, пульс и самочувствие. Ставит каждой ночи оценку с расшифровкой, показывает неделю по часам, тренды за неделю, месяц и три месяца, подсказывает, когда лечь, и сравнивает ночи с тренировками и календарём.",
+        "en": "It keeps nights: bed and getting up, length, phases, awakenings, pulse and how you felt. It scores every night and shows what the score is made of, draws the week on a clock and trends over a week, a month and three months, says when to go to bed and compares nights with workouts and the calendar."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как записать сон со скриншота?",
+        "en": "How do I write sleep down from a screenshot?"
+      },
+      "a": {
+        "ru": "Отправьте скриншот ночи боту или в чат: появится черновик, запись сохранится после «Сохранить». На экране «Ночи» картинку можно загрузить, перетащить или вставить из буфера; после чтения нажмите «Проверить». Для чтения нужна модель роли «Зрение».",
+        "en": "Send the screenshot of a night to the bot or a chat: a draft appears and is written after Save. On the Nights screen a picture can be uploaded, dropped or pasted; once it is read press Check. Reading needs a model for the Vision role."
+      }
+    },
+    {
+      "q": { "ru": "Можно ли без ИИ?", "en": "Does it work without AI?" },
+      "a": {
+        "ru": "Да. Кнопка «Записать ночь», команда бота /sleep_log 23:30 7:15 4/5, /sleep_night и /sleep_tonight, оценка, графики, советы, закономерности, виджет и сводка считаются без модели. Модель нужна только для чтения скриншотов.",
+        "en": "Yes. The Write a night down button, the bot commands /sleep_log 23:30 7:15 4/5, /sleep_night and /sleep_tonight, the score, charts, advice, patterns, widget and brief need no model. Only reading screenshots does."
+      }
+    },
+    {
+      "q": { "ru": "Как считается оценка?", "en": "How is the score counted?" },
+      "a": {
+        "ru": "Это формула модуля от 0 до 100: длительность относительно вашей цели (45), регулярность отбоя и подъёма за две недели (25), доля глубокого сна (15) и непрерывность: время без сна и пробуждения (15). Чего нет в записи, то не учитывается. Самочувствие в оценку не входит. Это не медицинский показатель.",
+        "en": "It is the module's formula from 0 to 100: length against your target (45), how steady bed and getting up were over two weeks (25), the share of deep sleep (15) and continuity: time awake and awakenings (15). What a record lacks is left out. How you felt is not part of it. It is not a medical measure."
+      }
+    },
+    {
+      "q": { "ru": "Откуда берётся «когда лечь»?", "en": "Where does the bedtime come from?" },
+      "a": {
+        "ru": "Модуль идёт от утра назад: время подъёма (из настроек или обычное) или раньше, если в календаре есть утреннее событие, минус цель сна и время на засыпание. Раньше советует после коротких ночей и тяжёлой тренировки (пакет «Спорт»), называет позднее дело вечером, тренировку завтра и число задач. Работу и еду пока не учитывает.",
+        "en": "The module counts back from the morning: your time to get up (from settings or the usual one), or earlier for a morning event in the calendar, minus the sleep target and the time to fall asleep. It says to go earlier after short nights and a hard workout (the Sport package) and names a late evening, tomorrow's workout and the number of tasks. Work and food are not counted yet."
+      }
+    },
+    {
+      "q": { "ru": "Придёт ли напоминание лечь?", "en": "Will it remind me to go to bed?" },
+      "a": {
+        "ru": "Вечером в 20:00 приходит уведомление, если завтра из-за раннего дела вставать раньше обычного. В настройках модуля можно выбрать «каждый вечер» или выключить, время переносится в «Настройки → Автоматизации».",
+        "en": "At 20:00 a notification comes when something tomorrow morning makes you get up earlier than usual. The module settings can make it every evening or turn it off, and the time moves in Settings, Automations."
+      }
+    },
+    {
+      "q": { "ru": "Что такое закономерности?", "en": "What are the patterns?" },
+      "a": {
+        "ru": "Сравнение ночей за 90 дней: после тренировок, тяжёлых и поздних, после поздних дел и загруженных дней, перед ранним утром, в выходные и при позднем отбое. Нужно хотя бы 4 ночи с каждой стороны. Это совпадения, а не причины.",
+        "en": "A comparison of the nights of 90 days: after workouts, hard and late ones, after late evenings and busy days, before early mornings, at weekends and with late bedtimes. At least 4 nights are needed on each side. These are coincidences, not causes."
+      }
+    },
+    {
+      "q": { "ru": "Что уходит модели?", "en": "What is sent to the model?" },
+      "a": {
+        "ru": "При чтении скриншота: сами картинки, сегодняшняя дата и дата по умолчанию. Оценка, советы и закономерности считаются кодом. Когда вы спрашиваете о сне в чате, ассистент получает ответ инструмента с цифрами по вопросу.",
+        "en": "Reading a screenshot sends the pictures, today's date and the assumed date. The score, advice and patterns are counted by code. When you ask about sleep in a chat, the assistant gets the answer of a tool with the figures for the question."
+      }
+    },
+    {
+      "q": { "ru": "Где ночи в календаре?", "en": "Where are nights on the calendar?" },
+      "a": {
+        "ru": "Ночи с отбоем и подъёмом видны слоем «Сон» штриховкой. Выключается слой в самом календаре или настройкой модуля.",
+        "en": "Nights with both times show as the hatched Sleep layer. It is switched off in the calendar or in the module settings."
+      }
+    }
+  ]
+}

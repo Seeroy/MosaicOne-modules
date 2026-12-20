@@ -1,0 +1,255 @@
+{
+  "manifestVersion": 1,
+  "id": "mosaic.finance",
+  "slug": "finance",
+  "name": {
+    "ru": "Финансы",
+    "en": "Finance"
+  },
+  "version": "1.0.0",
+  "description": {
+    "ru": "Счета, расходы и доходы, переводы, категории и правила, чеки, импорт выписок, бюджеты и графики",
+    "en": "Money: accounts, expenses, income and transfers, categories and rules, receipts, statement import, monthly budgets and charts"
+  },
+  "keywords": [
+    "финанс",
+    "расход",
+    "доход",
+    "потрат",
+    "трат",
+    "бюджет",
+    "купил",
+    "заплат",
+    "оплат",
+    "зарплат",
+    "перевел",
+    "перевёл",
+    "перевод",
+    "наличн",
+    "кошел",
+    "счета",
+    "счёт",
+    "выписк",
+    "чек",
+    "руб",
+    "money",
+    "expense",
+    "income",
+    "budget",
+    "spent",
+    "paid",
+    "salary",
+    "receipt",
+    "wallet"
+  ],
+  "author": {
+    "name": "MosaicOne"
+  },
+  "license": "MIT",
+  "tile": {
+    "color": "calendar",
+    "icon": "wallet"
+  },
+  "engines": {
+    "mosaic": ">=1.0.0"
+  },
+  "permissions": {
+    "network": ["www.cbr.ru"],
+    "notify": true,
+    "ai": {
+      "roles": ["fast", "vision"],
+      "dailyTokens": 60000
+    }
+  },
+  "exports": ["recordExpense", "removeExpense"],
+  "events": {
+    "publishes": ["finance.changed"]
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.js",
+    "contributes": {
+      "screens": [
+        {
+          "path": "/",
+          "component": "OverviewScreen",
+          "nav": {
+            "group": "modules",
+            "order": 60,
+            "title": {
+              "ru": "Обзор",
+              "en": "Overview"
+            },
+            "icon": "chart-pie"
+          }
+        },
+        {
+          "path": "/operations",
+          "component": "OperationsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 61,
+            "title": {
+              "ru": "Операции",
+              "en": "Operations"
+            },
+            "icon": "receipt"
+          }
+        },
+        {
+          "path": "/budgets",
+          "component": "BudgetsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 62,
+            "title": {
+              "ru": "Бюджеты",
+              "en": "Budgets"
+            },
+            "icon": "piggy-bank",
+            "counter": "budgets"
+          }
+        },
+        {
+          "path": "/accounts",
+          "component": "AccountsScreen",
+          "nav": {
+            "group": "modules",
+            "order": 63,
+            "title": {
+              "ru": "Счета",
+              "en": "Accounts"
+            },
+            "icon": "bank"
+          }
+        },
+        {
+          "path": "/operations/:id",
+          "component": "OperationsScreen"
+        },
+        {
+          "path": "/budgets/:id",
+          "component": "BudgetsScreen"
+        },
+        {
+          "path": "/accounts/:id",
+          "component": "AccountsScreen"
+        }
+      ],
+      "entityLinks": [
+        {
+          "entity": "operation",
+          "path": "/operations/:id"
+        },
+        {
+          "entity": "account",
+          "path": "/accounts/:id"
+        },
+        {
+          "entity": "budget",
+          "path": "/budgets/:id"
+        }
+      ],
+      "tour": {
+        "title": {
+          "ru": "Финансы",
+          "en": "Finance"
+        },
+        "text": {
+          "ru": "Напишите «кофе 250» и нажмите Enter: расход записан. Категории, бюджеты, графики, QR чека и импорт выписок работают без ИИ.",
+          "en": "Type \"coffee 250\" and press Enter: the expense is recorded. Categories, budgets, charts, receipt QR codes and statement import need no AI."
+        },
+        "path": "/",
+        "target": "phrase"
+      },
+      "slots": [
+        {
+          "slot": "home.widgets",
+          "view": "finance.month",
+          "order": 41
+        }
+      ]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "baseCurrency",
+      "label": {
+        "ru": "Основная валюта",
+        "en": "Main currency"
+      },
+      "type": "select",
+      "default": "RUB",
+      "options": [
+        {
+          "value": "RUB",
+          "label": {
+            "ru": "Рубль, ₽",
+            "en": "Russian ruble, ₽"
+          }
+        },
+        {
+          "value": "USD",
+          "label": {
+            "ru": "Доллар, $",
+            "en": "US dollar, $"
+          }
+        },
+        {
+          "value": "EUR",
+          "label": {
+            "ru": "Евро, €",
+            "en": "Euro, €"
+          }
+        },
+        {
+          "value": "CNY",
+          "label": {
+            "ru": "Юань, ¥",
+            "en": "Chinese yuan, ¥"
+          }
+        },
+        {
+          "value": "KZT",
+          "label": {
+            "ru": "Тенге, ₸",
+            "en": "Kazakhstani tenge, ₸"
+          }
+        },
+        {
+          "value": "BYN",
+          "label": {
+            "ru": "Белорусский рубль, Br",
+            "en": "Belarusian ruble, Br"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": {
+    "FINANCE_NOT_FOUND": { "status": 404 },
+    "FINANCE_BAD_AMOUNT": { "status": 422 },
+    "FINANCE_BAD_DATE": { "status": 422 },
+    "FINANCE_UNKNOWN_ACCOUNT": { "status": 422 },
+    "FINANCE_UNKNOWN_CATEGORY": { "status": 422 },
+    "FINANCE_CURRENCY_MISMATCH": { "status": 422 },
+    "FINANCE_SAME_ACCOUNT": { "status": 422 },
+    "FINANCE_TO_AMOUNT_NEEDED": { "status": 422 },
+    "FINANCE_NAME_TAKEN": { "status": 409 },
+    "FINANCE_ACCOUNT_IN_USE": { "status": 409 },
+    "FINANCE_LIMIT_REACHED": { "status": 409 },
+    "FINANCE_NOT_UNDERSTOOD": { "status": 422 },
+    "FINANCE_BAD_QR": { "status": 422 },
+    "FINANCE_RECEIPT_RECORDED": { "status": 409 },
+    "FINANCE_MODEL_UNAVAILABLE": { "status": 503 },
+    "FINANCE_PHOTO_UNREADABLE": { "status": 422 },
+    "FINANCE_FILE_UNREADABLE": { "status": 422 },
+    "FINANCE_FILE_TOO_LARGE": { "status": 422 },
+    "FINANCE_IMPORT_GONE": { "status": 409 },
+    "FINANCE_NOTHING_TO_IMPORT": { "status": 422 }
+  },
+  "skill": "SKILL.md",
+  "faq": "faq.json"
+}

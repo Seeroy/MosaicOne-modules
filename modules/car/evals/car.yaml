@@ -1,0 +1,336 @@
+# Evals of the package car: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: car
+skills: [car]
+tools:
+  - name: car.overview
+    description: "The garage and how the current car stands: odometer, spending of the month, consumption, fuel left, what maintenance is due and notes. Start here"
+    input: { type: object, properties: { car: { type: string } } }
+    output:
+      cars:
+        [
+          {
+            id: 0b9f0f2e-0001-7000-8000-000000000001,
+            name: Acme Roadster,
+            current: true,
+            archived: false,
+            odometer: 51000,
+          },
+        ]
+      summary: { odometer: 51000, monthCost: 4300, consumption: 8.4 }
+      due: []
+  - name: car.records
+    description: "Records of the journal of a car, the newest first, with how many match and their total cost"
+    input:
+      type: object
+      properties:
+        car: { type: string }
+        type: { type: string }
+        from: { type: string }
+        to: { type: string }
+        query: { type: string }
+    output:
+      car: Acme Roadster
+      total: 1
+      cost: 4800
+      records:
+        - id: 0b9f0f2e-0002-7000-8000-000000000002
+          type: repair
+          date: "2026-09-14T12:00"
+          odometer: 47200
+          cost: 4800
+          title: Замена масла
+  - name: car.stats
+    description: "Spending of a car for a period, fuel, distance, cost of a kilometre, consumption and the filling stations compared"
+    input: { type: object, properties: { car: { type: string }, period: { type: string } } }
+    output: { car: Acme Roadster, period: month, total: 4300, consumption: { allTime: 8.4 } }
+  - name: car.add_fuel
+    description: "Record a fill-up. Needs the odometer and two of liters, pricePerLiter and cost. The owner gets a draft and saves it"
+    input:
+      type: object
+      properties:
+        car: { type: string }
+        date: { type: string }
+        odometer: { type: integer }
+        liters: { type: number }
+        pricePerLiter: { type: number }
+        cost: { type: number }
+        place: { type: string }
+        fullTank: { type: boolean }
+    output:
+      {
+        draftId: 0b9f0f2e-0003-7000-8000-000000000003,
+        recorded: false,
+        duplicate: null,
+        warnings: [],
+      }
+  - name: car.add_repair
+    description: "Record a repair or maintenance with works and parts. The owner gets a draft and saves it"
+    input:
+      type: object
+      properties:
+        title: { type: string }
+        cost: { type: number }
+        odometer: { type: integer }
+        date: { type: string }
+        items: { type: array, items: { type: object } }
+    output: { draftId: 0b9f0f2e-0004-7000-8000-000000000004, recorded: false }
+  - name: car.add_expense
+    description: "Record another spending on the car: wash, parking, fine, tax, toll, accessories. The owner gets a draft"
+    input:
+      type: object
+      properties:
+        category:
+          { type: string, enum: [wash, parking, fine, insurance, tax, toll, accessories, other] }
+        cost: { type: number }
+        date: { type: string }
+      required: [category]
+    output: { draftId: 0b9f0f2e-0005-7000-8000-000000000005, recorded: false }
+  - name: car.add_mileage
+    description: "Record the odometer alone. The owner gets a draft"
+    input: { type: object, properties: { odometer: { type: integer }, date: { type: string } } }
+    output: { draftId: 0b9f0f2e-0006-7000-8000-000000000006, recorded: false }
+  - name: car.add_tire_swap
+    description: "Record that another set of tyres was put on: needs the odometer and setId from car.tires, or the season of a new set"
+    input:
+      type: object
+      properties:
+        odometer: { type: integer }
+        cost: { type: number }
+        season: { type: string, enum: [summer, winter, all_season] }
+        setId: { type: string }
+    output: { draftId: 0b9f0f2e-0007-7000-8000-000000000007, recorded: false }
+  - name: car.tires
+    description: "Tyre sets of a car: which is on, distance on each and what is worth a look"
+    input: { type: object, properties: { car: { type: string } } }
+    output:
+      car: Acme Roadster
+      sets:
+        - {
+            id: 0b9f0f2e-0011-7000-8000-000000000011,
+            title: Acme Winter,
+            season: winter,
+            status: mounted,
+            mountedOn: "2026-11-02",
+            mileage: 3100,
+          }
+  - name: car.archive
+    description: "The car was sold or is no longer used: it goes to the archive with its whole journal. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties: { car: { type: string }, soldOn: { type: string }, soldPrice: { type: number } }
+      required: [car]
+    output: { archived: 0b9f0f2e-0001-7000-8000-000000000001 }
+  - name: car.remove_car
+    description: "Delete a car with its whole journal for good. A sold car goes to car.archive instead"
+    kind: destructive
+    input: { type: object, properties: { car: { type: string } }, required: [car] }
+    output: { removed: true }
+  - name: car.save_reminder
+    description: "Add or change a maintenance reminder by distance, months or both. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        {
+          title: { type: string },
+          intervalKm: { type: integer },
+          intervalMonths: { type: integer },
+        }
+    output: { reminderId: 0b9f0f2e-0008-7000-8000-000000000008 }
+  - name: car.reminders
+    description: "Maintenance reminders of a car with where each stands: what is left by distance and by time, and whether it is snoozed"
+    kind: read
+    input: { type: object, properties: { car: { type: string } } }
+    output:
+      car: Acme Roadster
+      reminders:
+        - {
+            id: 0b9f0f2e-0012-7000-8000-000000000012,
+            title: Замена масла,
+            state: soon,
+            kmLeft: 600,
+            snoozedUntil: null,
+          }
+  - name: car.snooze_reminder
+    description: "Keep a maintenance reminder quiet for 7, 14 or 30 days: it speaks again that morning, the due date and the count do not move"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        id: { type: string }
+        days: { type: integer, enum: [7, 14, 30] }
+      required: [id, days]
+    output: { reminderId: 0b9f0f2e-0012-7000-8000-000000000012 }
+  - name: car.complete_reminder
+    description: "The maintenance of a reminder was done: it counts again from that day and odometer"
+    kind: write
+    reversible: true
+    input: { type: object, properties: { id: { type: string } }, required: [id] }
+    output: { reminderId: 0b9f0f2e-0012-7000-8000-000000000012 }
+  - name: car.insurance
+    description: "OSAGO and KASKO of a car with the days left, the drivers with their bonus-malus class now and from 1 April, the payouts and what renewing OSAGO would cost"
+    kind: read
+    input: { type: object, properties: { car: { type: string } } }
+    output:
+      car: { name: Acme Roadster }
+      osago: { insurer: Acme Insurance, endsOn: "2027-05-31", daysLeft: 179, premium: 9000 }
+      estimate: { startsOn: "2027-06-01", expected: 8600, difference: -400, missing: [] }
+  - name: car.add_policy
+    description: "Record an insurance policy, OSAGO or KASKO, or change the one with the id. The premium is recorded as a spending. The owner gets a draft"
+    input:
+      type: object
+      properties:
+        kind: { type: string, enum: [osago, kasko] }
+        insurer: { type: string }
+        startsOn: { type: string }
+        premium: { type: number }
+      required: [kind]
+    output: { draftId: 0b9f0f2e-0009-7000-8000-000000000009, recorded: false }
+  - name: car.add_payout
+    description: "Record a payout of an insurer: one the driver caused lowers their bonus-malus class from the next 1 April"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties: { driver: { type: string }, date: { type: string }, amount: { type: number } }
+      required: [driver, date]
+    output: { payoutId: 0b9f0f2e-0010-7000-8000-000000000010 }
+  - name: car.report
+    description: "A PDF report of the whole history of a car, to hand to a buyer. The file appears in the chat by itself"
+    kind: read
+    input: { type: object, properties: { car: { type: string } } }
+    output:
+      car: Acme Roadster
+      records: 24
+  - name: car.export_csv
+    description: "The journal of a car as a CSV table for a spreadsheet, whole or by type and dates. The file appears in the chat by itself"
+    kind: read
+    input:
+      type: object
+      properties:
+        {
+          car: { type: string },
+          type: { type: string },
+          from: { type: string },
+          to: { type: string },
+        }
+    output: { car: Acme Roadster, records: 24 }
+  - name: car.remind_from_schedule
+    description: "Make a maintenance reminder for every line of the schedule that has an interval and no reminder yet"
+    kind: write
+    reversible: true
+    input: { type: object, properties: { car: { type: string } } }
+    output: { added: [Замена масла, Свечи] }
+cases:
+  - name: fill-up by voice
+    now: "2026-12-03T10:00:00+03:00"
+    user: "заправил 40 литров на 2400, пробег 51200"
+    expect:
+      tools:
+        - { name: car.add_fuel, input: { liters: 40, cost: 2400, odometer: 51200 } }
+      forbid: [car.add_expense]
+  - name: fill-up without the odometer asks
+    now: "2026-12-03T10:00:00+03:00"
+    user: "заправился на 2000 рублей"
+    expect:
+      forbid: [car.add_fuel, car.add_expense]
+  - name: wash is an expense
+    now: "2026-12-03T10:00:00+03:00"
+    user: "помыл машину за 600"
+    expect:
+      tools:
+        - { name: car.add_expense, input: { category: wash, cost: 600 } }
+  - name: odometer alone
+    now: "2026-12-03T10:00:00+03:00"
+    user: "пробег на машине 52000"
+    expect:
+      tools:
+        - { name: car.add_mileage, input: { odometer: 52000 } }
+  - name: repair with lines
+    now: "2026-12-03T10:00:00+03:00"
+    user: "поменял масло и фильтр, 4800 за всё, пробег 51300"
+    expect:
+      tools:
+        - { name: car.add_repair, input: { cost: 4800, odometer: 51300 } }
+  - name: when was the oil changed
+    now: "2026-12-03T10:00:00+03:00"
+    user: "когда я последний раз менял масло в машине?"
+    expect:
+      tools: [car.records]
+      forbid: [car.add_repair]
+  - name: spending comes from statistics
+    now: "2026-12-03T10:00:00+03:00"
+    user: "сколько ушло на машину за этот месяц?"
+    expect:
+      tools: [car.stats]
+  - name: sold car is archived
+    now: "2026-12-03T10:00:00+03:00"
+    user: "я сегодня продал Acme Roadster за 900000"
+    expect:
+      tools:
+        - { name: car.archive, input: { soldPrice: 900000 } }
+      forbid: [car.remove_car]
+  - name: swap of tyres
+    now: "2026-12-03T10:00:00+03:00"
+    user: "переобулся в новую зимнюю резину, пробег 51500, за шиномонтаж 3000"
+    expect:
+      tools:
+        - { name: car.add_tire_swap, input: { odometer: 51500, cost: 3000, season: winter } }
+      forbid: [car.add_expense]
+  - name: oil reminder
+    now: "2026-12-03T10:00:00+03:00"
+    user: "напоминай менять масло в машине каждые 10000 км или раз в год"
+    expect:
+      tools:
+        - { name: car.save_reminder, input: { intervalKm: 10000, intervalMonths: 12 } }
+  - name: when does the insurance end
+    now: "2026-12-03T10:00:00+03:00"
+    user: "когда у меня кончается страховка на машину?"
+    expect:
+      tools: [car.insurance]
+      forbid: [car.add_policy]
+  - name: new policy is a draft
+    now: "2026-12-03T10:00:00+03:00"
+    user: "оформил осаго в Acme Insurance с 5 декабря за 9400"
+    expect:
+      tools:
+        - { name: car.add_policy, input: { kind: osago, premium: 9400, startsOn: "2026-12-05" } }
+      forbid: [car.add_expense]
+  - name: how much will osago cost
+    now: "2026-12-03T10:00:00+03:00"
+    user: "сколько примерно будет стоить осаго в следующий раз?"
+    expect:
+      tools: [car.insurance]
+  - name: report for a buyer
+    now: "2026-12-03T10:00:00+03:00"
+    user: "сделай pdf-отчёт по машине для покупателя"
+    expect:
+      tools: [car.report]
+  - name: table of fills
+    now: "2026-12-03T10:00:00+03:00"
+    user: "выгрузи заправки за 2026 год в таблицу"
+    expect:
+      tools:
+        - { name: car.export_csv, input: { type: fuel, from: "2026-01-01" } }
+  - name: reminders from the schedule
+    now: "2026-12-03T10:00:00+03:00"
+    user: "сделай напоминания по регламенту ТО машины"
+    expect:
+      tools: [car.remind_from_schedule]
+  - name: snooze a reminder
+    now: "2026-12-03T10:00:00+03:00"
+    user: "напомни про замену масла на машине через неделю, сейчас некогда"
+    expect:
+      tools:
+        - { name: car.snooze_reminder, input: { days: 7 } }
+      forbid: [car.complete_reminder]
+  - name: since when the tyres are on
+    now: "2026-12-03T10:00:00+03:00"
+    user: "с какого числа на машине стоит зимняя резина?"
+    expect:
+      tools: [car.tires]

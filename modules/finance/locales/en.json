@@ -1,0 +1,385 @@
+{
+  "back": "Back to Finance",
+  "loading": "Loading...",
+  "all": "All",
+  "more": "Show more",
+  "less": "Show less",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "noCategory": "No category",
+  "loadError": {
+    "title": "Could not read the finances",
+    "explanation": "The hub did not answer the module, nothing recorded is lost",
+    "retry": "Try again"
+  },
+  "errors": {
+    "FINANCE_NOT_FOUND": {
+      "title": "No such record",
+      "explanation": "It was deleted, or the link leads elsewhere",
+      "action": "Open Finance and look for it there"
+    },
+    "FINANCE_BAD_AMOUNT": {
+      "title": "The sum does not fit",
+      "explanation": "It is not a positive number, or has more decimals than the currency",
+      "action": "Write the sum again, such as 1250.50"
+    },
+    "FINANCE_BAD_DATE": {
+      "title": "This day has not come yet",
+      "explanation": "The journal holds only what has happened",
+      "action": "Choose today or an earlier day"
+    },
+    "FINANCE_UNKNOWN_ACCOUNT": {
+      "title": "No such account",
+      "explanation": "The name does not point at one account",
+      "action": "Choose an account from the list or add it on the Accounts screen"
+    },
+    "FINANCE_UNKNOWN_CATEGORY": {
+      "title": "No such category",
+      "explanation": "There is no category of that name for this operation",
+      "action": "Choose a category from the list or add a new one"
+    },
+    "FINANCE_CURRENCY_MISMATCH": {
+      "title": "The currency does not match the account",
+      "explanation": "Each account keeps one currency, and none fits or another one was chosen",
+      "action": "Choose an account in that currency or add one"
+    },
+    "FINANCE_SAME_ACCOUNT": {
+      "title": "A transfer to the same account",
+      "explanation": "The money does not move",
+      "action": "Choose two different accounts"
+    },
+    "FINANCE_TO_AMOUNT_NEEDED": {
+      "title": "How much arrived?",
+      "explanation": "The accounts are in different currencies and every bank has its own rate",
+      "action": "Say how much reached the second account"
+    },
+    "FINANCE_NAME_TAKEN": {
+      "title": "The name is taken",
+      "explanation": "Two equal names could not be told apart",
+      "action": "Choose another name"
+    },
+    "FINANCE_ACCOUNT_IN_USE": {
+      "title": "The account has operations",
+      "explanation": "Deleting it or changing its currency would rewrite history",
+      "action": "Archive the account instead"
+    },
+    "FINANCE_LIMIT_REACHED": {
+      "title": "The limit is reached",
+      "explanation": "The package does not keep that many of these",
+      "action": "Delete the ones you do not need"
+    },
+    "FINANCE_NOT_UNDERSTOOD": {
+      "title": "The phrase was not understood",
+      "explanation": "The rules are unsure, and a model is not connected or could not help",
+      "action": "Write it simpler, such as \"coffee 250\", or fill in the form"
+    },
+    "FINANCE_BAD_QR": {
+      "title": "This is not a receipt code",
+      "explanation": "The text lacks the date, the sum and the marks of a Russian fiscal receipt",
+      "action": "Scan the QR code at the bottom of the paper receipt"
+    },
+    "FINANCE_RECEIPT_RECORDED": {
+      "title": "This receipt is recorded",
+      "explanation": "One receipt is not charged twice",
+      "action": "Find the operation in the list"
+    },
+    "FINANCE_MODEL_UNAVAILABLE": {
+      "title": "No model for pictures",
+      "explanation": "None has the vision role, the daily limit is spent or the provider does not answer",
+      "action": "Use the QR code of the receipt, type the sum, or check Settings → AI"
+    },
+    "FINANCE_PHOTO_UNREADABLE": {
+      "title": "The receipt could not be read",
+      "explanation": "The picture is blurred, too large or is no receipt",
+      "action": "Photograph the whole receipt in good light or type the sum"
+    },
+    "FINANCE_FILE_UNREADABLE": {
+      "title": "The file could not be read",
+      "explanation": "CSV and XLSX statements are read; PDF and the old XLS are not, or the file is broken",
+      "action": "Download the statement from your bank as CSV or XLSX"
+    },
+    "FINANCE_FILE_TOO_LARGE": {
+      "title": "The statement is too large",
+      "explanation": "A file holds up to 2 MB and 5000 lines",
+      "action": "Download a statement for a shorter period"
+    },
+    "FINANCE_IMPORT_GONE": {
+      "title": "This preview is no longer there",
+      "explanation": "The statement was added, reverted or looked at too long ago",
+      "action": "Choose the file again"
+    },
+    "FINANCE_NOTHING_TO_IMPORT": {
+      "title": "Nothing to add",
+      "explanation": "The file has no fitting lines, or all of them are in the journal",
+      "action": "Check the account and the period of the statement"
+    }
+  },
+  "screen": {
+    "title": "Finance",
+    "subtitle": "What was spent, where the money is and how the budgets hold"
+  },
+  "month": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
+  "quick": {
+    "label": "An expense, income or transfer in one phrase",
+    "placeholder": "coffee 250 or yesterday taxi 480",
+    "hint": "Clear phrases are recorded at once, with Undo. The text of a receipt QR code works too",
+    "send": "Record"
+  },
+  "hero": {
+    "spent": "Spent",
+    "income": "Income",
+    "net": "Net",
+    "sameDays": {
+      "more": "{sum} more than by this day a month before",
+      "less": "{sum} less than by this day a month before",
+      "equal": "The same as by this day a month before"
+    },
+    "monthBefore": {
+      "more": "{sum} more than the month before",
+      "less": "{sum} less than the month before",
+      "equal": "The same as the month before"
+    }
+  },
+  "chart": {
+    "byDay": "Spending by day",
+    "largestDay": "The largest day",
+    "dayKeys": "Chart of spending by day, arrows walk the days",
+    "noSpending": "Nothing spent this month"
+  },
+  "categories": {
+    "spending": "Where the money went",
+    "more": "More categories: {n}",
+    "title": "Categories",
+    "auto": "Choose by the rules",
+    "add": "New category",
+    "edit": "Edit category {name}",
+    "name": "Name of the category",
+    "icon": "Icon",
+    "hidden": "hidden",
+    "show": "Show",
+    "hide": "Hide"
+  },
+  "rules": {
+    "title": "Rules",
+    "about": "An operation whose merchant holds the pattern gets the category of the rule",
+    "empty": "No rules yet",
+    "pattern": "A part of the name, such as acme market",
+    "add": "Add a rule",
+    "applyOld": "File the old operations without a category too",
+    "delete": "Delete the rule {pattern}"
+  },
+  "trend": {
+    "title": "Six months",
+    "pair": "spent {expense}, income {income}",
+    "expense": "Spent",
+    "income": "Income"
+  },
+  "recent": {
+    "title": "Latest operations",
+    "empty": "No operations yet. Try \"coffee 250\""
+  },
+  "rates": {
+    "day": "Currencies converted at the Bank of Russia rate of {day}",
+    "missing": "No rate, left out of the sum: {sums}"
+  },
+  "kind": {
+    "expense": "Expense",
+    "income": "Income",
+    "transfer": "Transfer",
+    "all": "All",
+    "expenses": "Expenses",
+    "incomes": "Income",
+    "transfers": "Transfers"
+  },
+  "fields": {
+    "kind": "Kind of operation",
+    "amount": "Sum",
+    "account": "Account",
+    "from": "From",
+    "to": "To",
+    "arrived": "Arrived",
+    "category": "Category",
+    "date": "Date",
+    "time": "Time",
+    "merchant": "Where or what",
+    "note": "Note"
+  },
+  "operation": {
+    "add": "Operation",
+    "new": "New operation",
+    "check": "Check and save",
+    "title": "Operation",
+    "delete": "Delete the operation",
+    "remember": "Always file \"{merchant}\" under this category"
+  },
+  "operations": {
+    "title": "Operations",
+    "subtitle": "The whole journal of spending, income and transfers",
+    "empty": "Nothing this month",
+    "emptyText": "Add an operation or load a statement of your bank",
+    "nothingFound": "Nothing found",
+    "nothingFoundText": "Change the filters, the month or the words",
+    "shown": "{shown} of {total} shown"
+  },
+  "filters": {
+    "search": "Search by merchant and note",
+    "anyAccount": "All accounts",
+    "anyCategory": "All categories",
+    "allTime": "Searching all time"
+  },
+  "problems": {
+    "amount": "A sum above zero is needed",
+    "date": "A day no later than today is needed",
+    "account": "Choose the account to take from",
+    "toAccount": "Choose another account to put into",
+    "toAmount": "Say how much arrived",
+    "name": "A name is needed",
+    "taken": "An account of that name exists",
+    "opening": "The opening balance is not a sum"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "subtitle": "Limits of a month: a warning at 80% and when one is used up",
+    "empty": "No budgets yet",
+    "emptyText": "Set a limit for a category or for all spending",
+    "emptyShort": "Set a limit to see here how much is left"
+  },
+  "budget": {
+    "add": "Budget",
+    "new": "New budget",
+    "title": "Monthly budget",
+    "delete": "Remove the budget",
+    "all": "All spending",
+    "category": "For what",
+    "noneFree": "Everything has a budget",
+    "limit": "Limit of a month",
+    "usual": "Three-month average: {sum}",
+    "warns": "Warnings at 80% and 100%",
+    "of": "{spent} of {limit}",
+    "left": "{sum} left",
+    "over": "over by {sum}"
+  },
+  "accounts": {
+    "title": "Accounts",
+    "subtitle": "Cards, cash and savings, each in its own currency",
+    "total": "Total",
+    "add": "Account",
+    "new": "New account",
+    "one": "Account",
+    "delete": "Delete the account",
+    "empty": "No accounts yet",
+    "emptyText": "Add a card or a wallet. Recording an expense makes a main account by itself",
+    "emptyShort": "An account appears with the first operation",
+    "willBeMade": "A main account will be made",
+    "choose": "Choose an account",
+    "default": "main",
+    "archived": "Archived",
+    "name": "Name of the account",
+    "kind": "Kind of account",
+    "currency": "Currency",
+    "currencyKept": "The currency stays once there are operations",
+    "opening": "Opening balance",
+    "openingHint": "What was there before the first record",
+    "isDefault": "Use when no account is named",
+    "archive": "Archived",
+    "operations": "Operations of the account: {n}"
+  },
+  "accountKind": {
+    "card": "Card",
+    "cash": "Cash",
+    "savings": "Savings",
+    "other": "Other"
+  },
+  "icons": {
+    "basket": "Basket",
+    "food": "Food",
+    "coffee": "Coffee",
+    "transport": "Transport",
+    "home": "Home",
+    "bills": "Bills",
+    "health": "Health",
+    "clothes": "Clothes",
+    "fun": "Leisure",
+    "travel": "Travel",
+    "education": "Study",
+    "gift": "Gift",
+    "pet": "Pet",
+    "sport": "Sport",
+    "work": "Work",
+    "coins": "Coins",
+    "refund": "Refund",
+    "other": "Other"
+  },
+  "import": {
+    "open": "Statement",
+    "title": "Statement import",
+    "about": "CSV or XLSX of your bank, up to 2 MB. First you see what would be added, repeats are marked",
+    "account": "Account of the statement",
+    "noAccount": "Add an account on the Accounts screen first",
+    "choose": "Choose a file",
+    "another": "Another file",
+    "columns": "The columns were not recognised: point at them",
+    "sample": "First lines of the file",
+    "noColumn": "None",
+    "column": {
+      "date": "Date",
+      "amount": "Signed sum",
+      "debit": "Money out",
+      "credit": "Money in",
+      "description": "Description"
+    },
+    "read": "Read",
+    "found": "Lines in the statement: {total}, new: {fresh}",
+    "sameCount": "Loaded before: {n}",
+    "likelyCount": "Look like recorded ones (same day and sum): {n}",
+    "foreignCount": "In another currency, not added: {n}",
+    "failedCount": "Failed operations skipped: {n}",
+    "unreadableCount": "Lines without a date or sum skipped: {n}",
+    "movedHint": "Some lines are transfers: if the money moved between your accounts, untick them and record a transfer",
+    "unsigned": "The sums carry no sign. What are they?",
+    "state": {
+      "new": "new",
+      "same": "loaded before",
+      "likely": "looks recorded",
+      "foreign": "other currency"
+    },
+    "add": "Add: {n}",
+    "history": "Past imports",
+    "added": "{n} added",
+    "reverted": "reverted",
+    "revert": "Revert"
+  },
+  "receipt": {
+    "add": "Receipt",
+    "title": "Expense of a receipt",
+    "photo": "Photograph or choose a receipt",
+    "reading": "Reading the receipt...",
+    "privacy": "The QR code is read in the browser. The photo goes only to the vision model of your hub: when there is no code, or when you ask for the shop and the goods",
+    "notPicture": "This file does not open as a picture",
+    "found": "Code read: {sum}, {day}",
+    "use": "Fill in from the code",
+    "refine": "Let the model read the rest",
+    "text": "Or paste the text of the QR code",
+    "parse": "Parse",
+    "locked": "From the QR code of the receipt, fixed",
+    "same": "This receipt is already recorded",
+    "alike": "An operation of the same day and sum exists",
+    "show": "Open"
+  },
+  "view": {
+    "spent": "Spent",
+    "income": "Income",
+    "byDay": "By day",
+    "month": "Finance: {month}",
+    "spending": "Spending by category: {month}",
+    "accounts": "Accounts",
+    "noAccounts": "No accounts yet",
+    "open": "Open Finance"
+  }
+}

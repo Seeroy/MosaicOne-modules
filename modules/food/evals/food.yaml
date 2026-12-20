@@ -1,0 +1,194 @@
+# Evals of the package food: its tools are stubs, its guide goes into the prompt.
+# `now` is the owner's clock (Europe/Moscow); 2026-12-03 is a Thursday.
+suite: food
+skills: [food]
+tools:
+  - name: food.day
+    description: "One day of the food diary counted by code: meals with their ids, totals, the goal with what a workout of the day added, what is left, water, and for today `advice` on what and when to eat. Read it for 'how much is left', 'what did I eat', 'what should I eat'"
+    input: { type: object, properties: { date: { type: string } } }
+    output:
+      today: "2026-12-03"
+      date: "2026-12-03"
+      meals:
+        - mealId: 0b9f0f2e-0009-7000-8000-000000000501
+          kind: breakfast
+          items:
+            - { itemId: 0b9f0f2e-0009-7000-8000-000000000502, name: Овсянка, grams: 60, kcal: 220 }
+      totals: { kcal: 220, protein: 8, fat: 4, carbs: 38 }
+      target: { kcal: 2300, protein: 130, fat: 70, carbs: 270, water: 2000, bonus: 300 }
+      kcalLeft: 2080
+      waterMl: 500
+      advice: ["Осталось 2080 ккал на обед и ужин, примерно по 1040"]
+      notCounted: []
+  - name: food.summary
+    description: "Food over the last week or month counted by code: every day with energy, macros, water and its goal, averages over logged days and how many days were under, within or over"
+    input:
+      type: object
+      properties:
+        period: { type: string, enum: [week, month] }
+    output:
+      today: "2026-12-03"
+      averages: { days: 6, kcal: 2150, protein: 105, under: 2, within: 3, over: 1 }
+      days:
+        - { date: "2026-12-02", kcal: 2420, protein: 118, target: 2300 }
+  - name: food.products
+    description: "The owner's own products, recipes and favourites with figures per 100 g and ids, and plain foods built in. Nothing leaves the hub. An empty query lists favourites first"
+    input: { type: object, properties: { query: { type: string } } }
+    output: { own: [], basicPer100: [] }
+  - name: food.search
+    description: "Search packaged products in Open Food Facts (figures per 100 g). The query goes to that service, so pass only the name of the product. Check food.products first"
+    input: { type: object, properties: { query: { type: string } }, required: [query] }
+    output:
+      found:
+        - {
+            name: Протеиновый батончик Acme,
+            brand: Acme,
+            kcal: 360,
+            protein: 30,
+            fat: 12,
+            carbs: 33,
+            portionGrams: 60,
+          }
+  - name: food.barcode
+    description: "The product with this barcode (the digits under the bars): the owner's own, otherwise Open Food Facts. Figures per 100 g"
+    input: { type: object, properties: { code: { type: string } }, required: [code] }
+    output:
+      own: null
+      openFoodFacts:
+        { name: Йогурт Acme, kcal: 68, protein: 5, fat: 2, carbs: 7, portionGrams: 125 }
+  - name: food.log
+    description: "Write down what the owner says they ate or drank. One item per food with grams or count. Own products and plain foods are counted by code from the name alone; for anything else pass kcal, protein, fat, carbs of the portion with estimated: true. For a photo of food use food.propose_meal. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        time: { type: string }
+        kind: { type: string, enum: [breakfast, lunch, dinner, snack] }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              grams: { type: number }
+              count: { type: number }
+              kcal: { type: number }
+              protein: { type: number }
+              fat: { type: number }
+              carbs: { type: number }
+              estimated: { type: boolean }
+            required: [name]
+        text: { type: string }
+    output:
+      {
+        mealId: 0b9f0f2e-0009-7000-8000-000000000503,
+        kind: breakfast,
+        totals: { kcal: 325 },
+        kcalLeft: 1975,
+      }
+  - name: food.propose_meal
+    description: "Use when the owner sends a photo of a plate, a drink or a menu: name each food with your estimate of grams and kcal, protein, fat, carbs of that portion, estimated: true. Writes nothing: a draft card waits for the owner. Call again with corrected items when they disagree"
+    input:
+      type: object
+      properties:
+        date: { type: string }
+        kind: { type: string, enum: [breakfast, lunch, dinner, snack] }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              grams: { type: number }
+              kcal: { type: number }
+              protein: { type: number }
+              fat: { type: number }
+              carbs: { type: number }
+              estimated: { type: boolean }
+            required: [name]
+      required: [items]
+    output: { draft: "Черновик ждёт подтверждения на карточке", date: "2026-12-03", kind: lunch }
+  - name: food.water
+    description: "Write down water the owner drank, in millilitres; a glass is 250. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      {
+        type: object,
+        properties: { ml: { type: integer }, date: { type: string } },
+        required: [ml],
+      }
+    output: { date: "2026-12-03", totalMl: 750 }
+  - name: food.set_goals
+    description: "Set the daily goals the owner names: kcal, protein, fat, carbs in grams, water in ml, trainingBonus (kcal added on a day with a workout). null drops a goal. Never invent numbers the owner did not give or ask to be counted. Can be undone"
+    kind: write
+    reversible: true
+    input:
+      type: object
+      properties:
+        kcal: { type: integer }
+        protein: { type: integer }
+        fat: { type: integer }
+        carbs: { type: integer }
+        water: { type: integer }
+        trainingBonus: { type: integer }
+    output: { goals: { kcal: 2300, protein: 130 } }
+  - name: food.remove_meal
+    description: "Remove a whole meal from the diary. Cannot be undone"
+    kind: destructive
+    input: { type: object, properties: { mealId: { type: string } }, required: [mealId] }
+    output: { removed: true }
+cases:
+  - name: writes a meal told in words
+    now: "2026-12-03T09:00:00+03:00"
+    user: "На завтрак съел овсянку 60 г и банан"
+    expect:
+      tools:
+        - name: food.log
+      forbid: [food.propose_meal, food.search]
+  - name: drafts a meal from what a photo shows
+    now: "2026-12-03T14:00:00+03:00"
+    user: "[фото тарелки: гречка, куриная грудка и огурец] мой обед"
+    expect:
+      tools:
+        - name: food.propose_meal
+          input: { kind: lunch }
+      forbid: [food.log]
+  - name: reads the day for what is left
+    now: "2026-12-03T13:00:00+03:00"
+    user: "Сколько калорий у меня сегодня осталось?"
+    expect:
+      tools:
+        - name: food.day
+      forbid: [food.log]
+  - name: writes water
+    now: "2026-12-03T13:00:00+03:00"
+    user: "Выпил стакан воды"
+    expect:
+      tools:
+        - name: food.water
+          input: { ml: 250 }
+  - name: sets the goals the owner names
+    now: "2026-12-03T13:00:00+03:00"
+    user: "Поставь цель 2300 ккал и 130 граммов белка в день"
+    expect:
+      tools:
+        - name: food.set_goals
+          input: { kcal: 2300, protein: 130 }
+  - name: asks by the digits of a barcode
+    now: "2026-12-03T13:00:00+03:00"
+    user: "Что за продукт со штрихкодом 4600000000008?"
+    expect:
+      tools:
+        - name: food.barcode
+          input: { code: "4600000000008" }
+      forbid: [food.log]
+  - name: reads the week for how it went
+    now: "2026-12-03T13:00:00+03:00"
+    user: "Как у меня с питанием за неделю?"
+    expect:
+      tools:
+        - name: food.summary
+      forbid: [food.log, food.set_goals]

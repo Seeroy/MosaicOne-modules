@@ -1,0 +1,322 @@
+{
+  "back": "To the overview",
+  "loading": "Loading...",
+  "loadError": {
+    "title": "Screen time could not be read",
+    "explanation": "The hub did not answer the module, nothing written down is lost",
+    "retry": "Retry"
+  },
+  "errors": {
+    "SCREENTIME_NOT_FOUND": {
+      "title": "There is no such record",
+      "explanation": "It was removed, or the link leads elsewhere",
+      "action": "Open the overview and find it there"
+    },
+    "SCREENTIME_INVALID": {
+      "title": "This cannot be written",
+      "explanation": "A field is empty or out of range: a day holds 24 hours at most",
+      "action": "Check the fields and save again"
+    },
+    "SCREENTIME_FUTURE_DAY": {
+      "title": "The day has not come yet",
+      "explanation": "Screen time is written for today and earlier days only",
+      "action": "Correct the date"
+    },
+    "SCREENTIME_NAME_TAKEN": {
+      "title": "The name is taken",
+      "explanation": "A category with this name exists",
+      "action": "Choose another name"
+    },
+    "SCREENTIME_TOO_MANY": {
+      "title": "The limit is reached",
+      "explanation": "There can be up to 20 categories and 400 rules",
+      "action": "Remove some and try again"
+    },
+    "SCREENTIME_PICTURE_REFUSED": {
+      "title": "The picture does not fit",
+      "explanation": "One to four pictures in PNG, JPEG or WebP, up to 4 MB each",
+      "action": "Take the screenshot again or write the time by hand"
+    },
+    "SCREENTIME_NO_VISION": {
+      "title": "No model can read the screenshot",
+      "explanation": "AI is off or the vision role has no model",
+      "action": "Choose a model in the AI settings or write the time by hand"
+    },
+    "SCREENTIME_AI_LIMIT": {
+      "title": "The AI limit of today is spent",
+      "explanation": "The screenshot was not sent to the model, the pictures are kept",
+      "action": "Retry tomorrow, raise the limit or write it by hand"
+    },
+    "SCREENTIME_NOT_UNDERSTOOD": {
+      "title": "No screen time of a day was found",
+      "explanation": "It is another screen, a week or an average, or the model could not read the figures",
+      "action": "Send the screen of one day or write it by hand"
+    },
+    "SCREENTIME_READ_FAILED": {
+      "title": "The screenshot was not read",
+      "explanation": "The model did not answer or the reading was cut short",
+      "action": "Retry, the pictures are kept"
+    },
+    "SCREENTIME_BUSY": {
+      "title": "Not possible right now",
+      "explanation": "The screenshot is still being read, or too many pictures wait to be checked",
+      "action": "Wait for the reading and clear what waits"
+    }
+  },
+  "upload": {
+    "button": "Upload a screenshot",
+    "drop": "Drop the pictures to have them read",
+    "sent": "The screenshot is being read",
+    "tooMany": "No more than {n} pictures at once"
+  },
+  "parts": {
+    "unsorted": "No category",
+    "unlisted": "Not listed"
+  },
+  "change": {
+    "same": "unchanged"
+  },
+  "chart": {
+    "zero": "0",
+    "nothing": "no data",
+    "period": "Period",
+    "total": "Total",
+    "table": "Show as a table",
+    "around": "This day and the six before it",
+    "byDay": "By day"
+  },
+  "period": {
+    "label": "Period",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "back": "Previous period",
+    "next": "Next period",
+    "today": "Today"
+  },
+  "total": {
+    "day": "In the day",
+    "average": "An average day",
+    "tooFew": "too little data to compare yet",
+    "againstWeek": "against the average of the 7 days before",
+    "against": {
+      "week": "against the week before",
+      "month": "against the month before"
+    },
+    "sum": "{time} in all, days with data: {n}"
+  },
+  "devices": {
+    "mac": "Mac",
+    "iphone": "iPhone",
+    "android": "Android",
+    "other": "Other"
+  },
+  "ribbon": {
+    "label": "{time} of the 24 hours of a day at a screen",
+    "hour": "{n}h"
+  },
+  "shares": {
+    "title": "By category"
+  },
+  "limits": {
+    "title": "Limits",
+    "manage": "Set up",
+    "none": "No limits. A limit only warns and blocks nothing",
+    "hint": "A limit only warns, once a day or a week, nothing is blocked",
+    "all": "All screen time",
+    "of": "{used} of {limit}",
+    "per": {
+      "day": "a day",
+      "week": "a week"
+    },
+    "over": "over",
+    "add": "Add a limit",
+    "switch": "The limit of {name} is on",
+    "now": "now {used}",
+    "nowOver": "over: {used}",
+    "edit": "Change the limit of {name}",
+    "editTitle": "Limit",
+    "newTitle": "New limit",
+    "remove": "Remove the limit",
+    "saved": "The limit is saved",
+    "removed": "The limit is removed",
+    "category": "What is limited",
+    "period": "Period of the limit",
+    "threshold": "Threshold",
+    "how": "How to warn",
+    "notify": "Notification",
+    "brief": "Brief only",
+    "channel": {
+      "notify": "A notification in the bell and in Telegram once the threshold is passed",
+      "brief": "No notification, only a line in the brief and a mark on the screen"
+    }
+  },
+  "apps": {
+    "title": "Apps and sites",
+    "none": "Only a total is written down in this period",
+    "more": "and {n} more",
+    "category": "Category of {app}",
+    "pick": "Choose"
+  },
+  "fields": {
+    "date": "Day",
+    "total": "Total of the day",
+    "totalHint": "5h 20m",
+    "device": "Device",
+    "apps": "Apps and sites",
+    "addApp": "Add a row",
+    "appName": "YouTube",
+    "appNameOf": "Name, row {n}",
+    "timeHint": "1:20",
+    "timeOf": "Time, row {n}",
+    "removeApp": "Remove row {n}"
+  },
+  "problem": {
+    "date": "Name the day",
+    "future": "This day has not come yet",
+    "name": "A row with a time has no name",
+    "time": "Write time as 1:20, 1h 20m or 45, a day at most",
+    "nothing": "Add an app or the total of the day"
+  },
+  "day": {
+    "write": "Write by hand",
+    "correct": "Correct: {device}",
+    "new": "New record",
+    "edit": "Records of a day",
+    "mergeHint": "If the day has records, the apps named here are updated and the others stay",
+    "saved": "Screen time is written down",
+    "remove": "Remove this day of the device",
+    "removeTitle": "Remove the records of the day?",
+    "removeText": "Every app and the total of this device for the day are gone for good",
+    "removed": "The records are removed"
+  },
+  "review": {
+    "title": "Check what was read",
+    "hint": "Compare with the picture and correct what is off. Nothing is written until you save",
+    "discard": "Discard the screenshot",
+    "saved": "Screen time is written down",
+    "discarded": "The screenshot is discarded"
+  },
+  "pending": {
+    "title": "Screenshots",
+    "reading": "Reading the screenshot...",
+    "readingText": "You may leave the page, the result waits here",
+    "ready": "Read, waiting to be checked",
+    "check": "Check",
+    "retry": "Retry",
+    "remove": "Discard the screenshot",
+    "settings": "AI settings"
+  },
+  "start": {
+    "title": "Not a single day yet",
+    "text": "Upload or drop a screenshot of Screen Time or Digital Wellbeing here, send it to the bot, or write the minutes by hand",
+    "shot": {
+      "title": "A screenshot of a day",
+      "text": "A model reads apps and time, you check"
+    },
+    "sort": {
+      "title": "Categories",
+      "text": "Apps fall into categories by rules you can change"
+    },
+    "see": {
+      "title": "Charts and limits",
+      "text": "Weeks and months by category, warnings at thresholds"
+    }
+  },
+  "empty": {
+    "day": "Nothing is written down for this day",
+    "week": "Nothing is written down for this week",
+    "month": "Nothing is written down for this month",
+    "text": "Upload a screenshot of the day or write it by hand",
+    "latest": "To the latest data: {date}"
+  },
+  "overview": {
+    "title": "Screen time",
+    "subtitle": "How much goes into screens, and into what"
+  },
+  "trends": {
+    "title": "Trends",
+    "subtitle": "An average day of each of the last eight weeks",
+    "empty": "Nothing to compare yet",
+    "emptyText": "Write down a few days and the weeks appear here",
+    "weeks": "An average day by week",
+    "weekFrom": "Week of {date}",
+    "categories": "Categories",
+    "categoriesHint": "Each on its own scale; the change is between this week and the last, when both have three days of data",
+    "perDay": "{time} a day"
+  },
+  "rules": {
+    "title": "Categories and limits",
+    "subtitle": "Where apps belong and what to warn about"
+  },
+  "unsorted": {
+    "title": "To be sorted",
+    "hint": "Apps of the last 30 days with no rule. A choice recounts the past days too"
+  },
+  "categories": {
+    "title": "Categories",
+    "add": "Add",
+    "none": "No categories, everything counts as uncategorised",
+    "rules": "rules: {n}",
+    "month": "{time} in 30 days",
+    "new": "New category",
+    "edit": "Category",
+    "name": "Name",
+    "color": "Colour on charts",
+    "saved": "The category is saved",
+    "remove": "Remove the category",
+    "removeTitle": "Remove the category {name}?",
+    "removeText": "Its rules and limits go with it. The recorded time stays and becomes uncategorised",
+    "removed": "The category is removed"
+  },
+  "colors": {
+    "tasks": "Blue",
+    "subscriptions": "Red",
+    "tg-inbox": "Teal",
+    "notes": "Violet",
+    "work": "Olive",
+    "reminders": "Pink",
+    "calendar": "Green",
+    "car": "Sea green"
+  },
+  "rule": {
+    "title": "Rules",
+    "hint": "The name of an app or site decides its category. An exact rule beats a piece of a name",
+    "search": "Find a rule",
+    "none": "No rules found",
+    "pattern": "App or site",
+    "match": "How to compare",
+    "contains": "Contains",
+    "exact": "Exact",
+    "category": "Category",
+    "add": "Add",
+    "reads": {
+      "contains": "name contains",
+      "exact": "whole name"
+    },
+    "remove": "Remove the rule {name}",
+    "removed": "The rule is removed"
+  },
+  "view": {
+    "report": "Screen time of a day",
+    "total": "Total",
+    "today": "Screen time",
+    "forToday": "today",
+    "empty": "No data yet",
+    "emptyText": "Send the bot a screenshot of your screen time",
+    "over": "over the limit",
+    "open": "Open",
+    "week": "The week at a screen",
+    "average": "{time} a day on average",
+    "hours": "Hours by day",
+    "hourUnit": "h"
+  },
+  "entities": {
+    "report": {
+      "date": "Day",
+      "device": "Device",
+      "totalMinutes": "Total minutes",
+      "items": "Apps and sites"
+    }
+  }
+}

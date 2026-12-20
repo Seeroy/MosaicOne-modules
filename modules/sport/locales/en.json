@@ -1,0 +1,478 @@
+{
+  "back": "Back to the list",
+  "loading": "Loading...",
+  "loadError": {
+    "title": "Could not read the records",
+    "explanation": "The hub did not answer the module, nothing written is lost",
+    "retry": "Retry"
+  },
+  "errors": {
+    "SPORT_NOT_FOUND": {
+      "title": "No such record",
+      "explanation": "It was deleted, or the link leads elsewhere",
+      "action": "Open Workouts or Gym and look there"
+    },
+    "SPORT_INVALID": {
+      "title": "This cannot be saved",
+      "explanation": "A field is missing or out of its range",
+      "action": "Check the fields and save again"
+    },
+    "SPORT_FUTURE_DONE": {
+      "title": "The workout is still to come",
+      "explanation": "Only a workout of today or before can be done",
+      "action": "Keep it planned or correct the date"
+    },
+    "SPORT_NAME_TAKEN": {
+      "title": "The name is taken",
+      "explanation": "Another exercise or programme answers to it",
+      "action": "Choose another name or merge the exercises"
+    },
+    "SPORT_NOT_UNDERSTOOD": {
+      "title": "The words could not be read",
+      "explanation": "No exercises or figures were found in the text",
+      "action": "Write like \"squat 5x5 80 kg\""
+    },
+    "SPORT_VISIT_DATE": {
+      "title": "That day can no longer be marked",
+      "explanation": "A visit is marked for today, yesterday or the day before",
+      "action": "Pick one of those days"
+    },
+    "SPORT_ALREADY_VISITED": {
+      "title": "The visit is already marked",
+      "explanation": "That day has a record, a second charge is never taken by accident",
+      "action": "Open it or mark a second visit explicitly"
+    },
+    "SPORT_BAD_TERM": {
+      "title": "The term or the visits do not add up",
+      "explanation": "The dates are out of order, something is missing or more is used than bought",
+      "action": "Check the dates and the number of visits"
+    },
+    "SPORT_WHICH_MEMBERSHIP": {
+      "title": "There are several memberships",
+      "explanation": "It is not clear which one is meant",
+      "action": "Name the club or do it on the Gym screen"
+    },
+    "SPORT_FREEZE_OVERLAP": {
+      "title": "The freezes overlap",
+      "explanation": "The membership is already frozen for those days",
+      "action": "Pick other dates or unfreeze first"
+    },
+    "SPORT_NOT_FROZEN": {
+      "title": "There is no freeze",
+      "explanation": "The membership is not frozen and none is planned",
+      "action": "Nothing needs doing"
+    },
+    "SPORT_WORKOUT_TAKEN": {
+      "title": "The workout is already linked",
+      "explanation": "It belongs to another visit",
+      "action": "Pick another workout"
+    }
+  },
+  "kinds": {
+    "strength": "Strength",
+    "run": "Run",
+    "bike": "Cycling",
+    "swim": "Swimming",
+    "walk": "Walk",
+    "yoga": "Yoga",
+    "cardio": "Cardio",
+    "game": "Game",
+    "other": "Other",
+    "mixed": "Mixed"
+  },
+  "status": {
+    "planned": "planned",
+    "done": "done",
+    "skipped": "skipped"
+  },
+  "record": {
+    "weight": "Top weight",
+    "e1rm": "Estimated max",
+    "volume": "Session volume",
+    "reps": "Reps",
+    "distance": "Distance",
+    "pace": "Pace",
+    "duration": "Duration",
+    "new": "{name}: record ({what})",
+    "e1rmHint": "Epley formula, up to 12 reps",
+    "in": "Record: {names}"
+  },
+  "metric": {
+    "e1rm": "Estimated max",
+    "weight": "Top weight",
+    "volume": "Volume",
+    "reps": "Reps in a set",
+    "totalReps": "Total reps",
+    "speed": "Speed",
+    "distance": "Distance",
+    "minutes": "Time"
+  },
+  "unit": {
+    "e1rm": "kg",
+    "weight": "kg",
+    "volume": "kg",
+    "reps": "",
+    "totalReps": "",
+    "speed": "km/h",
+    "distance": "km",
+    "minutes": "min"
+  },
+  "weekly": {
+    "load": {
+      "name": "Load",
+      "label": "Load by week",
+      "unit": ""
+    },
+    "workouts": {
+      "name": "Workouts",
+      "label": "Workouts by week",
+      "unit": ""
+    },
+    "minutes": {
+      "name": "Minutes",
+      "label": "Minutes by week",
+      "unit": "min"
+    },
+    "tonnage": {
+      "name": "Tonnage",
+      "label": "Lifted by week",
+      "unit": "t"
+    },
+    "distance": {
+      "name": "Distance",
+      "label": "Distance by week",
+      "unit": "km"
+    }
+  },
+  "describe": {
+    "label": "Describe a workout",
+    "placeholder": "Squat 5x5 80 kg, then ran 3 km in 18 min",
+    "read": "Read",
+    "form": "Fill in the form",
+    "unread": "Not understood, add by hand: {what}",
+    "failed": {
+      "title": "Could not send the words",
+      "explanation": "The hub did not answer, your text is still in the field",
+      "action": "Try again or fill in the form"
+    }
+  },
+  "fields": {
+    "status": "Status",
+    "date": "Date",
+    "time": "Start",
+    "minutes": "Minutes",
+    "effort": "Effort 1-10",
+    "avgHr": "Average HR",
+    "kind": "Kind of workout",
+    "kindAuto": "Kind from exercises",
+    "template": "From a programme",
+    "title": "Title",
+    "note": "Note"
+  },
+  "problems": {
+    "date": "Set a date",
+    "time": "Write the time as 18:30",
+    "future": "A workout to come cannot be done",
+    "numbers": "Minutes, effort and heart rate must be whole numbers in range",
+    "exercise": "Every exercise needs a name",
+    "set": "Check the figures of the sets",
+    "empty": "Name the workout, choose a kind or add an exercise"
+  },
+  "exercise": {
+    "add": "Add exercise",
+    "many": "Exercises",
+    "name": "Exercise",
+    "kind": "Kind of exercise",
+    "remove": "Remove exercise",
+    "title": "Exercise",
+    "edit": "Edit",
+    "aliases": "Other names, one a line",
+    "merge": "Merge another in",
+    "mergeHint": "The history of the chosen one moves here, this cannot be undone",
+    "mergeFrom": "Which exercise to merge",
+    "mergeDo": "Merge"
+  },
+  "set": {
+    "count": "Sets",
+    "reps": "Reps",
+    "weight": "Weight, kg",
+    "km": "Km",
+    "time": "Min",
+    "row": "row {n}",
+    "add": "Add set",
+    "remove": "Remove row"
+  },
+  "workout": {
+    "new": "New workout",
+    "title": "Workout",
+    "delete": "Delete workout"
+  },
+  "journal": {
+    "title": "Workouts",
+    "subtitle": "What is done, what is planned and what it took",
+    "add": "Log workout",
+    "upcoming": "Planned",
+    "history": "History",
+    "more": "Show more",
+    "empty": "The journal is empty",
+    "emptyText": "Describe a workout in the field above or press Log workout"
+  },
+  "numbers": {
+    "workouts": "Workouts a week",
+    "minutes": "Minutes",
+    "tonnage": "Lifted, t",
+    "distance": "Distance, km",
+    "usual": "usually {value}",
+    "little": "too little to compare"
+  },
+  "week": {
+    "current": "This week",
+    "title": "Week",
+    "today": "This week",
+    "previous": "Previous week",
+    "next": "Next week",
+    "day": "{date}: load {load}, planned {planned}, workouts {count}",
+    "legend": "A bar is the load, minutes times effort: filled is done, dashed is planned",
+    "rest": "{date}: no workouts",
+    "add": "Add on this day"
+  },
+  "row": {
+    "more": "and {n} more",
+    "overdue": "not marked"
+  },
+  "plan": {
+    "open": "Plan the week",
+    "label": "Week plan",
+    "title": "Looking for time",
+    "from": "From {date}",
+    "byProgram": "By the programme \"{name}\" in free time of the calendar",
+    "free": "No active programme, plain sessions in free time",
+    "nothing": "Nothing to add: the week is full or everything was left out",
+    "anyTime": "any time",
+    "leaveOut": "Leave out \"{name}\"",
+    "noCalendar": "The calendar could not be read, so no times are set",
+    "spike": "Load well above usual: {planned} against {usual}. Consider leaving one out",
+    "unplaced": {
+      "no_day": "No free day is left for \"{name}\"",
+      "no_time": "No free slot fits \"{name}\""
+    },
+    "done": "Done",
+    "doneOf": "Mark done: {name}",
+    "skip": "Skip",
+    "skipOf": "Skip: {name}"
+  },
+  "program": {
+    "screen": "Programmes",
+    "subtitle": "Session templates a week is planned from",
+    "add": "New programme",
+    "new": "New programme",
+    "title": "Programme",
+    "delete": "Delete programme",
+    "name": "Programme name",
+    "active": "in use",
+    "activate": "Use for planning",
+    "activeHint": "Plan the week from this programme",
+    "edit": "Edit \"{name}\"",
+    "empty": "No programmes yet",
+    "emptyText": "Gather sessions into a programme and the week is planned from them",
+    "day": "Day {n}",
+    "dayName": "Session name",
+    "addDay": "Add session",
+    "removeDay": "Remove session",
+    "weekday": "Weekday",
+    "anyDay": "Any day",
+    "lines": "Exercises, one a line",
+    "linesPlaceholder": "squat 5x5 80 kg\nrun 3 km in 18 min",
+    "linesHint": "Exercises are written as lines, the way a workout is told",
+    "unreadLine": "Not understood: {line}",
+    "problems": {
+      "name": "Name the programme",
+      "days": "At least one session is needed",
+      "dayName": "Every session needs a name",
+      "time": "Write the time as 18:30",
+      "minutes": "A session lasts 10 to 600 minutes",
+      "lines": "Correct the lines marked in red"
+    }
+  },
+  "progress": {
+    "title": "Progress",
+    "subtitle": "Weeks, records and charts of exercises",
+    "weeks": "By week",
+    "metric": "What to show",
+    "nothing": "Nothing of this was logged in these weeks",
+    "loadHint": "Load is minutes times effort from 1 to 10",
+    "records": "Exercises and records",
+    "search": "Find an exercise",
+    "notFound": "No such exercise",
+    "sessions": "times: {n}, last {last}",
+    "empty": "Nothing to compare yet",
+    "emptyText": "Log a few workouts and charts and records appear here",
+    "chart": "Chart",
+    "little": "One point so far, a trend needs another session",
+    "history": "All sessions",
+    "noSets": "no sets"
+  },
+  "view": {
+    "week": "Workouts of the week",
+    "weekDone": "{done} of {total} done",
+    "weekEmpty": "No workouts this week",
+    "done": "Done",
+    "open": "Open",
+    "records": "Personal records",
+    "noRecords": "No records yet",
+    "plan": "Training plan",
+    "planFrom": "from {date}"
+  },
+  "gym": {
+    "screen": {
+      "title": "Gym",
+      "subtitle": "Your membership and visits"
+    },
+    "status": {
+      "active": "active",
+      "frozen": "frozen",
+      "upcoming": "not started",
+      "spent": "out of visits",
+      "expired": "ended"
+    },
+    "kind": {
+      "visits": "Visits",
+      "unlimited": "Unlimited"
+    },
+    "pass": {
+      "add": "Membership",
+      "new": "New membership",
+      "title": "Membership",
+      "delete": "Delete the membership",
+      "edit": "Edit the membership \"{club}\"",
+      "empty": "No membership",
+      "emptyText": "Add one and visits are charged by themselves. Without it they are only counted.",
+      "past": "Past memberships: {n}",
+      "punched": "Used {used} of {total}",
+      "termPassed": "{passed} of {days} passed",
+      "used": "used: {n}",
+      "visitsLeft": "{unit} left",
+      "daysLeft": "{unit} of unlimited",
+      "from": "from {date}",
+      "until": "until {date}",
+      "noEnd": "no end date",
+      "frozenUntil": "frozen until {date}"
+    },
+    "freeze": {
+      "open": "Freeze",
+      "end": "Unfreeze",
+      "cancel": "Cancel the freeze",
+      "title": "Freeze",
+      "from": "From",
+      "until": "Until",
+      "openEnded": "With no last day the freeze lasts until you unfreeze, and the end keeps moving",
+      "adds": "The membership will end {days} later",
+      "problems": {
+        "from": "Give a date",
+        "order": "The last day is before the first",
+        "outside": "The freeze begins outside the term",
+        "overlap": "The membership is already frozen for those days"
+      }
+    },
+    "term": {
+      "m1": "1 month",
+      "m3": "3 months",
+      "m6": "6 months",
+      "m12": "1 year"
+    },
+    "fields": {
+      "club": "Club",
+      "kind": "Kind of membership",
+      "visits": "Visits in the pass",
+      "usedBefore": "Already used",
+      "startsOn": "First day",
+      "endsOn": "Last day",
+      "endsOnOptional": "Last day, if any",
+      "term": "Term from the first day",
+      "note": "Note",
+      "date": "Day",
+      "time": "Start"
+    },
+    "problems": {
+      "club": "Name the club",
+      "visits": "Visits go from 1 to 1000",
+      "used": "More is used than the pass holds",
+      "start": "Give the first day",
+      "end": "Give the last day",
+      "order": "The last day is before the first",
+      "time": "A time looks like 19:30",
+      "unread": "Press Read to see what will be written",
+      "pick": "Pick a workout of the journal"
+    },
+    "days": {
+      "title": "Check in",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "dayBefore": "Two days ago",
+      "mark": "I was there",
+      "markOn": "I was there: {day}",
+      "marked": "Marked",
+      "more": "and {n} more"
+    },
+    "charge": {
+      "none": "No membership, only counted",
+      "frozen": "Frozen, not charged",
+      "spent": "No visits left, not charged",
+      "expired": "Ended, not charged",
+      "upcoming": "The membership has not started",
+      "left": "Charged, {left} will be left",
+      "unlimited": "{club}: unlimited"
+    },
+    "history": {
+      "title": "Visits",
+      "counts": "week: {week} · month: {month}",
+      "progress": "Progress",
+      "empty": "No visits yet",
+      "more": "Show more"
+    },
+    "visit": {
+      "add": "Mark a visit",
+      "new": "New visit",
+      "title": "Visit",
+      "delete": "Delete the visit",
+      "plain": "Visit",
+      "uncharged": "not charged",
+      "chargedTo": "Charged to \"{club}\"",
+      "second": "This is a second visit of the day",
+      "joins": "That day has a visit: the workout joins it with no second charge",
+      "taken": "That day already has a visit"
+    },
+    "workout": {
+      "title": "Workout",
+      "open": "Open",
+      "unlink": "Unlink",
+      "mode": {
+        "none": "None",
+        "journal": "Journal",
+        "words": "In words"
+      }
+    },
+    "words": {
+      "label": "What was done",
+      "placeholder": "squat 5x5 80 kg, treadmill 20 min",
+      "read": "Read",
+      "unread": "Not read, goes into the note: {what}"
+    },
+    "journal": {
+      "label": "Workout of the journal",
+      "empty": "The journal has no free workouts of this day"
+    },
+    "view": {
+      "title": "Gym",
+      "visitedToday": "Marked today · this week: {n}",
+      "week": "Visits this week: {n}",
+      "noMembership": "No membership",
+      "open": "Open the gym",
+      "left": "Visits left",
+      "unlimited": "unlimited",
+      "until": "until {day}, {left} left",
+      "noEnd": "no end date",
+      "add": "Add a membership"
+    }
+  }
+}

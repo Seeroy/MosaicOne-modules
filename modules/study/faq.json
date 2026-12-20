@@ -1,0 +1,125 @@
+{
+  "items": [
+    {
+      "q": {
+        "ru": "Как записать задание к следующей паре?",
+        "en": "How do I note homework for the next class?"
+      },
+      "a": {
+        "ru": "Напишите в чат «по физике к следующей паре задачи 4–7» или без ИИ командой /study_add Физика: задачи 4–7. Срок найдётся по расписанию и переедет, если пару перенесут. Можно уточнить «к лабе» или «к лекции»",
+        "en": "Tell the chat \"physics, tasks 4-7 for the next class\", or without a model send /study_add Physics: tasks 4-7. The date comes from the schedule and moves with it. You may add \"for the lab\" or \"for the lecture\""
+      }
+    },
+    {
+      "q": {
+        "ru": "Откуда модуль знает, когда у меня пары?",
+        "en": "How does the module know my classes?"
+      },
+      "a": {
+        "ru": "На экране «Пары» выберите календарь хаба: события с названием предмета станут его парами. Пары можно добавить и вручную, а ещё их может присылать отдельный пакет",
+        "en": "On the Classes screen choose a calendar of the hub: events named after a subject become its classes. Classes can also be added by hand or pushed by another package"
+      }
+    },
+    {
+      "q": { "ru": "Почему у задания нет даты?", "en": "Why has a task no date?" },
+      "a": {
+        "ru": "Оно ждёт пару: в расписании пока нет занятия по предмету после дня, когда задали. Проверьте календарь и названия предмета или поставьте дату вручную",
+        "en": "It waits for a class: the schedule has none of this subject after the day it was given. Check the calendar and the names of the subject, or set a date"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как прикрепить задание или отчёт?",
+        "en": "How do I attach an assignment or a report?"
+      },
+      "a": {
+        "ru": "Откройте лабораторную или задание и нажмите «Прикрепить», или пришлите фото боту вместе с подписью. Файлы лежат и в «Артефактах»; открепление их оттуда не удаляет",
+        "en": "Open the lab or homework and press Attach, or send a photo to the bot with a caption. Files are kept in Artifacts too, detaching does not delete them there"
+      }
+    },
+    {
+      "q": { "ru": "Какие напоминания приходят?", "en": "Which reminders arrive?" },
+      "a": {
+        "ru": "В 19:00 накануне — что сдавать завтра и готовые лабораторные перед лабораторной парой. Долги и сегодняшние сроки есть в утренней сводке, сроки видны слоем в календаре",
+        "en": "At 19:00 the evening before: what is due tomorrow and ready labs before a lab class. Debts and today's deadlines are in the morning brief, deadlines show as a calendar layer"
+      }
+    },
+    {
+      "q": { "ru": "Есть ли оценки и посещаемость?", "en": "Are there grades or attendance?" },
+      "a": {
+        "ru": "Нет, модуль следит только за предметами, лабораторными и домашними заданиями",
+        "en": "No, the module only follows subjects, labs and homework"
+      }
+    },
+    {
+      "q": {
+        "ru": "Почему лабы и домашние появились в «Задачах»?",
+        "en": "Why did labs and homework appear in Tasks?"
+      },
+      "a": {
+        "ru": "Учёба сама ведёт задачу на каждое открытое домашнее и на лабу, у которой есть срок или которую вы начали. Они в списке «Учёба», поэтому попадают в «Сегодня», план дня и фокус. Выключается в настройках модуля: уже созданные задачи тогда остаются, но перестают обновляться",
+        "en": "Study keeps a task for each open homework and for each lab that has a deadline or that you started. They are in the \"Study\" list, so they show in Today, day planning and focus. It is a module setting: turning it off leaves the tasks there but stops updating them"
+      }
+    },
+    {
+      "q": {
+        "ru": "Что происходит, если отметить или перенести задачу?",
+        "en": "What happens when I tick or move the task?"
+      },
+      "a": {
+        "ru": "Отмеченная задача отмечает домашнее или переводит лабу в «Сдана», снятая отметка возвращает прежний статус. Новый срок задачи переносится в учёбу: у домашнего «к следующей паре» он становится датой, а возврат прежнего дня возвращает и «к паре». Если изменить в обоих местах сразу, побеждает учёба. Переименование задачи на учёбу не влияет",
+        "en": "A ticked task ticks the homework or marks the lab as handed in, unticking returns the previous status. A new due day is carried into study: homework due next class gets that date, and moving the day back restores the rule. If both sides changed at once, study wins. Renaming the task changes nothing in study"
+      }
+    },
+    {
+      "q": {
+        "ru": "Я удалил задачу лабы. Как вернуть?",
+        "en": "I deleted the task of a lab. How do I get it back?"
+      },
+      "a": {
+        "ru": "Удалённая задача сама не создаётся заново, лаба при этом остаётся. Откройте лабу или домашнее и нажмите «Добавить в задачи» или попросите ассистента. Удалённая лаба или домашнее забирают свою задачу с собой",
+        "en": "A deleted task is not made again, the lab stays. Open the lab or homework and press Put into tasks, or ask the assistant. A deleted lab or homework takes its task along"
+      }
+    },
+    {
+      "q": {
+        "ru": "Почему долг по учёбе не виден в счётчике и календаре учёбы?",
+        "en": "Why is a debt missing from the study counter and calendar?"
+      },
+      "a": {
+        "ru": "Работу со сроком, которая есть в задачах, показывают сами «Задачи»: их счётчик, утренняя сводка и слой календаря. Учёба её там не повторяет, чтобы не считать дважды",
+        "en": "Dated work that is in tasks is shown by Tasks itself: its counter, morning brief and calendar layer. Study does not repeat it there, so nothing is counted twice"
+      }
+    },
+    {
+      "q": {
+        "ru": "Сколько времени я потратил на лабу?",
+        "en": "How much time have I spent on a lab?"
+      },
+      "a": {
+        "ru": "Запустите фокус по задаче этой лабы: кнопка «Открыть задачу» в карточке лабы ведёт к ней. Минуты фокуса появятся в карточке лабы",
+        "en": "Start focus on the task of the lab: Open the task on the lab card leads there. The minutes in focus show on the lab card"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как сделать конспект пары или заметку к лабе?",
+        "en": "How do I take notes for a class or a lab?"
+      },
+      "a": {
+        "ru": "В карточке лабы или домашнего нажмите «Заметка», а на странице предмета есть кнопка заметки у каждой ближайшей пары. Нужен модуль «Заметки». Повторное нажатие открывает ту же заметку",
+        "en": "Press Note on the card of a lab or homework, and on the page of a subject each coming class has a note button. The Notes module is needed. Pressing again opens the same note"
+      }
+    },
+    {
+      "q": {
+        "ru": "Как связать лабу с заметкой или напоминанием?",
+        "en": "How do I link a lab to a note or a reminder?"
+      },
+      "a": {
+        "ru": "В карточке предмета, лабы или домашнего есть блок «Связанное»: нажмите «Связать с...» и выберите запись. Ассистента можно попросить словами",
+        "en": "The card of a subject, lab or homework has a Linked block: press Link with and choose a record. You can also ask the assistant"
+      }
+    }
+  ]
+}

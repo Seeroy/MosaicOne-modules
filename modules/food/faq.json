@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "q": { "ru": "Что умеет модуль «Еда»?", "en": "What can the Food module do?" },
+      "a": {
+        "ru": "Ведёт дневник питания и воды, считает калории и КБЖУ, хранит свои продукты, рецепты и избранное, ищет продукты по названию и штрихкоду, читает фото еды, показывает остаток на день, графики за неделю и месяц и подсказки по дню.",
+        "en": "It keeps a diary of food and water, counts energy and macros, holds your products, recipes and favourites, finds foods by name and barcode, reads photos of food, shows what is left for the day, charts over a week and a month and remarks about the day."
+      }
+    },
+    {
+      "q": { "ru": "Как записать еду?", "en": "How do I write food down?" },
+      "a": {
+        "ru": "Напишите боту или в чат «овсянка 60 г и банан», пришлите фото тарелки, используйте команду /food_log или строку на экране «Дневник». Форма с поиском продуктов тоже работает.",
+        "en": "Tell the bot or the chat \"rolled oats 60 g and a banana\", send a photo of a plate, use the /food_log command or the line on the Diary screen. The form with a food search works too."
+      }
+    },
+    {
+      "q": { "ru": "Работает ли дневник без ИИ?", "en": "Does the diary work without AI?" },
+      "a": {
+        "ru": "Да. Ввод строкой, поиск, штрихкод, свои продукты и рецепты, цели, остаток, подсказки и графики считает код. Модель нужна только для фото и разговора. Строкой без модели считаются ваши продукты, простые продукты из встроенного списка и то, чему названы калории.",
+        "en": "Yes. The typed line, search, barcodes, your products and recipes, goals, what is left, remarks and charts are counted by code. A model is only needed for photos and the conversation. Without a model the line counts your products, the built-in plain foods and anything given with its energy."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как считаются калории по фото?",
+        "en": "How are calories counted from a photo?"
+      },
+      "a": {
+        "ru": "Модель роли «Зрение» называет продукты и оценивает порции, получается черновик, который можно поправить. Это приблизительная оценка. Модели уходят только фото, ваша подсказка и язык. Перед отправкой экран перерисовывает фото, поэтому место съёмки не передаётся. Фото сохраняется в библиотеке артефактов.",
+        "en": "The model of the vision role names the foods and estimates portions, giving a draft you can correct. It is a rough estimate. The model gets only the photos, your hint and the language. The screen redraws a photo before sending it, so the place it was taken is not passed on. The photo is kept in the artifact library."
+      }
+    },
+    {
+      "q": {
+        "ru": "Откуда берутся продукты и штрихкоды?",
+        "en": "Where do products and barcodes come from?"
+      },
+      "a": {
+        "ru": "Из вашего каталога, из встроенного списка простых продуктов и из открытой базы Open Food Facts. Туда уходит только название или цифры штрихкода и только когда вы нажали поиск или попросили в чате. Поиск наружу выключается в настройках модуля. Штрихкод с фото читается в браузере.",
+        "en": "From your catalogue, from the built-in list of plain foods and from the open database Open Food Facts. Only the name or the digits of a barcode are sent there, and only when you press search or ask in the chat. Outside search can be switched off in the module settings. A barcode on a photo is read in the browser."
+      }
+    },
+    {
+      "q": {
+        "ru": "Как задать цели и что такое остаток?",
+        "en": "How do I set goals and what is the remainder?"
+      },
+      "a": {
+        "ru": "На экране «Цели и графики» или словами в чате: калории, белки, жиры, углеводы, вода и надбавка за тренировку. Остаток — цель дня минус записанное. Если стоит пакет «Спорт», в день с выполненной тренировкой цель растёт на надбавку: за лёгкую на половину, за тяжёлую в полтора раза больше.",
+        "en": "On the Goals and charts screen or in words in the chat: energy, protein, fat, carbs, water and an extra for workouts. The remainder is the goal of the day minus what is written. With the Sport package, a day with a done workout raises the goal by the extra: half for a light one, half as much again for a hard one."
+      }
+    },
+    {
+      "q": {
+        "ru": "Откуда советы и учитывают ли они сон?",
+        "en": "Where do the remarks come from and do they count sleep?"
+      },
+      "a": {
+        "ru": "Это правила в коде по вашим целям и записям, тренировкам из пакета «Спорт» и занятым часам календаря, названия событий не читаются. Сон пока не учитывается. Это не медицинские рекомендации.",
+        "en": "They are rules in code over your goals and records, workouts from the Sport package and busy hours of the calendar, titles of events are not read. Sleep is not counted yet. They are not medical advice."
+      }
+    },
+    {
+      "q": { "ru": "Какие есть команды бота?", "en": "Which bot commands are there?" },
+      "a": {
+        "ru": "/food_log записывает еду строкой, /food_today показывает день и остаток, /food_water записывает воду, /food_code ищет продукт по цифрам штрихкода.",
+        "en": "/food_log writes food from a line, /food_today shows the day and what is left, /food_water logs water, /food_code finds a product by the digits of its barcode."
+      }
+    }
+  ]
+}
