@@ -6,7 +6,7 @@
     "ru": "Финансы",
     "en": "Finance"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Счета, расходы и доходы, переводы, категории и правила, чеки, импорт выписок, бюджеты и графики",
     "en": "Money: accounts, expenses, income and transfers, categories and rules, receipts, statement import, monthly budgets and charts"

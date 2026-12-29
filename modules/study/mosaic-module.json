@@ -3,7 +3,7 @@
   "id": "mosaic.study",
   "slug": "study",
   "name": { "ru": "Учёба", "en": "Study" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Лабораторные и домашние задания по предметам: статусы, сроки, файлы и напоминание накануне",
     "en": "Lab works and homework by subject: statuses, deadlines, files and a reminder the evening before"

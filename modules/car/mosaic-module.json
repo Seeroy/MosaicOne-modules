@@ -6,7 +6,7 @@
     "ru": "Машина",
     "en": "Car"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Машина: журнал заправок с расходом топлива, ремонты и расходы, статистика, шины, обслуживание с напоминаниями, ОСАГО и КАСКО, отчёт PDF и CSV",
     "en": "Car: fill-ups with consumption, repairs and expenses, statistics, tyres, maintenance with reminders, OSAGO and KASKO, a PDF report and CSV"

@@ -2,13 +2,14 @@
 // bun run validate --since <ref>    also that a module changed since a commit has a new version
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { ManifestSchema } from "@mosaic/sdk";
 import { z } from "zod";
 import { type Module, moduleFolders, readBlocklist, readModule, run, tryRun } from "./lib.ts";
 
 const { values } = parseArgs({ options: { since: { type: "string" } } });
 const problems: string[] = [];
 const PackageSchema = z.object({ name: z.string() });
+// an older manifest is read for its version alone, today's schema may not accept the rest of it
+const VersionSchema = z.object({ version: z.string() });
 
 // they ship with the hub, so their versions are its business
 const BUILT_IN = ["mosaic.notes", "mosaic.tasks", "mosaic.reminders"];
@@ -76,7 +77,7 @@ async function checkVersions(all: readonly Module[], since: string): Promise<voi
     if (own.length === 0) continue;
     const before = await tryRun(["git", "show", `${since}:modules/${folder}/mosaic-module.json`]);
     if (before === null) continue;
-    const { version } = ManifestSchema.pick({ version: true }).parse(JSON.parse(before));
+    const { version } = VersionSchema.parse(JSON.parse(before));
     if (Bun.semver.order(manifest.version, version) <= 0) {
       problems.push(
         `${folder}: changed, but is still ${version}, run bun run bump ${folder} patch`,

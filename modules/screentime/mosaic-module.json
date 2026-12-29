@@ -3,7 +3,7 @@
   "id": "mosaic.screentime",
   "slug": "screentime",
   "name": { "ru": "Экранное время", "en": "Screen time" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Экранное время с Mac и телефона по скриншотам или вручную: категории приложений, графики за день, неделю и месяц, предупреждения о лимитах",
     "en": "Screen time of a Mac and a phone from screenshots or by hand: categories of apps and sites, day, week and month charts, limit warnings"

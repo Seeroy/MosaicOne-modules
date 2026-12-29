@@ -3,7 +3,7 @@
   "id": "mosaic.food",
   "slug": "food",
   "name": { "ru": "Еда", "en": "Food" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Дневник питания: калории и КБЖУ по фото, фразой, поиском и штрихкоду, свои продукты и рецепты, цели, остаток на день, вода и советы",
     "en": "A food diary: calories and macros from a photo, a phrase, search or a barcode, own products and recipes, goals, what is left for the day, water and advice"

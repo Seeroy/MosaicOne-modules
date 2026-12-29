@@ -3,7 +3,7 @@
   "id": "mosaic.work",
   "slug": "work",
   "name": { "ru": "Работа", "en": "Work" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Учёт рабочих часов: таймер, записи задним числом, норма на неделю, отчёты и CSV",
     "en": "Working hours: a timer, backdated entries, a weekly norm, reports and CSV"

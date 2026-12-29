@@ -6,7 +6,7 @@
     "ru": "Сон",
     "en": "Sleep"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Ночи по скриншотам часов или вручную: оценка сна с расшифровкой, графики, когда лечь сегодня и совпадения с тренировками и календарём",
     "en": "Nights from screenshots of a watch or by hand: a sleep score with its parts, charts, when to go to bed tonight and what goes along with workouts and the calendar"

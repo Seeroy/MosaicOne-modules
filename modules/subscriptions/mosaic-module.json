@@ -6,7 +6,7 @@
     "ru": "Подписки",
     "en": "Subscriptions"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "ru": "Личный трекер подписок: цена в месяц, продления, пробные периоды, посуточные балансы, история оплат, напоминания и статистика",
     "en": "A personal subscription tracker: cost per month, renewals, trials, daily balances, payment history, reminders and statistics"

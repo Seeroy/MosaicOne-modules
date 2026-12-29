@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-29",
+    "notes": {
+      "ru": ["Обновлены зависимости, в том числе kysely 0.29"],
+      "en": ["Updated dependencies, including kysely 0.29"]
+    }
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-17",
     "notes": {
